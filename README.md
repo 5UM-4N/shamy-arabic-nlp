@@ -108,6 +108,12 @@ pip install pytest
 pytest -q
 ```
 
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and look at the
+issues labelled `good first issue`. Small, focused pull requests that come with a test are
+the easiest to merge.
+
 ## License
 
 MIT. See [LICENSE](LICENSE). Copyright (c) 2026 Omar Elshamy.
