@@ -113,3 +113,8 @@ def test_arabizi_variants_kept(src, exp):
     greeting "masa el5eer" converts to مساء الخير again.
     """
     assert arabizi_to_arabic(src) == exp
+
+
+def test_estethmar_word():
+    """Word contributed in PR #16."""
+    assert arabizi_to_arabic("estethmar") == "استثمار"
