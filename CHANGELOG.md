@@ -3,6 +3,14 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- `arabizi_to_arabic()` keeps `kter`, `gdn` and `masa` alongside the new `awiy` and `masaa` entries, so `masa el5eer` converts to مساء الخير again. Regression tests for all six spellings.
+
+### Added
+- Lexicon entries `awiy` -> اوي and `masaa` -> مساء, contributed by [@elshamyomar11-source](https://github.com/elshamyomar11-source) in #6.
+
 ## [0.1.2] - 2026-12-01
 
 Arabizi quality and metadata release. No API changes.

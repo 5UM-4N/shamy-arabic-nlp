@@ -95,3 +95,21 @@ def test_proba_and_save_load(tmp_path):
 
 def test_pipeline_arabizi_then_dialect():
     assert predict_dialect(arabizi_to_arabic("ezayak ya basha eh el a5bar")) == "EGY"
+
+
+@pytest.mark.parametrize("src,exp", [
+    ("kter", "كتير"),
+    ("awiy", "اوي"),
+    ("gdn", "جدا"),
+    ("masa", "مساء"),
+    ("masaa", "مساء"),
+    ("masa el5eer", "مساء الخير"),
+])
+def test_arabizi_variants_kept(src, exp):
+    """Spellings that must keep working alongside each other.
+
+    awiy and masaa were added by a contributor; kter, gdn and masa were
+    accidentally dropped in the same change and are restored here, so the
+    greeting "masa el5eer" converts to مساء الخير again.
+    """
+    assert arabizi_to_arabic(src) == exp
