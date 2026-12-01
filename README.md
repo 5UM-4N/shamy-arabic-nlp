@@ -22,7 +22,7 @@ Arabic text tools in pure Python: normalization, Arabizi (Latin chat Arabic) to 
 ## What is in here
 
 1. **Normalizer** (`shamy_arabic.normalize`): strips tashkeel and tatweel, unifies alef forms, converts Arabic-Indic and Persian digits to 0-9, maps Arabic punctuation, collapses stretched letters and extra whitespace. Every rule is a keyword argument you can turn off.
-2. **Arabizi to Arabic** (`shamy_arabic.arabizi_to_arabic`): rule based conversion tuned for Egyptian, Levantine and Gulf chat spelling. Handles the digit letters (2 3 5 6 7 8 9), digraphs (sh kh gh th dh ch), the `el`/`al` definite article, and a lexicon of very common words. `is_arabizi()` tells you whether a string looks like Arabizi at all.
+2. **Arabizi to Arabic** (`shamy_arabic.arabizi_to_arabic`): rule based conversion tuned for Egyptian, Levantine and Gulf chat spelling. Handles the digit letters (2 3 5 6 7 8 9), digraphs (sh kh gh th dh ch), the `el`/`al` definite article, word-final `-a` as ta marbuta (`madrasa` -> `مدرسة`), and a lexicon of common Egyptian, Levantine and Gulf words (`3ayez` -> `عايز`, `a2ol` -> `اقول`, `7aga` -> `حاجة`). `is_arabizi()` tells you whether a string looks like Arabizi at all.
 3. **Dialect classifier** (`shamy_arabic.DialectClassifier`): multinomial Naive Bayes over word and character n-grams for MSA, Egyptian (EGY), Gulf (GLF), Levantine (LEV) and Maghrebi (MAG). Ships with a small seed corpus, trains on your own data in a few lines, and serializes to JSON.
 
 ## Install
@@ -85,7 +85,7 @@ clf = DialectClassifier().fit({
     "GLF": ["شلونك يا طويل العمر", "وين رايح الحين"],
 })
 clf.predict("شلونك عساك بخير")     # 'GLF'
-clf.predict_proba("ازيك")          # {'EGY': 0.93, 'GLF': 0.07}
+clf.predict_proba("ازيك")          # {'EGY': 1.0, 'GLF': 0.0}  (sharp on a tiny training set)
 clf.save("dialect.model.json")
 clf2 = DialectClassifier.load("dialect.model.json")
 ```
@@ -94,7 +94,7 @@ For real work, retrain on a proper dataset. MADAR and NADI are the usual startin
 
 ## Honest limits
 
-- **Arabizi is ambiguous.** Short vowels are not written, so `kitab` could be several words. The converter leans on a lexicon for common words and on letter rules otherwise: good on common chat words, rough elsewhere. Extend `LEXICON` in `shamy_arabic/arabizi.py` for your own domain.
+- **Arabizi is ambiguous.** Short vowels are not written, so `kitab` could be several words. The digit `2` is both hamza and qaf: the letter rule maps it to `ء`, and the lexicon covers the common qaf words (`a2ol` -> `اقول`, `2alb` -> `قلب`, `2ahwa` -> `قهوة`). Word-final `-a` is treated as ta marbuta, which is right for most nouns (`madrasa` -> `مدرسة`) and wrong for a few particles. The converter leans on a lexicon for common words and on letter rules otherwise: good on common chat words, rough elsewhere. Extend `LEXICON` in `shamy_arabic/arabizi.py` for your own domain.
 - **The dialect model is a baseline, not a product.** It is trained on about 100 short sentences written for this repository (`shamy_arabic/_corpus.py`) and tested on 15 held-out ones. High accuracy there does not mean it works on real social media text.
 - **Normalization is deliberately conservative.** `ya` and `ta_marbuta` are opt-in because Egyptian spelling distinguishes ى/ي and ة/ه in ways that matter for matching.
 

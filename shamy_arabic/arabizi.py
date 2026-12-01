@@ -40,7 +40,25 @@ LEXICON = {
     "mabrouk": "مبروك", "mabrook": "مبروك", "sabah": "صباح", "masa": "مساء", "el5eer": "الخير",
     "elkheir": "الخير", "elkhair": "الخير", "nour": "النور", "bokra": "بكرة", "bukra": "بكرة",
     "enharda": "النهاردة", "inaharda": "النهاردة", "lesa": "لسه", "ta3ala": "تعالى", "ta3al": "تعال",
+    # Egyptian words the letter rules get wrong: 2 for qaf, and nouns ending in -a
+    # that are written with ta marbuta.
+    "3ayez": "عايز", "3ayza": "عايزة", "3ayz": "عايز", "3ayzin": "عايزين", "3ayezin": "عايزين",
+    "3awez": "عاوز", "3awza": "عاوزة", "3awzin": "عاوزين",
+    "a2ol": "اقول", "a2olak": "اقولك", "a2olk": "اقولك", "a2olo": "اقوله", "a2olha": "اقولها",
+    "7aga": "حاجة", "7agat": "حاجات", "7agteen": "حاجتين",
+    "3ashan": "عشان", "3ala4an": "عشان", "ma3a": "مع", "ma3aya": "معايا", "ma3ak": "معاك",
+    "hona": "هنا", "hena": "هنا", "bara": "برا", "gowa": "جوه",
+    "keda": "كده", "kda": "كده", "awwy": "اوي", "khales": "خالص",
+    # pronouns, common verbs and nouns the letter rules mangle
+    "howa": "هو", "howwa": "هو", "heya": "هي", "heia": "هي", "homa": "هم", "hom": "هم",
+    "e7na": "احنا", "ehna": "احنا", "2ahwa": "قهوة", "2alb": "قلب", "2alby": "قلبي",
+    "raye7": "رايح", "ray7": "رايح", "rayha": "رايحة", "gay": "جاي", "gayya": "جاية",
+    "y2ol": "يقول", "t2ol": "تقول", "n2ol": "نقول", "2ol": "قول", "2olt": "قلت",
+    "by2ol": "بيقول", "bet2ol": "بتقول",
 }
+
+# Words ending in -a that keep a plain alef (adverbs and particles, not nouns).
+_KEEP_FINAL_A = {"hona", "hena", "bara", "gowa", "wara", "fo2", "ta7t"}
 
 _TOKEN = re.compile(r"[A-Za-z0-9']+")
 _PREFIX_AL = re.compile(r"^(el|al)(?=[a-z0-9']{2,})", re.I)
@@ -71,7 +89,10 @@ def _convert_word(w: str) -> str:
                 if i == 0:
                     out.append(_VOWELS_INITIAL[c])
                 elif i == n - 1:
-                    out.append(_VOWELS_FINAL[c])
+                    if c == "a" and n >= 4 and lw not in _KEEP_FINAL_A:
+                        out.append("ة")  # word-final -a is usually ta marbuta (madrasa -> مدرسة)
+                    else:
+                        out.append(_VOWELS_FINAL[c])
                 elif c in "ou" and out and out[-1] != "و":
                     out.append("و")      # long o/u is usually written
                 elif c == "i" and i + 1 < n and out and out[-1] != "ي":

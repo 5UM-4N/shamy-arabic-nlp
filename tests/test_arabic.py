@@ -30,7 +30,7 @@ def test_normalize_defaults():
     ("ma3lesh", "معلش"),
     ("el kitab", "ال كتاب"),
     ("elkitab", "الكتاب"),
-    ("2ahwa", "ءهوا"),
+    ("2ahwa", "قهوة"),
     ("mohamed 2024", "محمد 2024"),
 ])
 def test_arabizi_cases(src, exp):
@@ -41,6 +41,25 @@ def test_arabizi_digits_letters_and_digraphs():
     assert out.startswith("ش") and "خ" in out
     assert "غ" in arabizi_to_arabic("8ali") and "ق" in arabizi_to_arabic("9alb")
     assert "ط" in arabizi_to_arabic("6ayyib")
+
+@pytest.mark.parametrize("src,exp", [
+    ("ana 3ayez a2ol 7aga", "انا عايز اقول حاجة"),
+    ("3ayez 7aga", "عايز حاجة"),
+    ("a2olak", "اقولك"),
+    ("howa 3ayez y2ol 7aga", "هو عايز يقول حاجة"),
+    ("e7na 3ayezin n2ol 7aga", "احنا عايزين نقول حاجة"),
+    ("ana raye7 el madrasa", "انا رايح ال مدرسة"),
+    ("madrasa", "مدرسة"),
+    ("el7aga", "الحاجة"),
+    ("hona", "هنا"),
+    ("3ashan keda", "عشان كده"),
+    ("2alb", "قلب"),
+])
+def test_arabizi_egyptian_words(src, exp):
+    """Regression tests for the words the letter rules used to mangle:
+    2 as qaf, word-final -a as ta marbuta, and common Egyptian lexicon entries."""
+    assert arabizi_to_arabic(src) == exp
+
 
 def test_arabizi_keeps_punctuation_and_arabic():
     assert arabizi_to_arabic("ahlan, ezayak?") == "اهلا، ازيك؟"

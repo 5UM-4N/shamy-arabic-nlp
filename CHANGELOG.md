@@ -3,6 +3,21 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-01
+
+Arabizi quality and metadata release. No API changes.
+
+### Fixed
+- `arabizi_to_arabic()` no longer mangles common Egyptian words. Added lexicon entries for `3ayez`/`3ayza`/`3awza`, `a2ol`/`a2olak`, `7aga`/`7agat`, `3ashan`, the pronouns `howa`/`heya`/`homa`/`e7na`, the verbs `raye7`/`gay`/`y2ol`/`2olt`, and the qaf words `2alb`/`2ahwa`.
+- A word-final `-a` in an unknown word is now written as ta marbuta (`madrasa` -> `مدرسة`) instead of alef, with an exception list for particles such as `hona`, `bara` and `gowa`.
+- Regression tests for all of the above, including the sentence from the README.
+
+### Changed
+- README: the `predict_proba()` example now shows the real output, and the limits section explains the `2` = hamza/qaf ambiguity and the ta marbuta rule.
+- Project URLs point at the current repository.
+
+[0.1.2]: https://github.com/omarelshamy25x/shamy-arabic-nlp/releases/tag/v0.1.2
+
 ## [0.1.1] - 2026-12-01
 
 Documentation and packaging release. No API changes.
