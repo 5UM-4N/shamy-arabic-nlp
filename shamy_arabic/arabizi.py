@@ -46,7 +46,7 @@ LEXICON = {
     "3awez": "عاوز", "3awza": "عاوزة", "3awzin": "عاوزين",
     "a2ol": "اقول", "a2olak": "اقولك", "a2olk": "اقولك", "a2olo": "اقوله", "a2olha": "اقولها",
     "7aga": "حاجة", "7agat": "حاجات", "7agteen": "حاجتين",
-    "3ashan": "عشان", "3ala4an": "عشان", "ma3a": "مع", "ma3aya": "معايا", "ma3ak": "معاك", "ta3weed": "تعويض",
+    "3ashan": "عشان", "3ala4an": "عشان", "ma3a": "مع", "ma3aya": "معايا", "ma3ak": "معاك", "estethmar": "استثمار", "ta3weed": "تعويض",
     "hona": "هنا", "hena": "هنا", "bara": "برا", "gowa": "جوه",
     "keda": "كده", "kda": "كده", "awwy": "اوي", "khales": "خالص",
     # pronouns, common verbs and nouns the letter rules mangle
