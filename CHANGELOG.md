@@ -12,7 +12,7 @@ Documentation and packaging release. No API changes.
 - Added `[project.urls]` (homepage, source, PyPI) and trove classifiers.
 - Added a GitHub Actions workflow that runs the test suite on Python 3.8 to 3.13.
 
-[0.1.1]: https://github.com/omarelshamyx-dotcom/shamy-arabic-nlp/releases/tag/v0.1.1
+[0.1.1]: https://github.com/omarelshamy25x/shamy-arabic-nlp/releases/tag/v0.1.1
 
 ## [0.1.0] - 2026-12-01
 
@@ -24,4 +24,4 @@ First public release.
 - `DialectClassifier`, a multinomial Naive Bayes baseline over word and character n-grams for MSA, Egyptian, Gulf, Levantine and Maghrebi Arabic, trainable on your own data and serializable to JSON.
 - A small original seed corpus (`shamy_arabic/_corpus.py`) and tests for every public function.
 
-[0.1.0]: https://github.com/omarelshamyx-dotcom/shamy-arabic-nlp/releases/tag/v0.1.0
+[0.1.0]: https://github.com/omarelshamy25x/shamy-arabic-nlp/releases/tag/v0.1.0

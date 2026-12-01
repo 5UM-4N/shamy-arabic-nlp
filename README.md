@@ -3,7 +3,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/shamy-arabic-nlp.svg)](https://pypi.org/project/shamy-arabic-nlp/)
 [![Python versions](https://img.shields.io/pypi/pyversions/shamy-arabic-nlp.svg)](https://pypi.org/project/shamy-arabic-nlp/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![tests](https://github.com/omarelshamyx-dotcom/shamy-arabic-nlp/actions/workflows/tests.yml/badge.svg)](https://github.com/omarelshamyx-dotcom/shamy-arabic-nlp/actions/workflows/tests.yml)
+[![tests](https://github.com/omarelshamy25x/shamy-arabic-nlp/actions/workflows/tests.yml/badge.svg)](https://github.com/omarelshamy25x/shamy-arabic-nlp/actions/workflows/tests.yml)
 
 Arabic text tools in pure Python: normalization, Arabizi (Latin chat Arabic) to Arabic script, and a trainable dialect classifier baseline. No dependencies, no models to download.
 
@@ -101,7 +101,7 @@ For real work, retrain on a proper dataset. MADAR and NADI are the usual startin
 ## Development
 
 ```bash
-git clone https://github.com/omarelshamyx-dotcom/shamy-arabic-nlp.git
+git clone https://github.com/omarelshamy25x/shamy-arabic-nlp.git
 cd shamy-arabic-nlp
 pip install -e .
 pip install pytest

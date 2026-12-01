@@ -20,8 +20,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/omarelshamyx-dotcom/shamy-arabic-nlp"
-Source = "https://github.com/omarelshamyx-dotcom/shamy-arabic-nlp"
+Homepage = "https://github.com/omarelshamy25x/shamy-arabic-nlp"
+Source = "https://github.com/omarelshamy25x/shamy-arabic-nlp"
 PyPI = "https://pypi.org/project/shamy-arabic-nlp/"
 
 [tool.setuptools]
