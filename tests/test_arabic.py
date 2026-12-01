@@ -118,3 +118,10 @@ def test_arabizi_variants_kept(src, exp):
 def test_estethmar_word():
     """Word contributed in PR #16."""
     assert arabizi_to_arabic("estethmar") == "استثمار"
+
+
+def test_names_saad_soad():
+    from shamy_arabic import arabizi_to_arabic
+    assert arabizi_to_arabic("saad") == "سعد"
+    assert arabizi_to_arabic("Saad") == "سعد"
+    assert arabizi_to_arabic("soad") == "سعاد"
