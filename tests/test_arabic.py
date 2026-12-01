@@ -125,3 +125,8 @@ def test_names_saad_soad():
     assert arabizi_to_arabic("saad") == "سعد"
     assert arabizi_to_arabic("Saad") == "سعد"
     assert arabizi_to_arabic("soad") == "سعاد"
+
+
+def test_ta5asous():
+    from shamy_arabic import arabizi_to_arabic
+    assert arabizi_to_arabic("ta5asous") == "تخصص"
