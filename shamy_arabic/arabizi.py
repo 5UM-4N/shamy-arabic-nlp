@@ -39,7 +39,8 @@ LEXICON = {
     "allah": "الله", "rabbena": "ربنا", "sah": "صح", "sa7": "صح", "tamam": "تمام",
     "mabrouk": "مبروك", "mabrook": "مبروك", "sabah": "صباح", "masa": "مساء", "masaa": "مساء", "el5eer": "الخير",
     "elkheir": "الخير", "elkhair": "الخير", "nour": "النور", "bokra": "بكرة", "bukra": "بكرة",
-    "enharda": "النهاردة", "inaharda": "النهاردة", "lesa": "لسه", "ta3ala": "تعالى", "ta3al": "تعال",
+    "enharda": "النهاردة", "inaharda": "النهاردة", "lesa": "لسه", "ta3ala": "تعالى", "ta3al": "تعال","ta5asous": "تخصص",
+
     # Egyptian words the letter rules get wrong: 2 for qaf, and nouns ending in -a
     # that are written with ta marbuta.
     "3ayez": "عايز", "3ayza": "عايزة", "3ayz": "عايز", "3ayzin": "عايزين", "3ayezin": "عايزين",
