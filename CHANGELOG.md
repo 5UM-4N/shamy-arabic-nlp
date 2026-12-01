@@ -5,11 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-### Fixed
-- `arabizi_to_arabic()` keeps `kter`, `gdn` and `masa` alongside the new `awiy` and `masaa` entries, so `masa el5eer` converts to مساء الخير again. Regression tests for all six spellings.
+## [0.1.3] - 2026-12-01
+
+Arabizi lexicon release. No API changes.
 
 ### Added
 - Lexicon entries `awiy` -> اوي and `masaa` -> مساء, contributed by [@elshamyomar11-source](https://github.com/elshamyomar11-source) in #6.
+
+### Fixed
+- `arabizi_to_arabic()` keeps `kter`, `gdn` and `masa` alongside the new `awiy` and `masaa` entries, so `masa el5eer` converts to مساء الخير again. Regression tests for all six spellings.
+
+[0.1.3]: https://github.com/omarelshamy25x/shamy-arabic-nlp/releases/tag/v0.1.3
 
 ## [0.1.2] - 2026-12-01
 
