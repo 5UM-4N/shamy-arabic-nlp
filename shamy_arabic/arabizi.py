@@ -28,7 +28,7 @@ LEXICON = {
     "insha2allah": "ان شاء الله", "inshaallah": "ان شاء الله", "mashallah": "ما شاء الله",
     "alhamdulillah": "الحمد لله", "wallah": "والله", "wallahi": "والله", "yalla": "يلا",
     "yala": "يلا", "ezayak": "ازيك", "ezzayak": "ازيك", "ezayek": "ازيك", "kifak": "كيفك",
-    "kifek": "كيفك", "shlonak": "شلونك", "shlonek": "شلونك", "eh": "ايه", "ayh": "ايه",
+    "kifek": "كيفك", "shlonak": "شلونك", "shlonek": "شلونك", "eh": "ايه", "ayh": "ايه", "Saad":"سعد" ,
     "leh": "ليه", "ezay": "ازاي", "feen": "فين", "fen": "فين", "emta": "امتى", "ma3lesh": "معلش",
     "maaleesh": "معلش", "la2": "لا", "aywa": "ايوه", "aywa": "ايوه", "tab3an": "طبعا",
     "kteer": "كتير", "kter": "كتير", "awi": "اوي", "awy": "اوي", "awiy": "اوي", "gedan": "جدا", "gdn": "جدا",
