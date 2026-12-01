@@ -1,0 +1,78 @@
+import pytest
+from shamy_arabic import (normalize, strip_diacritics, to_ascii_digits, squeeze_repeats,
+                          arabizi_to_arabic, is_arabizi, DialectClassifier, predict_dialect, DIALECTS)
+from shamy_arabic._corpus import TRAIN, TEST
+
+
+def test_strip_diacritics():
+    assert strip_diacritics("مُحَمَّدٌ") == "محمد"
+    assert strip_diacritics("كـــتاب") == "كتاب"
+
+def test_digits_and_repeats():
+    assert to_ascii_digits("٢٠٢٤ و۱۲") == "2024 و12"
+    assert squeeze_repeats("جداااا", 1) == "جدا"
+    assert squeeze_repeats("هههه", 2) == "هه"
+
+def test_normalize_defaults():
+    assert normalize("أَحْمَد  إبراهيم آمن؟") == "احمد ابراهيم امن?"
+    assert normalize("مصرررر ٣") == "مصر 3"
+    assert normalize("على", ya=True) == "علي"
+    assert normalize("مدرسة", ta_marbuta=True) == "مدرسه"
+    assert normalize("مدرسة") == "مدرسة"
+
+@pytest.mark.parametrize("src,exp", [
+    ("ana", "انا"),
+    ("ezayak ya habibi", "ازيك يا حبيبي"),
+    ("3arabi", "عربي"),
+    ("7abibi", "حبيبي"),
+    ("shukran", "شكرا"),
+    ("sa7 w mesh kteer", "صح و مش كتير"),
+    ("ma3lesh", "معلش"),
+    ("el kitab", "ال كتاب"),
+    ("elkitab", "الكتاب"),
+    ("2ahwa", "ءهوا"),
+    ("mohamed 2024", "محمد 2024"),
+])
+def test_arabizi_cases(src, exp):
+    assert arabizi_to_arabic(src) == exp
+
+def test_arabizi_digits_letters_and_digraphs():
+    out = arabizi_to_arabic("sh5s")
+    assert out.startswith("ش") and "خ" in out
+    assert "غ" in arabizi_to_arabic("8ali") and "ق" in arabizi_to_arabic("9alb")
+    assert "ط" in arabizi_to_arabic("6ayyib")
+
+def test_arabizi_keeps_punctuation_and_arabic():
+    assert arabizi_to_arabic("ahlan, ezayak?") == "اهلا، ازيك؟"
+    assert arabizi_to_arabic("مرحبا") == "مرحبا"
+
+def test_is_arabizi():
+    assert is_arabizi("ana 3ayez a2ol 7aga")
+    assert is_arabizi("ezayak ya habibi")
+    assert not is_arabizi("Hello how are you doing today")
+    assert not is_arabizi("مرحبا")
+    assert not is_arabizi("")
+
+def test_classifier_heldout_accuracy():
+    clf = DialectClassifier().fit(TRAIN)
+    acc = clf.accuracy(TEST)
+    print("held-out accuracy", acc)
+    assert acc >= 0.8
+
+def test_classifier_known_sentences():
+    assert predict_dialect("ازيك يا باشا عامل ايه النهاردة") == "EGY"
+    assert predict_dialect("شو بدك تعمل هلق") == "LEV"
+    assert predict_dialect("ابغى اروح الحين وش تبي") == "GLF"
+    assert predict_dialect("واش نتا غادي تجي دابا بزاف") == "MAG"
+    assert predict_dialect("يجب علينا أن نحافظ على البيئة") == "MSA"
+
+def test_proba_and_save_load(tmp_path):
+    clf = DialectClassifier().fit(TRAIN)
+    p = clf.predict_proba("انا مش عارف ايه ده")
+    assert abs(sum(p.values()) - 1) < 1e-9 and set(p) == set(DIALECTS)
+    f = tmp_path / "m.json"; clf.save(f)
+    clf2 = DialectClassifier.load(f)
+    assert clf2.predict("ايه الحلاوة دي") == clf.predict("ايه الحلاوة دي")
+
+def test_pipeline_arabizi_then_dialect():
+    assert predict_dialect(arabizi_to_arabic("ezayak ya basha eh el a5bar")) == "EGY"

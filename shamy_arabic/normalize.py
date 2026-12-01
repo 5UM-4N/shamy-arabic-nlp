@@ -1,0 +1,55 @@
+"""Arabic text normalization."""
+import re
+
+_DIACRITICS = re.compile("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]")
+_TATWEEL = "\u0640"
+_AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
+_ALEF = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا"})
+_PUNCT = str.maketrans({"؟": "?", "،": ",", "؛": ";", "٪": "%"})
+_REPEAT = re.compile(r"(.)\1{2,}")
+_SPACES = re.compile(r"\s+")
+
+
+def strip_diacritics(text: str) -> str:
+    """Remove tashkeel (harakat, shadda, sukun, dagger alef) and tatweel."""
+    return _DIACRITICS.sub("", text).replace(_TATWEEL, "")
+
+
+def to_ascii_digits(text: str) -> str:
+    """Arabic-Indic and Persian digits to 0-9."""
+    return text.translate(_AR_DIGITS)
+
+
+def squeeze_repeats(text: str, keep: int = 2) -> str:
+    """Collapse runs of 3+ identical characters ('جداااا' -> 'جدا' when keep=1)."""
+    return _REPEAT.sub(lambda m: m.group(1) * keep, text)
+
+
+def normalize(text: str, *, alef: bool = True, ya: bool = False, ta_marbuta: bool = False,
+              digits: bool = True, punct: bool = True, repeats: int = 1,
+              diacritics: bool = True) -> str:
+    """Normalize Arabic text.
+
+    alef: أ إ آ -> ا          ya: ى -> ي           ta_marbuta: ة -> ه
+    digits: ٠-٩ -> 0-9        punct: ؟ ، ؛ -> ? , ;
+    repeats: collapse 3+ repeated chars to this many (0 disables)
+    Defaults are conservative: ya and ta_marbuta are left alone because
+    they change meaning in dialects (e.g. Egyptian ة/ه and ى/ي differ in spelling habits).
+    """
+    if diacritics:
+        text = strip_diacritics(text)
+    else:
+        text = text.replace(_TATWEEL, "")
+    if alef:
+        text = text.translate(_ALEF)
+    if ya:
+        text = text.replace("ى", "ي")
+    if ta_marbuta:
+        text = text.replace("ة", "ه")
+    if digits:
+        text = to_ascii_digits(text)
+    if punct:
+        text = text.translate(_PUNCT)
+    if repeats:
+        text = squeeze_repeats(text, repeats)
+    return _SPACES.sub(" ", text).strip()

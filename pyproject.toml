@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shamy-arabic-nlp"
+version = "0.1.0"
+description = "Arabic normalizer, Arabizi to Arabic converter and dialect classifier baseline. Pure Python. By Omar Elshamy."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Omar Elshamy" }]
+requires-python = ">=3.8"
+keywords = ["arabic", "nlp", "arabizi", "dialect", "egyptian", "normalization"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Natural Language :: Arabic",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+[project.urls]
+Homepage = "https://github.com/omarelshamyx-dotcom/shamy-arabic-nlp"
+Source = "https://github.com/omarelshamyx-dotcom/shamy-arabic-nlp"
+PyPI = "https://pypi.org/project/shamy-arabic-nlp/"
+
+[tool.setuptools]
+packages = ["shamy_arabic"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
