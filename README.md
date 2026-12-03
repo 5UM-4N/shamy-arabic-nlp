@@ -19,6 +19,26 @@ Arabic text tools in pure Python: normalization, Arabizi (Latin chat Arabic) to 
 'EGY'
 ```
 
+## بداية سريعة
+
+```bash
+pip install shamy-arabic-nlp
+```
+
+```python
+>>> from shamy_arabic import normalize, arabizi_to_arabic, predict_dialect
+>>> normalize("أَهْلاً بِكُم ١٢٣ جداااا؟")
+'اهلا بكم 123 جدا?'
+>>> arabizi_to_arabic("ezayak ya 7abibi")
+'ازيك يا حبيبي'
+>>> predict_dialect("ازيك يا صاحبي عامل ايه")
+'EGY'
+```
+
+الأولى توحّد النص (تشيل التشكيل وتوحّد الألف وتحوّل الأرقام العربية وتقصّر الحروف المطوّلة). الثانية تحوّل الفرانكو إلى حروف عربية. الثالثة تخمّن اللهجة.
+
+تنبيه: المكتبة نموذج أساسي بسيط (baseline) مدرّب على مجموعة صغيرة، وليست نموذجاً مدرّباً على نطاق واسع، فالنتائج تقريبية خصوصاً مع الجمل القصيرة أو المختلطة.
+
 ## What is in here
 
 1. **Normalizer** (`shamy_arabic.normalize`): strips tashkeel and tatweel, unifies alef forms, converts Arabic-Indic and Persian digits to 0-9, maps Arabic punctuation, collapses stretched letters and extra whitespace. Every rule is a keyword argument you can turn off.
