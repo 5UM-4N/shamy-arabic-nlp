@@ -91,7 +91,7 @@ predict_dialect("ازيك يا باشا عامل ايه")   # 'EGY'
 | `is_arabizi` | `(text)` | Heuristic: Latin letters plus Arabizi digits or known words. |
 | `DialectClassifier` | `(alpha=0.3)` | `.fit(data)`, `.predict(text)`, `.predict_proba(text)`, `.accuracy(data)`, `.save(path)`, `DialectClassifier.load(path)`. |
 | `default_classifier` | `()` | Lazily trained classifier over the built-in corpus. |
-| `predict_dialect` | `(text)` | One of `DIALECTS = ("MSA", "EGY", "GLF", "LEV", "MAG")`. |
+| `predict_dialect` | `(text)` | One of `DIALECTS = ("MSA", "EGY", "GLF", "LEV", "MAG")`, or `None` for empty or whitespace-only text. |
 
 ### Training on your own data
 

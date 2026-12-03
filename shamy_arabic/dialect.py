@@ -2,6 +2,7 @@
 Pure Python. Trained on a small built-in seed corpus by default; retrain with your own data."""
 import json
 import math
+from typing import Optional
 from collections import Counter, defaultdict
 
 from .normalize import normalize
@@ -114,6 +115,10 @@ def default_classifier() -> DialectClassifier:
     return _default
 
 
-def predict_dialect(text: str) -> str:
-    """Predict one of MSA, EGY, GLF, LEV, MAG using the built-in toy baseline."""
+def predict_dialect(text: str) -> Optional[str]:
+    """Predict one of MSA, EGY, GLF, LEV, MAG using the built-in toy baseline.
+
+    Returns None if text is empty or only whitespace."""
+    if not text.strip():
+        return None
     return default_classifier().predict(text)

@@ -122,6 +122,10 @@ def test_classifier_known_sentences():
     assert predict_dialect("واش نتا غادي تجي دابا بزاف") == "MAG"
     assert predict_dialect("يجب علينا أن نحافظ على البيئة") == "MSA"
 
+@pytest.mark.parametrize("text", ["", "   ", "\n\t"])
+def test_predict_dialect_blank_returns_none(text):
+    assert predict_dialect(text) is None
+
 def test_proba_and_save_load(tmp_path):
     clf = DialectClassifier().fit(TRAIN)
     p = clf.predict_proba("انا مش عارف ايه ده")
