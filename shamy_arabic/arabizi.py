@@ -73,7 +73,8 @@ _ARABIZI_VOWEL_PAIRS = {"ee", "oo", "aa", "ou", "ei", "ai", "ay"}
 def _looks_english(rest: str) -> bool:
     if "ph" in rest or "ck" in rest:
         return True
-    for pair in re.findall(r"[aeiou]{2}", rest):
+    # overlapping lookahead: findall alone would skip "ua" inside "oua"
+    for pair in re.findall(r"(?=([aeiou]{2}))", rest):
         if pair not in _ARABIZI_VOWEL_PAIRS:
             return True
     return False

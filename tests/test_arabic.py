@@ -136,6 +136,7 @@ def test_ta5asous():
     ("elephant", "البهنت"),   # "ph" is not Arabizi: the el- is part of the word, not the article
     ("alien", "الين"),        # "ie" is not an Arabizi vowel pair
     ("election", "الكتيون"),  # "io" is not an Arabizi vowel pair
+    ("eloua", "الوة"),        # "ua" follows the allowed "ou" and overlaps with it
 ])
 def test_el_al_prefix_not_taken_for_english_spellings(word, expected):
     assert arabizi_to_arabic(word) == expected
