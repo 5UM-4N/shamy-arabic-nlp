@@ -204,3 +204,25 @@ def test_normalize_keeps_digit_runs(src, expected):
 def test_squeeze_repeats_leaves_digit_runs():
     assert squeeze_repeats("aaa1000", 1) == "a1000"
     assert squeeze_repeats("1000", 2) == "1000"
+
+
+@pytest.mark.parametrize("src,options,expected", [
+    ("10000000", {}, "10000000"),
+    ("١٠٠٠٠٠٠٠", {}, "10000000"),
+    ("سعر 10000000 جنيه", {}, "سعر 10000000 جنيه"),
+    ("جداااا 1000", {}, "جدا 1000"),
+    ("3.14", {}, "3.14"),
+    ("1,000,000", {}, "1,000,000"),
+    ("١٠٠٠٠٠٠٠", {"digits": False}, "١٠٠٠٠٠٠٠"),
+    ("٠٠٠٠", {"digits": False}, "٠٠٠٠"),
+    ("جداااا 1000", {"repeats": 0}, "جداااا 1000"),
+    ("جداااا 1000", {"repeats": 2}, "جداا 1000"),
+    ("0000", {"repeats": 0}, "0000"),
+    ("0000", {"repeats": 2}, "0000"),
+    ("٠٠٠٠", {"digits": False, "repeats": 0}, "٠٠٠٠"),
+    ("٠٠٠٠", {"digits": False, "repeats": 2}, "٠٠٠٠"),
+    ("3.14 1,000,000", {"repeats": 0}, "3.14 1,000,000"),
+    ("3.14 1,000,000", {"repeats": 2}, "3.14 1,000,000"),
+])
+def test_normalize_preserves_numbers_across_options(src, options, expected):
+    assert normalize(src, **options) == expected
