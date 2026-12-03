@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `normalize()` converts the Arabic decimal and thousands separators when digit normalization is enabled; `to_ascii_digits()` remains limited to digit conversion.
 
 ### Fixed
+- `arabizi_to_arabic()` preserves HTTP(S)/www URLs and common email addresses, including query and fragment punctuation, while converting surrounding Arabizi words.
 - `DialectClassifier.load()` now raises a path-specific `ValueError` for malformed JSON or saved models missing `alpha`, `counts`, or `priors`, instead of leaking parsing or key errors.
 - `arabizi_to_arabic()` no longer converts `@mentions` and `#hashtags`; a token starting with `@` or `#` is returned unchanged, so the mention or tag keeps working where the text was typed.
 
