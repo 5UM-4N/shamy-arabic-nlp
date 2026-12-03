@@ -4,6 +4,7 @@ import re
 _DIACRITICS = re.compile("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]")
 _TATWEEL = "\u0640"
 _AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
+_AR_NUMBER_SEPARATORS = str.maketrans({"٫": ".", "٬": ","})
 _ALEF = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا"})
 _ARABIC_LOOKALIKES = str.maketrans({"ک": "ك", "ی": "ي", "ھ": "ه"})
 _PUNCT = str.maketrans({"؟": "?", "،": ",", "؛": ";", "٪": "%"})
@@ -41,7 +42,7 @@ def normalize(text: str, *, alef: bool = True, ya: bool = False, ta_marbuta: boo
     """Normalize Arabic text.
 
     alef: أ إ آ -> ا          ya: ى -> ي           ta_marbuta: ة -> ه
-    digits: ٠-٩ -> 0-9        punct: ؟ ، ؛ -> ? , ;
+    digits: ٠-٩ -> 0-9; ٫ ٬ -> . ,    punct: ؟ ، ؛ -> ? , ;
     repeats: collapse 3+ repeated chars to this many (0 disables)
     Defaults are conservative: ya and ta_marbuta are left alone because
     they change meaning in dialects (e.g. Egyptian ة/ه and ى/ي differ in spelling habits).
@@ -58,7 +59,7 @@ def normalize(text: str, *, alef: bool = True, ya: bool = False, ta_marbuta: boo
     if ta_marbuta:
         text = text.replace("ة", "ه")
     if digits:
-        text = to_ascii_digits(text)
+        text = to_ascii_digits(text).translate(_AR_NUMBER_SEPARATORS)
     if punct:
         text = text.translate(_PUNCT)
     if repeats:
