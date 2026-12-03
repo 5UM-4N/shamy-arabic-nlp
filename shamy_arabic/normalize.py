@@ -5,6 +5,7 @@ _DIACRITICS = re.compile("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]")
 _TATWEEL = "\u0640"
 _AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 _ALEF = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا"})
+_ARABIC_LOOKALIKES = str.maketrans({"ک": "ك", "ی": "ي", "ھ": "ه"})
 _PUNCT = str.maketrans({"؟": "?", "،": ",", "؛": ";", "٪": "%"})
 _REPEAT = re.compile(r"(?!\d)(.)\1{2,}")
 _SPACES = re.compile(r"\s+")
@@ -49,6 +50,7 @@ def normalize(text: str, *, alef: bool = True, ya: bool = False, ta_marbuta: boo
         text = strip_diacritics(text)
     else:
         text = text.replace(_TATWEEL, "")
+    text = text.translate(_ARABIC_LOOKALIKES)
     if alef:
         text = text.translate(_ALEF)
     if ya:
