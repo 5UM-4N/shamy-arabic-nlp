@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- Tests for preserving alef forms, digits, punctuation, repeated letters and diacritics when their normalization steps are disabled.
+
 ## [0.1.3] - 2026-12-01
 
 Arabizi lexicon release. No API changes.
