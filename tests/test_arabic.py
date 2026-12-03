@@ -225,6 +225,21 @@ def test_squeeze_repeats_leaves_digit_runs():
     assert squeeze_repeats("1000", 2) == "1000"
 
 
+def test_arabizi_leaves_mentions_and_hashtags():
+    assert arabizi_to_arabic("@ahmed7 shof da") == "@ahmed7 شوف ده"
+    assert arabizi_to_arabic("#ana_7abibi") == "#ana_7abibi"
+    assert arabizi_to_arabic("@user #tag 7abibi") == "@user #tag حبيبي"
+
+
+@pytest.mark.parametrize("src,expected", [
+    ("@ahmed7", "@ahmed7"),
+    ("#tag", "#tag"),
+    ("mohamed 2024 @mohamed_2024", "محمد 2024 @mohamed_2024"),
+])
+def test_arabizi_handles_stay_verbatim(src, expected):
+    assert arabizi_to_arabic(src) == expected
+
+
 @pytest.mark.parametrize("src,options,expected", [
     ("10000000", {}, "10000000"),
     ("١٠٠٠٠٠٠٠", {}, "10000000"),
