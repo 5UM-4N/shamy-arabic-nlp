@@ -148,3 +148,14 @@ def test_el_al_prefix_not_taken_for_english_spellings(word, expected):
 def test_el_prefix_kept_for_arabizi_words(word, expected):
     assert arabizi_to_arabic(word) == expected
     assert arabizi_to_arabic(word.replace("el", "al", 1)) == expected
+
+
+def test_version_matches_pyproject():
+    import pathlib
+    import re
+    import shamy_arabic
+
+    pyproject = pathlib.Path(__file__).resolve().parents[1] / "pyproject.toml"
+    match = re.search(r'^version\s*=\s*"([^"]+)"', pyproject.read_text(encoding="utf-8"), re.MULTILINE)
+    assert match is not None
+    assert shamy_arabic.__version__ == match.group(1)
