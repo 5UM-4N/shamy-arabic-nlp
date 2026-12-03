@@ -285,3 +285,23 @@ def test_classifier_load_rejects_invalid_json(tmp_path, contents):
 
     assert "not a valid saved DialectClassifier model" in str(exc_info.value)
 
+@pytest.mark.parametrize("src,expected", [
+    ("ab3tli email ana@mail.com", "ابعتلي اميل ana@mail.com"),
+    ("shof https://example.com/page", "شوف https://example.com/page"),
+    ("shof http://example.com:8080/a%20b", "شوف http://example.com:8080/a%20b"),
+    ("shof WWW.Example.com/7abibi", "شوف WWW.Example.com/7abibi"),
+    ("ana First.Last+tag@sub.example.co.uk", "انا First.Last+tag@sub.example.co.uk"),
+    ("ana user_name@my-domain.example, 7abibi?", "انا user_name@my-domain.example، حبيبي؟"),
+    ("shof https://example.com/search?q=ana,7abibi&next=a?b#part",
+     "شوف https://example.com/search?q=ana,7abibi&next=a?b#part"),
+    ("shof https://example.com/?q=a,", "شوف https://example.com/?q=a,"),
+    ("shof (https://example.com/page), 7abibi?", "شوف (https://example.com/page)، حبيبي؟"),
+    ("shof https://example.com/page?", "شوف https://example.com/page؟"),
+    ("ana@mail.com https://example.com/#tag", "ana@mail.com https://example.com/#tag"),
+    ("@user #tag 7abibi", "@user #tag حبيبي"),
+    ("ahlan, ezayak?", "اهلا، ازيك؟"),
+    ("مرحبا,?", "مرحبا,?"),
+    ("", ""),
+])
+def test_arabizi_preserves_links_and_emails(src, expected):
+    assert arabizi_to_arabic(src) == expected

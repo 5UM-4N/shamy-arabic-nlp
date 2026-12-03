@@ -67,6 +67,19 @@ _TOKEN = re.compile(r"[A-Za-z0-9']+")
 # was typed.
 _HANDLE = r"[@#][A-Za-z0-9_]+"
 _TOKEN_OR_HANDLE = re.compile(_HANDLE + "|[A-Za-z0-9']+")
+# Match links and common email addresses before words, handles or punctuation.
+# URL queries and fragments may contain literal commas and question marks.
+_URL = r'(?i:https?://|www\.)[^\s<>"،؟]+'
+_EMAIL = (
+    r"(?<![A-Za-z0-9_.%+'@-])"
+    r"[A-Za-z0-9_%+'-]+(?:\.[A-Za-z0-9_%+'-]+)*@"
+    r"(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+"
+    r"[A-Za-z]{2,}(?![A-Za-z0-9_-])"
+)
+_CONVERSION_TOKEN = re.compile(
+    r"(?P<url>" + _URL + r")|(?P<email>" + _EMAIL + r")|"
+    + _HANDLE + r"|[A-Za-z0-9']+|[?,]"
+)
 _PREFIX_AL = re.compile(r"^(el|al)(?=[a-z0-9']{2,})", re.I)
 # Spellings that Arabizi does not use but ordinary English does: "ph", "ck", and vowel pairs
 # other than the ones in _DIGRAPHS (ee oo aa ou ei ai ay). If the part after el/al contains
@@ -143,11 +156,29 @@ def is_arabizi(text: str) -> bool:
 
 
 def arabizi_to_arabic(text: str) -> str:
-    """Convert Arabizi words to Arabic script, leaving punctuation, spaces and Arabic text intact.
-    Pure numbers (e.g. '2024', '10') stay as digits."""
+    """Convert Arabizi words to Arabic script, preserving spaces and Arabic text.
+
+    Numbers, mentions, hashtags, HTTP(S)/www links and common email addresses
+    stay unchanged. Outside links, commas and question marks become Arabic
+    punctuation. A trailing comma or question mark on a URL without a query
+    or fragment is treated as sentence punctuation.
+    """
+    if not _TOKEN_OR_HANDLE.search(text):
+        return text
+
     def repl(m):
         tok = m.group(0)
-        if tok[0] in "@#" or tok.isdigit():
+        if m.lastgroup == "url":
+            bare = tok.rstrip(",?")
+            if "?" not in bare and "#" not in bare:
+                return bare + tok[len(bare):].replace("?", "؟").replace(",", "،")
             return tok
+        if m.lastgroup == "email" or tok[0] in "@#" or tok.isdigit():
+            return tok
+        if tok == "?":
+            return "؟"
+        if tok == ",":
+            return "،"
         return _convert_word(tok)
-    return _TOKEN_OR_HANDLE.sub(repl, text).replace("?", "؟").replace(",", "،") if _TOKEN_OR_HANDLE.search(text) else text
+
+    return _CONVERSION_TOKEN.sub(repl, text)
