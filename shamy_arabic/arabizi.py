@@ -56,6 +56,7 @@ LEXICON = {
     "raye7": "رايح", "ray7": "رايح", "rayha": "رايحة", "gay": "جاي", "gayya": "جاية",
     "y2ol": "يقول", "t2ol": "تقول", "n2ol": "نقول", "2ol": "قول", "2olt": "قلت",
     "by2ol": "بيقول", "bet2ol": "بتقول",
+    "7ob": "حب", "7obi": "حبي", "7obak": "حبك",
 }
 
 # Words ending in -a that keep a plain alef (adverbs and particles, not nouns).
