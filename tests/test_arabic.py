@@ -141,3 +141,14 @@ def test_squeeze_repeats_rejects_keep_below_one(keep):
 def test_normalize_repeats_zero_leaves_repeats_alone():
     assert normalize("مصرررر", repeats=0) == "مصرررر"
     assert squeeze_repeats("aaab", 1) == "ab"
+
+
+def test_version_matches_pyproject():
+    import pathlib
+    import re
+    import shamy_arabic
+
+    pyproject = pathlib.Path(__file__).resolve().parents[1] / "pyproject.toml"
+    match = re.search(r'^version\s*=\s*"([^"]+)"', pyproject.read_text(encoding="utf-8"), re.MULTILINE)
+    assert match is not None
+    assert shamy_arabic.__version__ == match.group(1)
