@@ -62,6 +62,11 @@ LEXICON = {
 _KEEP_FINAL_A = {"hona", "hena", "bara", "gowa", "wara", "fo2", "ta7t"}
 
 _TOKEN = re.compile(r"[A-Za-z0-9']+")
+# Tokens starting with @ or # are usernames or hashtags. They must pass through
+# unchanged: converting their letters would break the mention or tag where the text
+# was typed.
+_HANDLE = r"[@#][A-Za-z0-9_]+"
+_TOKEN_OR_HANDLE = re.compile(_HANDLE + "|[A-Za-z0-9']+")
 _PREFIX_AL = re.compile(r"^(el|al)(?=[a-z0-9']{2,})", re.I)
 # Spellings that Arabizi does not use but ordinary English does: "ph", "ck", and vowel pairs
 # other than the ones in _DIGRAPHS (ee oo aa ou ei ai ay). If the part after el/al contains
@@ -142,7 +147,7 @@ def arabizi_to_arabic(text: str) -> str:
     Pure numbers (e.g. '2024', '10') stay as digits."""
     def repl(m):
         tok = m.group(0)
-        if tok.isdigit():
+        if tok[0] in "@#" or tok.isdigit():
             return tok
         return _convert_word(tok)
-    return _TOKEN.sub(repl, text).replace("?", "؟").replace(",", "،") if _TOKEN.search(text) else text
+    return _TOKEN_OR_HANDLE.sub(repl, text).replace("?", "؟").replace(",", "،") if _TOKEN_OR_HANDLE.search(text) else text
