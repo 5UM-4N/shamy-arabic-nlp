@@ -58,6 +58,8 @@ def test_normalize_disabled_steps(options, src, expected):
     ("elkitab", "الكتاب"),
     ("2ahwa", "قهوة"),
     ("mohamed 2024", "محمد 2024"),
+    ("7ob", "حب"),
+    ("el7ob", "الحب"),
 ])
 def test_arabizi_cases(src, exp):
     assert arabizi_to_arabic(src) == exp
