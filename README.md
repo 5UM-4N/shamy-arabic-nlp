@@ -89,7 +89,7 @@ predict_dialect("ازيك يا باشا عامل ايه")   # 'EGY'
 | `squeeze_repeats` | `(text, keep=2)` | Collapses runs of 3+ identical characters. |
 | `arabizi_to_arabic` | `(text)` | Converts Arabizi words, leaves Arabic text and numbers alone. |
 | `is_arabizi` | `(text)` | Heuristic: Latin letters plus Arabizi digits or known words. |
-| `DialectClassifier` | `(alpha=0.3)` | `.fit(data)`, `.predict(text)`, `.predict_proba(text)`, `.accuracy(data)`, `.save(path)`, `DialectClassifier.load(path)`. |
+| `DialectClassifier` | `(alpha=0.3)` | `.fit(data)`, `.predict(text)`, `.predict_proba(text)`, `.accuracy(data)`, `.save(path)`, `DialectClassifier.load(path)`. `predict`, `predict_proba` and `scores` raise `ValueError` ("classifier is not fitted") before `fit()`. |
 | `default_classifier` | `()` | Lazily trained classifier over the built-in corpus. |
 | `predict_dialect` | `(text)` | One of `DIALECTS = ("MSA", "EGY", "GLF", "LEV", "MAG")`, or `None` for empty or whitespace-only text. |
 
