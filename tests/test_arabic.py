@@ -20,6 +20,16 @@ def test_normalize_defaults():
     assert normalize("مدرسة", ta_marbuta=True) == "مدرسه"
     assert normalize("مدرسة") == "مدرسة"
 
+@pytest.mark.parametrize("src,expected", [
+    ("کتاب", "كتاب"),
+    ("علی", "علي"),
+    ("ھذا", "هذا"),
+    ("پگچڤ", "پگچڤ"),
+    ("كتاب علي هذا", "كتاب علي هذا"),
+])
+def test_normalize_persian_urdu_lookalikes(src, expected):
+    assert normalize(src) == expected
+
 @pytest.mark.parametrize("options,src,expected", [
     ({"alef": False}, "أحمد", "أحمد"),
     ({"digits": False}, "٣", "٣"),
