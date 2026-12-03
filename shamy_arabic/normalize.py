@@ -21,7 +21,14 @@ def to_ascii_digits(text: str) -> str:
 
 
 def squeeze_repeats(text: str, keep: int = 2) -> str:
-    """Collapse runs of 3+ identical characters ('جداااا' -> 'جدا' when keep=1)."""
+    """Collapse runs of 3+ identical characters ('جداااا' -> 'جدا' when keep=1).
+
+    keep must be at least 1. keep=0 would delete every run of 3 or more characters
+    outright, so it raises ValueError. To leave repeats alone, skip the call
+    (normalize(repeats=0) does this).
+    """
+    if keep < 1:
+        raise ValueError("keep must be >= 1, got %r" % (keep,))
     return _REPEAT.sub(lambda m: m.group(1) * keep, text)
 
 

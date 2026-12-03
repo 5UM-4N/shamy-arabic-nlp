@@ -130,3 +130,14 @@ def test_names_saad_soad():
 def test_ta5asous():
     from shamy_arabic import arabizi_to_arabic
     assert arabizi_to_arabic("ta5asous") == "تخصص"
+
+
+@pytest.mark.parametrize("keep", [0, -1])
+def test_squeeze_repeats_rejects_keep_below_one(keep):
+    with pytest.raises(ValueError):
+        squeeze_repeats("aaab", keep)
+
+
+def test_normalize_repeats_zero_leaves_repeats_alone():
+    assert normalize("مصرررر", repeats=0) == "مصرررر"
+    assert squeeze_repeats("aaab", 1) == "ab"
