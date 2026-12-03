@@ -50,6 +50,9 @@ class DialectClassifier:
         return self
 
     def scores(self, text):
+        """Return log-scores per label. Raises ``ValueError`` if the classifier is not fitted."""
+        if not self.labels:
+            raise ValueError("classifier is not fitted: call fit() first")
         feats = _features(text)
         v = len(self.vocab) or 1
         out = {}

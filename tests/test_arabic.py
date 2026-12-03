@@ -316,3 +316,14 @@ def test_normalize_folds_presentation_forms():
     assert normalize("\ufdf2") == "\u0627\u0644\u0644\u0647"
     assert normalize("\ufee3\ufeae\ufea3\ufe92\ufe8e") == normalize("\u0645\u0631\u062d\u0628\u0627")
     assert normalize("\ufe8d\ufedf\ufeb4\ufefc\ufee1") == "\u0627\u0644\u0633\u0644\u0627\u0645"
+
+
+@pytest.mark.parametrize("method", ["predict", "predict_proba", "scores"])
+def test_unfitted_classifier_raises_not_fitted(method):
+    with pytest.raises(ValueError, match="not fitted"):
+        getattr(DialectClassifier(), method)("\u0645\u0631\u062d\u0628\u0627")
+
+
+def test_default_classifier_still_predicts_after_unfitted_check():
+    from shamy_arabic import default_classifier
+    assert default_classifier().predict("\u0627\u0632\u064a\u0643 \u064a\u0627 \u0628\u0627\u0634\u0627 \u0639\u0627\u0645\u0644 \u0627\u064a\u0647") in DIALECTS
