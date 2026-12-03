@@ -187,3 +187,20 @@ def test_version_matches_pyproject():
     match = re.search(r'^version\s*=\s*"([^"]+)"', pyproject.read_text(encoding="utf-8"), re.MULTILINE)
     assert match is not None
     assert shamy_arabic.__version__ == match.group(1)
+
+
+@pytest.mark.parametrize("src,expected", [
+    ("1000", "1000"),
+    ("2000000", "2000000"),
+    ("٢٠٠٠٠٠٠", "2000000"),
+    ("999", "999"),
+    ("جداااا", "جدا"),
+    ("سعر 1000 جنيهههه", "سعر 1000 جنيه"),
+])
+def test_normalize_keeps_digit_runs(src, expected):
+    assert normalize(src) == expected
+
+
+def test_squeeze_repeats_leaves_digit_runs():
+    assert squeeze_repeats("aaa1000", 1) == "a1000"
+    assert squeeze_repeats("1000", 2) == "1000"

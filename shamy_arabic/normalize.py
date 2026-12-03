@@ -6,7 +6,7 @@ _TATWEEL = "\u0640"
 _AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 _ALEF = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا"})
 _PUNCT = str.maketrans({"؟": "?", "،": ",", "؛": ";", "٪": "%"})
-_REPEAT = re.compile(r"(.)\1{2,}")
+_REPEAT = re.compile(r"(?!\d)(.)\1{2,}")
 _SPACES = re.compile(r"\s+")
 
 
@@ -22,6 +22,8 @@ def to_ascii_digits(text: str) -> str:
 
 def squeeze_repeats(text: str, keep: int = 2) -> str:
     """Collapse runs of 3+ identical characters ('جداااا' -> 'جدا' when keep=1).
+
+    Runs of digits are left alone, so numbers such as '1000' keep their zeros.
 
     keep must be at least 1. keep=0 would delete every run of 3 or more characters
     outright, so it raises ValueError. To leave repeats alone, skip the call

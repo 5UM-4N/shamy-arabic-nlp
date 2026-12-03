@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Tests for preserving alef forms, digits, punctuation, repeated letters and diacritics when their normalization steps are disabled.
 
 ### Fixed
+- `normalize()` and `squeeze_repeats()` no longer collapse runs of digits: `normalize("1000")` used to return `"10"` and `normalize("2000000")` returned `"20"`. Repeated letters are still collapsed.
 - `DialectClassifier.accuracy()` now returns `0.0` for an empty mapping or iterable instead of raising `ZeroDivisionError`.
 - `arabizi_to_arabic()` no longer splits an `el`/`al` article off words whose remainder uses English-only spelling (`ph`, `ck`, or a vowel pair other than `ee oo aa ou ei ai ay`), so `elephant`, `alien` and `election` are converted as ordinary words. `el3eb`, `elkheir` and other Arabizi words keep the article. This is a spelling rule, not a word list, so some English words (for example `alert`) are still read as Arabizi.
 
