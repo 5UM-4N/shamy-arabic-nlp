@@ -88,6 +88,13 @@ def test_classifier_heldout_accuracy():
     print("held-out accuracy", acc)
     assert acc >= 0.8
 
+
+def test_classifier_accuracy_handles_empty_data():
+    clf = DialectClassifier().fit(TRAIN)
+    assert clf.accuracy({}) == 0.0
+    assert clf.accuracy([]) == 0.0
+    assert clf.accuracy([("ازيك يا باشا", "EGY")]) == 1.0
+
 def test_classifier_known_sentences():
     assert predict_dialect("ازيك يا باشا عامل ايه النهاردة") == "EGY"
     assert predict_dialect("شو بدك تعمل هلق") == "LEV"
