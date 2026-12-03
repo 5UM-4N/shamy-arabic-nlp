@@ -13,6 +13,11 @@ def test_digits_and_repeats():
     assert squeeze_repeats("جداااا", 1) == "جدا"
     assert squeeze_repeats("هههه", 2) == "هه"
 
+def test_normalize_arabic_number_separators():
+    assert normalize("٣٫١٤ و ١٬٢٣٤") == "3.14 و 1,234"
+    assert normalize("٣٫١٤", digits=False) == "٣٫١٤"
+    assert to_ascii_digits("٣٫١٤") == "3٫14"
+
 def test_normalize_defaults():
     assert normalize("أَحْمَد  إبراهيم آمن؟") == "احمد ابراهيم امن?"
     assert normalize("مصرررر ٣") == "مصر 3"
