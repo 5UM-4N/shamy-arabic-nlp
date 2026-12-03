@@ -305,3 +305,10 @@ def test_classifier_load_rejects_invalid_json(tmp_path, contents):
 ])
 def test_arabizi_preserves_links_and_emails(src, expected):
     assert arabizi_to_arabic(src) == expected
+
+
+def test_normalize_folds_presentation_forms():
+    assert normalize("\ufefb") == "\u0644\u0627"
+    assert normalize("\ufdf2") == "\u0627\u0644\u0644\u0647"
+    assert normalize("\ufee3\ufeae\ufea3\ufe92\ufe8e") == normalize("\u0645\u0631\u062d\u0628\u0627")
+    assert normalize("\ufe8d\ufedf\ufeb4\ufefc\ufee1") == "\u0627\u0644\u0633\u0644\u0627\u0645"

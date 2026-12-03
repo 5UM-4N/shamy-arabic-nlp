@@ -1,6 +1,8 @@
 """Arabic text normalization."""
 import re
+import unicodedata
 
+_PRESENTATION_FORMS = re.compile("[\uFB50-\uFDFF\uFE70-\uFEFF]")
 _DIACRITICS = re.compile("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]")
 _TATWEEL = "\u0640"
 _AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
@@ -10,6 +12,14 @@ _ARABIC_LOOKALIKES = str.maketrans({"ک": "ك", "ی": "ي", "ھ": "ه"})
 _PUNCT = str.maketrans({"؟": "?", "،": ",", "؛": ";", "٪": "%"})
 _REPEAT = re.compile(r"(?!\d)(.)\1{2,}")
 _SPACES = re.compile(r"\s+")
+
+
+def fold_presentation_forms(text: str) -> str:
+    """Presentation forms (U+FB50-U+FDFF, U+FE70-U+FEFF) to normal Arabic letters.
+
+    Only characters in those ranges change, so digits, separators and other text stay as they are.
+    """
+    return _PRESENTATION_FORMS.sub(lambda m: unicodedata.normalize("NFKC", m.group(0)), text)
 
 
 def strip_diacritics(text: str) -> str:
@@ -47,6 +57,7 @@ def normalize(text: str, *, alef: bool = True, ya: bool = False, ta_marbuta: boo
     Defaults are conservative: ya and ta_marbuta are left alone because
     they change meaning in dialects (e.g. Egyptian ة/ه and ى/ي differ in spelling habits).
     """
+    text = fold_presentation_forms(text)
     if diacritics:
         text = strip_diacritics(text)
     else:
