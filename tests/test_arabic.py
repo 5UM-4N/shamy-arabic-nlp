@@ -130,3 +130,14 @@ def test_names_saad_soad():
 def test_ta5asous():
     from shamy_arabic import arabizi_to_arabic
     assert arabizi_to_arabic("ta5asous") == "تخصص"
+
+
+def test_version_matches_pyproject():
+    import pathlib
+    import re
+    import shamy_arabic
+
+    pyproject = pathlib.Path(__file__).resolve().parents[1] / "pyproject.toml"
+    match = re.search(r'^version\s*=\s*"([^"]+)"', pyproject.read_text(encoding="utf-8"), re.MULTILINE)
+    assert match is not None
+    assert shamy_arabic.__version__ == match.group(1)
