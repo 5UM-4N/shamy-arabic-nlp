@@ -77,7 +77,11 @@ def test_arabizi_keeps_punctuation_and_arabic():
 
 def test_is_arabizi():
     assert is_arabizi("ana 3ayez a2ol 7aga")
+    assert is_arabizi("ana 7abibi")
+    assert is_arabizi("salam 3alaykom")
     assert is_arabizi("ezayak ya habibi")
+    assert not is_arabizi("I love 3D movies")
+    assert not is_arabizi("H2O is water")
     assert not is_arabizi("Hello how are you doing today")
     assert not is_arabizi("مرحبا")
     assert not is_arabizi("")
