@@ -125,7 +125,15 @@ def is_arabizi(text: str) -> bool:
     toks = [t.lower() for t in _TOKEN.findall(text)]
     if not toks or re.search("[\u0600-\u06FF]", text):
         return False
-    hits = sum(1 for t in toks if t in LEXICON or re.search(r"[a-z][23567895]|[23567895][a-z]", t))
+    hits = sum(
+        1
+        for t in toks
+        if t in LEXICON
+        or (
+            sum(c.isalpha() for c in t) >= 3
+            and re.search(r"[a-z][2356789]|[2356789][a-z]", t)
+        )
+    )
     return hits / len(toks) >= 0.25
 
 
