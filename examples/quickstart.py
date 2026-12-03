@@ -1,5 +1,11 @@
 """Small tour of shamy-arabic-nlp. Run: python examples/quickstart.py"""
-from shamy_arabic import (
+import os
+import sys
+
+# Let the example run straight from a clone, without installing the package first.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+from shamy_arabic import (  # noqa: E402
     DialectClassifier,
     arabizi_to_arabic,
     is_arabizi,
