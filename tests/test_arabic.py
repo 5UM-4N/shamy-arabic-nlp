@@ -20,6 +20,16 @@ def test_normalize_defaults():
     assert normalize("مدرسة", ta_marbuta=True) == "مدرسه"
     assert normalize("مدرسة") == "مدرسة"
 
+@pytest.mark.parametrize("options,src,expected", [
+    ({"alef": False}, "أحمد", "أحمد"),
+    ({"digits": False}, "٣", "٣"),
+    ({"punct": False}, "متى؟", "متى؟"),
+    ({"repeats": 0}, "جدااااا", "جدااااا"),
+    ({"diacritics": False}, "كِــتاب", "كِتاب"),
+])
+def test_normalize_disabled_steps(options, src, expected):
+    assert normalize(src, **options) == expected
+
 @pytest.mark.parametrize("src,exp", [
     ("ana", "انا"),
     ("ezayak ya habibi", "ازيك يا حبيبي"),
