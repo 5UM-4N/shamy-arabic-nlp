@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 - Tests for preserving alef forms, digits, punctuation, repeated letters and diacritics when their normalization steps are disabled.
 
+### Fixed
+- `arabizi_to_arabic()` no longer splits an `el`/`al` article off words whose remainder uses English-only spelling (`ph`, `ck`, or a vowel pair other than `ee oo aa ou ei ai ay`), so `elephant`, `alien` and `election` are converted as ordinary words. `el3eb`, `elkheir` and other Arabizi words keep the article. This is a spelling rule, not a word list, so some English words (for example `alert`) are still read as Arabizi.
+
 ### Changed
 - `squeeze_repeats(text, keep=0)` now raises `ValueError` instead of silently deleting every run of 3 or more identical characters (`squeeze_repeats("aaab", 0)` used to return `"b"`). `normalize(repeats=0)` is unchanged and still leaves repeats alone.
 

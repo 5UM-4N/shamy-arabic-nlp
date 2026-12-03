@@ -142,6 +142,7 @@ def test_ta5asous():
     assert arabizi_to_arabic("ta5asous") == "تخصص"
 
 
+<<<<<<< HEAD
 @pytest.mark.parametrize("keep", [0, -1])
 def test_squeeze_repeats_rejects_keep_below_one(keep):
     with pytest.raises(ValueError):
@@ -151,6 +152,24 @@ def test_squeeze_repeats_rejects_keep_below_one(keep):
 def test_normalize_repeats_zero_leaves_repeats_alone():
     assert normalize("مصرررر", repeats=0) == "مصرررر"
     assert squeeze_repeats("aaab", 1) == "ab"
+=======
+@pytest.mark.parametrize("word,expected", [
+    ("elephant", "البهنت"),   # "ph" is not Arabizi: the el- is part of the word, not the article
+    ("alien", "الين"),        # "ie" is not an Arabizi vowel pair
+    ("election", "الكتيون"),  # "io" is not an Arabizi vowel pair
+    ("eloua", "الوة"),        # "ua" follows the allowed "ou" and overlaps with it
+])
+def test_el_al_prefix_not_taken_for_english_spellings(word, expected):
+    assert arabizi_to_arabic(word) == expected
+    # the old behaviour split off the article and converted the rest on its own
+    assert arabizi_to_arabic(word) != "ال" + arabizi_to_arabic(word[2:])
+
+
+@pytest.mark.parametrize("word,expected", [("el3eb", "العب"), ("elkheir", "الخير")])
+def test_el_prefix_kept_for_arabizi_words(word, expected):
+    assert arabizi_to_arabic(word) == expected
+    assert arabizi_to_arabic(word.replace("el", "al", 1)) == expected
+>>>>>>> main
 
 
 def test_version_matches_pyproject():
