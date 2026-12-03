@@ -73,7 +73,10 @@ class DialectClassifier:
         return max(sc, key=sc.get)
 
     def accuracy(self, data):
+        """Return the fraction of correct predictions, or ``0.0`` for no pairs."""
         pairs = [(t, l) for l, ts in data.items() for t in ts] if isinstance(data, dict) else list(data)
+        if not pairs:
+            return 0.0
         return sum(self.predict(t) == l for t, l in pairs) / len(pairs)
 
     def save(self, path):
