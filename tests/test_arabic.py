@@ -284,4 +284,4 @@ def test_classifier_load_rejects_invalid_json(tmp_path, contents):
         DialectClassifier.load(path)
 
     assert "not a valid saved DialectClassifier model" in str(exc_info.value)
-\n
+
