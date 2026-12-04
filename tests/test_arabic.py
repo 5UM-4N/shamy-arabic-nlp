@@ -531,3 +531,14 @@ def test_squeeze_repeats_rejects_non_int_keep(bad_keep):
 
 def test_squeeze_repeats_keeps_valid_int():
     assert squeeze_repeats("aaaa", keep=2) == "aa"
+
+
+@pytest.mark.parametrize("bad_alpha", [float("nan"), float("inf"), float("-inf")])
+def test_classifier_rejects_non_finite_alpha(bad_alpha):
+    with pytest.raises(ValueError, match="alpha must be > 0"):
+        DialectClassifier(alpha=bad_alpha)
+
+
+def test_classifier_valid_alpha_works():
+    clf = DialectClassifier(alpha=0.3).fit({"EGY": ["ازيك"], "MSA": ["كيف"]})
+    assert clf.predict("ازيك") == "EGY"

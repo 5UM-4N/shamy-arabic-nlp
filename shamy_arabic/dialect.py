@@ -33,7 +33,7 @@ class DialectClassifier:
     Call ``fit()`` before ``predict()``, ``predict_proba()`` or ``scores()``."""
 
     def __init__(self, alpha: float = 0.3) -> None:
-        if alpha <= 0:
+        if isinstance(alpha, bool) or not isinstance(alpha, (int, float)) or not math.isfinite(alpha) or alpha <= 0:
             raise ValueError("alpha must be > 0, got %r" % (alpha,))
         self.alpha = alpha
         self.labels = []
