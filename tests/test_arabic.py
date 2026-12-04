@@ -49,6 +49,53 @@ def test_normalize_persian_urdu_lookalikes(src, expected):
 def test_normalize_disabled_steps(options, src, expected):
     assert normalize(src, **options) == expected
 
+_NON_ARABIC_AND_BLANK = [
+    ("Hello 😀 World", "Hello 😀 World"),
+    ("Hello مُحَمَّد 😀", "Hello محمد 😀"),
+    ("", ""),
+    ("   ", ""),
+    ("\n\t", ""),
+    ("\u00a0", ""),
+]
+
+
+@pytest.mark.parametrize("src,expected", _NON_ARABIC_AND_BLANK)
+def test_normalize_non_arabic_and_blank_input(src, expected):
+    assert normalize(src) == expected
+
+
+@pytest.mark.parametrize("src", [
+    *(src for src, _ in _NON_ARABIC_AND_BLANK),
+    "مصرررر ٣",
+    "٣٫١٤ و ١٬٢٣٤",
+    "كِــتاب",
+    "سعر 1000 جنيهههه",
+    "مَمَمَم",
+])
+def test_normalize_is_idempotent(src):
+    once = normalize(src)
+    assert normalize(once) == once
+
+
+@pytest.mark.parametrize("src,expected", [
+    ("😀", "😀"),
+    ("😀😀", "😀😀"),
+    ("😀😀😀", "😀"),
+    ("wow 😀😀😀 nice", "wow 😀 nice"),
+    ("😀😁😀", "😀😁😀"),
+])
+def test_normalize_collapses_runs_of_repeated_emoji(src, expected):
+    assert normalize(src) == expected
+
+
+@pytest.mark.parametrize("src,expected", [
+    ("\ufeffHello", "Hello"),
+    ("a\ufeffb", "ab"),
+    ("\ufeff   ", ""),
+])
+def test_normalize_strips_byte_order_mark(src, expected):
+    assert normalize(src) == expected
+
 @pytest.mark.parametrize("src,exp", [
     ("ana", "انا"),
     ("ezayak ya habibi", "ازيك يا حبيبي"),
