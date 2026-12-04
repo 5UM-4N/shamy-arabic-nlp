@@ -568,3 +568,61 @@ def test_classifier_load_rejects_bad_counts(tmp_path, bad_counts):
 
     with pytest.raises(ValueError, match="not a valid saved"):
         DialectClassifier.load(path)
+
+
+@pytest.mark.parametrize("bad_keep", [1.5, True, "2"])
+def test_squeeze_repeats_rejects_non_int_keep(bad_keep):
+    with pytest.raises(TypeError, match="keep must be an int"):
+        squeeze_repeats("aaaa", keep=bad_keep)
+
+
+def test_squeeze_repeats_keeps_valid_int():
+    assert squeeze_repeats("aaaa", keep=2) == "aa"
+
+
+@pytest.mark.parametrize("bad_alpha", [float("nan"), float("inf"), float("-inf")])
+def test_classifier_rejects_non_finite_alpha(bad_alpha):
+    with pytest.raises(ValueError, match="alpha must be > 0"):
+        DialectClassifier(alpha=bad_alpha)
+
+
+def test_classifier_valid_alpha_works():
+    clf = DialectClassifier(alpha=0.3).fit({"EGY": ["ازيك"], "MSA": ["كيف"]})
+    assert clf.predict("ازيك") == "EGY"
+
+
+def test_dialect_features_strip_surrounding_punctuation():
+    from shamy_arabic.dialect import _features
+
+    feats = _features("انا بحبك جدا!!")
+    assert "w:جدا" in feats
+    assert "w:جدا!!" not in feats
+    assert "c:!!" not in feats
+    assert "c:!$" not in feats
+    assert "c:!!$" not in feats
+    assert _features("انا بحبك جدا!!") == _features("انا بحبك جدا")
+    assert _features("!!! ؟؟؟") == []
+    assert _features("جدا") == [
+        "w:جدا",
+        "c:^ج", "c:جد", "c:دا", "c:ا$",
+        "c:^جد", "c:جدا", "c:دا$",
+        "c:^جدا", "c:جدا$",
+    ]
+
+
+@pytest.mark.parametrize(
+    "raw,expected",
+    [
+        ("أهلا\u200f بكم", "اهلا بكم"),
+        ("أهلا\u200e بكم", "اهلا بكم"),
+        ("كلمة\u200cكلمة", "كلمةكلمة"),
+        ("كلمة\u200bكلمة", "كلمةكلمة"),
+        ("\ufeffأهلا بكم", "اهلا بكم"),
+    ],
+)
+def test_normalize_strips_invisible_marks(raw, expected):
+    assert normalize(raw) == expected
+
+
+def test_normalize_keeps_zero_width_joiner():
+    assert normalize("كلمة\u200dكلمة") == "كلمة\u200dكلمة"
