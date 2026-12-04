@@ -89,11 +89,11 @@ def test_normalize_collapses_runs_of_repeated_emoji(src, expected):
 
 
 @pytest.mark.parametrize("src,expected", [
-    ("\ufeffHello", "\ufeffHello"),
-    ("a\ufeffb", "a\ufeffb"),
-    ("\ufeff   ", "\ufeff"),
+    ("\ufeffHello", "Hello"),
+    ("a\ufeffb", "ab"),
+    ("\ufeff   ", ""),
 ])
-def test_normalize_keeps_byte_order_mark(src, expected):
+def test_normalize_strips_byte_order_mark(src, expected):
     assert normalize(src) == expected
 
 @pytest.mark.parametrize("src,exp", [
