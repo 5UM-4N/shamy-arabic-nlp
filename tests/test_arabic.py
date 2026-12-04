@@ -1,3 +1,4 @@
+import re
 import json
 import re
 import pytest
@@ -67,6 +68,12 @@ def test_normalize_disabled_steps(options, src, expected):
     ("3a4an", "عشان"),
     ("2a7mar", "أحمر"),
     ("fo2", "فوق"),
+    ("beta3t", "بتاعت"),
+    ("ma4oftsh", "ماشفتش"),
+    ("fo2eer", "فقير"),
+    ("tab2a", "طبقة"),
+    ("ta2reban", "تقريبا"),
+    ("ba2olak", "بقولك"),
 ])
 def test_arabizi_cases(src, exp):
     assert arabizi_to_arabic(src) == exp
