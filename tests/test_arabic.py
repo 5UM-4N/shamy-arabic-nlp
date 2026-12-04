@@ -501,3 +501,12 @@ def test_arabizi_alhamdulillah_variants(arabizi):
     from shamy_arabic import arabizi_to_arabic
     assert arabizi_to_arabic(arabizi) == "الحمد لله"
     assert "الحمد لله" in arabizi_to_arabic(f"ana tamam {arabizi} shukran")
+
+
+@pytest.mark.parametrize("bad_counts", [[1, 2], "not-a-dict", {"EGY": [1, 2]}])
+def test_classifier_load_rejects_bad_counts(tmp_path, bad_counts):
+    path = tmp_path / "bad-counts-model.json"
+    path.write_text(json.dumps({"alpha": 0.3, "counts": bad_counts, "priors": {}}), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="not a valid saved"):
+        DialectClassifier.load(path)
