@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `normalize()` converts the Arabic decimal and thousands separators when digit normalization is enabled; `to_ascii_digits()` remains limited to digit conversion.
 
 ### Fixed
+- `arabizi_to_arabic()` converts `mo7tram` (محترم), `kebdet` (كبدة), `el7amdolellah` (الحمدلله), `3a4an` (عشان), `2a7mar` (أحمر) and `fo2` (فوق) via the lexicon (Lexicon batch 27).
 - `arabizi_to_arabic()` converts `7ob` to حب (also `7obi`, `7obak`) instead of حوب; `el7ob` gives الحب.
 - `DialectClassifier.predict()`, `predict_proba()` and `scores()` on an unfitted classifier raise `ValueError("classifier is not fitted: call fit() first")` instead of `max() arg is an empty sequence`; behavior after `fit()` is unchanged.
 - `predict_dialect()` returns `None` for empty or whitespace-only text instead of `'EGY'`; results for non-blank text are unchanged.
