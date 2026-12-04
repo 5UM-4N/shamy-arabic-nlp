@@ -25,6 +25,13 @@ def _features(text, n_range=(2, 4)):
 
 
 class DialectClassifier:
+    """Multinomial Naive Bayes classifier over word and character n-grams.
+
+    Args:
+        alpha: Laplace smoothing strength (default 0.3).
+
+    Call ``fit()`` before ``predict()``, ``predict_proba()`` or ``scores()``."""
+
     def __init__(self, alpha: float = 0.3) -> None:
         self.alpha = alpha
         self.labels = []
@@ -113,6 +120,9 @@ _default = None
 
 
 def default_classifier() -> DialectClassifier:
+    """Return the shared classifier trained on the built-in seed corpus.
+
+    It is built on the first call and reused after that."""
     global _default
     if _default is None:
         _default = DialectClassifier().fit(TRAIN)
