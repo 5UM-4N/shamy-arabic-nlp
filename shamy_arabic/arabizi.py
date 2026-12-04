@@ -274,6 +274,9 @@ LEXICON = {
     # Lexicon batch 15
      "cinema": "سينما", "sha3'al": "شغال", "a2al": "أقل", "2adim": "قديم", "nadeef": "نظيف",
      "so3'ayar": "صغير",
+    # Lexicon batch 16
+     "tawil": "طويل", "rakhees": "رخيص", "ghali": "غالي", "bared": "بارد", "henak": "هناك",
+     "ta2reeban": "تقريبا",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
