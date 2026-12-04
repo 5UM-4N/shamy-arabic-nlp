@@ -322,6 +322,12 @@ def test_normalize_strips_byte_order_mark(src, expected):
     ("matar", "مطار"),
     ("ghorfa", "غرفة"),
     ("barra", "برة"),
+    ("cinema", "سينما"),
+    ("sha3'al", "شغال"),
+    ("a2al", "أقل"),
+    ("2adim", "قديم"),
+    ("nadeef", "نظيف"),
+    ("so3'ayar", "صغير"),
 ])
 def test_arabizi_cases(src, exp):
     assert arabizi_to_arabic(src) == exp

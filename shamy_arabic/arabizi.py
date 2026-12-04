@@ -271,6 +271,9 @@ LEXICON = {
     # Lexicon batch 14
      "shari3": "شارع", "midan": "ميدان", "meshwar": "مشوار", "matar": "مطار", "ghorfa": "غرفة",
      "barra": "برة",
+    # Lexicon batch 15
+     "cinema": "سينما", "sha3'al": "شغال", "a2al": "أقل", "2adim": "قديم", "nadeef": "نظيف",
+     "so3'ayar": "صغير",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
