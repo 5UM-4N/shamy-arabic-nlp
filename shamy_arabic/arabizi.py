@@ -57,6 +57,9 @@ LEXICON = {
     "y2ol": "يقول", "t2ol": "تقول", "n2ol": "نقول", "2ol": "قول", "2olt": "قلت",
     "by2ol": "بيقول", "bet2ol": "بتقول",
     "7ob": "حب", "7obi": "حبي", "7obak": "حبك",
+    # Lexicon batch 27
+    "mo7tram": "محترم", "kebdet": "كبدة", "el7amdolellah": "الحمدلله", "3a4an": "عشان",
+    "2a7mar": "أحمر", "fo2": "فوق",
 }
 
 # Words ending in -a that keep a plain alef (adverbs and particles, not nouns).
