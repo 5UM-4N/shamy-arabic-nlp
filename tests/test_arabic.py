@@ -65,7 +65,7 @@ def test_normalize_disabled_steps(options, src, expected):
     ("sa3edny", "ساعدني"),
     ("elqahera", "القاهرة"),
     ("so2al", "سؤال"),
-    ("3areb", "عارف"),
+    ("3aref", "عارف"),
     ("3esha", "عشا"),
     ("qahera", "قاهرة"),
     ("mo7tram", "محترم"),
