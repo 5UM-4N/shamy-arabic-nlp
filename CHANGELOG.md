@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 - Regression test for `default_classifier()` cache reuse and sorted dialect labels.
+- Regression test that `normalize()` leaves Latin text and emoji untouched, strips Arabic diacritics in mixed Latin/Arabic/emoji text without touching the rest, and returns `''` for empty or whitespace-only input (spaces, newline/tab, no-break space).
+- Regression tests pinning two non-Arabic edge cases in `normalize()`: a run of three or more identical emoji collapses like any other repeat (`😀😀😀` becomes `😀`), and a byte order mark survives normalization in any position.
+- Regression test that `normalize()` is idempotent: normalizing an already-normalized string is a no-op, including where stripping diacritics exposes a new run of repeated letters.
 - Python 3.8-compatible parameter and return annotations for the public `DialectClassifier` methods.
 - Added a doctest regression test for the first Python example in README.md.
 - Regression coverage for large numbers, decimals, thousands separators, Arabic-Indic digits, and repeat-handling options in `normalize()`.
