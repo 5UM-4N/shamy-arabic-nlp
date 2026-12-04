@@ -14,6 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `normalize()` converts the Arabic decimal and thousands separators when digit normalization is enabled; `to_ascii_digits()` remains limited to digit conversion.
 
 ### Fixed
+- `DialectClassifier.__init__()` now rejects `alpha <= 0` with `ValueError` instead of failing later with a math domain error during `scores()`.
 - `normalize()` and `squeeze_repeats()` no longer collapse an ellipsis: `...` is left alone instead of being squeezed into a single dot. Stretched letters are still collapsed.
 - `arabizi_to_arabic()` converts `wa` to `و` instead of `وا`, so `ahlan wa marhaba` gives `اهلا و مرحبا`.
 - `arabizi_to_arabic()` converts `beta3t` (بتاعت), `ma4oftsh` (ماشفتش), `fo2eer` (فقير), `tab2a` (طبقة), `ta2reban` (تقريبا) and `ba2olak` (بقولك) via the lexicon (Lexicon batch 26).

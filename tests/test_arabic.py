@@ -501,3 +501,13 @@ def test_arabizi_alhamdulillah_variants(arabizi):
     from shamy_arabic import arabizi_to_arabic
     assert arabizi_to_arabic(arabizi) == "الحمد لله"
     assert "الحمد لله" in arabizi_to_arabic(f"ana tamam {arabizi} shukran")
+
+
+@pytest.mark.parametrize("bad_alpha", [0, -1, -0.5])
+def test_classifier_rejects_non_positive_alpha(bad_alpha):
+    with pytest.raises(ValueError, match="alpha"):
+        DialectClassifier(alpha=bad_alpha)
+
+
+def test_classifier_default_alpha():
+    assert DialectClassifier().alpha == 0.3
