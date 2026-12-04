@@ -3,6 +3,7 @@ import re
 import unicodedata
 
 _PRESENTATION_FORMS = re.compile("[\uFB50-\uFDFF\uFE70-\uFEFF]")
+_INVISIBLE = str.maketrans("", "", "\u200b\u200c\u200e\u200f\ufeff")
 _DIACRITICS = re.compile("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]")
 _TATWEEL = "\u0640"
 _AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
@@ -57,10 +58,12 @@ def normalize(text: str, *, alef: bool = True, ya: bool = False, ta_marbuta: boo
     alef: أ إ آ -> ا          ya: ى -> ي           ta_marbuta: ة -> ه
     digits: ٠-٩ -> 0-9; ٫ ٬ -> . ,    punct: ؟ ، ؛ -> ? , ;
     repeats: collapse 3+ repeated chars to this many (0 disables)
+    Invisible marks (U+200B, U+200C, U+200E, U+200F, U+FEFF) are stripped; U+200D (ZWJ) is kept.
     Defaults are conservative: ya and ta_marbuta are left alone because
     they change meaning in dialects (e.g. Egyptian ة/ه and ى/ي differ in spelling habits).
     """
     text = fold_presentation_forms(text)
+    text = text.translate(_INVISIBLE)
     if diacritics:
         text = strip_diacritics(text)
     else:
