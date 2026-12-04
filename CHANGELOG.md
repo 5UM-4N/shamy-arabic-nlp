@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `arabizi_to_arabic()` converts `7ob` to حب (also `7obi`, `7obak`) instead of حوب; `el7ob` gives الحب.
 - `DialectClassifier.predict()`, `predict_proba()` and `scores()` on an unfitted classifier raise `ValueError("classifier is not fitted: call fit() first")` instead of `max() arg is an empty sequence`; behavior after `fit()` is unchanged.
 - `predict_dialect()` returns `None` for empty or whitespace-only text instead of `'EGY'`; results for non-blank text are unchanged.
+- `predict_dialect()` returns `None` when the text holds no Arabic letter (digits, Latin text, punctuation) instead of `'EGY'`. Arabic text mixed with Latin words or digits still classifies.
 - `arabizi_to_arabic()` preserves HTTP(S)/www URLs and common email addresses, including query and fragment punctuation, while converting surrounding Arabizi words.
 - `DialectClassifier.load()` now raises a path-specific `ValueError` for malformed JSON or saved models missing `alpha`, `counts`, or `priors`, instead of leaking parsing or key errors.
 - `arabizi_to_arabic()` no longer converts `@mentions` and `#hashtags`; a token starting with `@` or `#` is returned unchanged, so the mention or tag keeps working where the text was typed.
