@@ -2,6 +2,7 @@
 Pure Python. Trained on a small built-in seed corpus by default; retrain with your own data."""
 import json
 import math
+import unicodedata
 from os import PathLike
 from typing import Dict, Iterable, Optional, Tuple, Union
 from collections import Counter, defaultdict
@@ -12,9 +13,20 @@ from ._corpus import TRAIN
 DIALECTS = ("MSA", "EGY", "GLF", "LEV", "MAG")
 
 
+def _strip_surrounding_punct(token: str) -> str:
+    start = 0
+    end = len(token)
+    while start < end and unicodedata.category(token[start]).startswith("P"):
+        start += 1
+    while end > start and unicodedata.category(token[end - 1]).startswith("P"):
+        end -= 1
+    return token[start:end]
+
+
 def _features(text, n_range=(2, 4)):
+    """Extract word and character n-gram features; surrounding punctuation is stripped from tokens."""
     t = normalize(text, ya=True, repeats=1)
-    words = t.split()
+    words = [w for raw in t.split() if (w := _strip_surrounding_punct(raw))]
     feats = ["w:" + w for w in words]
     for w in words:
         pw = f"^{w}$"

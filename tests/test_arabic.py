@@ -542,3 +542,22 @@ def test_classifier_rejects_non_finite_alpha(bad_alpha):
 def test_classifier_valid_alpha_works():
     clf = DialectClassifier(alpha=0.3).fit({"EGY": ["ازيك"], "MSA": ["كيف"]})
     assert clf.predict("ازيك") == "EGY"
+
+
+def test_dialect_features_strip_surrounding_punctuation():
+    from shamy_arabic.dialect import _features
+
+    feats = _features("انا بحبك جدا!!")
+    assert "w:جدا" in feats
+    assert "w:جدا!!" not in feats
+    assert "c:!!" not in feats
+    assert "c:!$" not in feats
+    assert "c:!!$" not in feats
+    assert _features("انا بحبك جدا!!") == _features("انا بحبك جدا")
+    assert _features("!!! ؟؟؟") == []
+    assert _features("جدا") == [
+        "w:جدا",
+        "c:^ج", "c:جد", "c:دا", "c:ا$",
+        "c:^جد", "c:جدا", "c:دا$",
+        "c:^جدا", "c:جدا$",
+    ]
