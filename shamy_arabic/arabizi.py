@@ -277,6 +277,9 @@ LEXICON = {
     # Lexicon batch 16
      "tawil": "طويل", "rakhees": "رخيص", "ghali": "غالي", "bared": "بارد", "henak": "هناك",
      "ta2reeban": "تقريبا",
+    # Lexicon batch 17
+     "mish": "مش", "izzay": "ازاي", "eih": "ايه", "ro7t": "رحت", "shoft": "شفت",
+     "batates": "بطاطس",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
