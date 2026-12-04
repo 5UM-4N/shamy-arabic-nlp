@@ -70,6 +70,16 @@ def test_normalize_disabled_steps(options, src, expected):
 def test_arabizi_cases(src, exp):
     assert arabizi_to_arabic(src) == exp
 
+@pytest.mark.parametrize("src,exp", [
+    ("nour", "نور"),
+    ("ya nour", "يا نور"),
+    ("nour nour", "نور نور"),
+    ("elnour", "النور"),
+])
+def test_arabizi_nour_has_no_article(src, exp):
+    assert arabizi_to_arabic(src) == exp
+
+
 def test_arabizi_digits_letters_and_digraphs():
     out = arabizi_to_arabic("sh5s")
     assert out.startswith("ش") and "خ" in out
