@@ -7,7 +7,7 @@ from os import PathLike
 from typing import Dict, Iterable, Optional, Tuple, Union
 from collections import Counter, defaultdict
 
-from .normalize import normalize
+from .normalize import _check_text, normalize
 from ._corpus import TRAIN
 
 DIALECTS = ("MSA", "EGY", "GLF", "LEV", "MAG")
@@ -170,6 +170,7 @@ def predict_dialect(text: str) -> Optional[str]:
     """Predict one of MSA, EGY, GLF, LEV, MAG using the built-in toy baseline.
 
     Returns None if text is empty, only whitespace, or holds no Arabic letter."""
+    _check_text(text, "predict_dialect")
     if not text.strip() or not _has_arabic_letter(text):
         return None
     return default_classifier().predict(text)
