@@ -400,6 +400,14 @@ def test_unfitted_classifier_raises_not_fitted(method):
         getattr(DialectClassifier(), method)("\u0645\u0631\u062d\u0628\u0627")
 
 
+def test_default_classifier_cached():
+    from shamy_arabic import default_classifier
+
+    classifier = default_classifier()
+    assert default_classifier() is classifier
+    assert classifier.labels == sorted(DIALECTS)
+
+
 def test_default_classifier_still_predicts_after_unfitted_check():
     from shamy_arabic import default_classifier
     assert default_classifier().predict("\u0627\u0632\u064a\u0643 \u064a\u0627 \u0628\u0627\u0634\u0627 \u0639\u0627\u0645\u0644 \u0627\u064a\u0647") in DIALECTS
