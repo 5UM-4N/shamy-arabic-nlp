@@ -1,3 +1,5 @@
+import doctest
+import pathlib
 import re
 import json
 import pytest
@@ -432,3 +434,27 @@ def test_classifier_fit_annotations_match_supported_inputs():
         classifier = DialectClassifier()
         assert classifier.fit(data) is classifier
         assert classifier.accuracy([("مرحبا", "MSA")]) == 1.0
+def test_readme_python_example_doctest():
+    readme_path = pathlib.Path(__file__).resolve().parents[1] / "README.md"
+    readme_text = readme_path.read_text(encoding="utf-8")
+
+    match = re.search(
+        r"```python[ \t]*\r?\n(.*?)\r?\n```",
+        readme_text,
+        re.DOTALL,
+    )
+    assert match is not None, "README.md has no Python code block"
+
+    test = doctest.DocTestParser().get_doctest(
+        match.group(1),
+        globs={},
+        name="README.md",
+        filename=str(readme_path),
+        lineno=0,
+    )
+
+    runner = doctest.DocTestRunner()
+    result = runner.run(test)
+
+    assert result.attempted > 0, "README Python block contains no doctest examples"
+    assert result.failed == 0, "README Python examples do not match expected output"
