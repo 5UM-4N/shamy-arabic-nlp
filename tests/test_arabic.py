@@ -71,6 +71,15 @@ def test_arabizi_cases(src, exp):
     assert arabizi_to_arabic(src) == exp
 
 @pytest.mark.parametrize("src,exp", [
+    ("nour", "نور"),
+    ("ya nour", "يا نور"),
+    ("nour nour", "نور نور"),
+    ("elnour", "النور"),
+])
+def test_arabizi_nour_has_no_article(src, exp):
+    assert arabizi_to_arabic(src) == exp
+
+@pytest.mark.parametrize("src,exp", [
     ("m4", "مش"),
     ("4ams", "شمس"),
     ("4okran", "شكراً"),
