@@ -521,3 +521,21 @@ def test_classifier_load_rejects_bad_counts(tmp_path, bad_counts):
 
     with pytest.raises(ValueError, match="not a valid saved"):
         DialectClassifier.load(path)
+
+
+@pytest.mark.parametrize(
+    "raw,expected",
+    [
+        ("أهلا\u200f بكم", "اهلا بكم"),
+        ("أهلا\u200e بكم", "اهلا بكم"),
+        ("كلمة\u200cكلمة", "كلمةكلمة"),
+        ("كلمة\u200bكلمة", "كلمةكلمة"),
+        ("\ufeffأهلا بكم", "اهلا بكم"),
+    ],
+)
+def test_normalize_strips_invisible_marks(raw, expected):
+    assert normalize(raw) == expected
+
+
+def test_normalize_keeps_zero_width_joiner():
+    assert normalize("كلمة\u200dكلمة") == "كلمة\u200dكلمة"
