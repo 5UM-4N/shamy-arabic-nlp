@@ -268,6 +268,9 @@ LEXICON = {
     # Lexicon batch 13
      "mama": "ماما", "baba": "بابا", "3ammo": "عمو", "teta": "تيتة", "ostaz": "أستاذ",
      "mo3alem": "معلم",
+    # Lexicon batch 14
+     "shari3": "شارع", "midan": "ميدان", "meshwar": "مشوار", "matar": "مطار", "ghorfa": "غرفة",
+     "barra": "برة",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
