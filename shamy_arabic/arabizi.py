@@ -49,7 +49,7 @@ LEXICON = {
     "a2ol": "اقول", "a2olak": "اقولك", "a2olk": "اقولك", "a2olo": "اقوله", "a2olha": "اقولها",
     "7aga": "حاجة", "7agat": "حاجات", "7agteen": "حاجتين",
     "3ashan": "عشان", "3ala4an": "عشان", "ma3a": "مع", "ma3aya": "معايا", "ma3ak": "معاك", "estethmar": "استثمار", "ta3weed": "تعويض",
-    "hona": "هنا", "hena": "هنا", "bara": "برا", "gowa": "جوه",
+    "hona": "هنا", "hena": "هنا", "hayda": "هيدا", "bara": "برا", "gowa": "جوه",
     "awwy": "اوي", "khales": "خالص",
     # pronouns, common verbs and nouns the letter rules mangle
     "howa": "هو", "howwa": "هو", "heya": "هي", "heia": "هي", "homa": "هم", "hom": "هم",

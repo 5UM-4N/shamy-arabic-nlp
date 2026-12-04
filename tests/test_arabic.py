@@ -121,6 +121,7 @@ def test_arabizi_digits_letters_and_digraphs():
     ("madrasa", "مدرسة"),
     ("el7aga", "الحاجة"),
     ("hona", "هنا"),
+    ("hayda", "هيدا"),
     ("3ashan keda", "عشان كده"),
     ("2alb", "قلب"),
 ])
