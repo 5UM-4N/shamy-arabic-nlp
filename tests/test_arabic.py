@@ -372,3 +372,19 @@ def test_unfitted_classifier_raises_not_fitted(method):
 def test_default_classifier_still_predicts_after_unfitted_check():
     from shamy_arabic import default_classifier
     assert default_classifier().predict("\u0627\u0632\u064a\u0643 \u064a\u0627 \u0628\u0627\u0634\u0627 \u0639\u0627\u0645\u0644 \u0627\u064a\u0647") in DIALECTS
+
+
+def test_lexicon_source_has_no_duplicate_keys():
+    import ast, collections
+    import shamy_arabic.arabizi as mod
+    with open(mod.__file__, encoding="utf-8") as f:
+        tree = ast.parse(f.read())
+    dicts = [n.value for n in tree.body
+             if isinstance(n, (ast.Assign, ast.AnnAssign))
+             and any(isinstance(t, ast.Name) and t.id == "LEXICON"
+                     for t in (n.targets if isinstance(n, ast.Assign) else [n.target]))
+             and isinstance(n.value, ast.Dict)]
+    assert len(dicts) == 1
+    keys = [k.value for k in dicts[0].keys if isinstance(k, ast.Constant)]
+    dupes = sorted(k for k, c in collections.Counter(keys).items() if c > 1)
+    assert not dupes, "duplicate LEXICON keys: %s" % dupes
