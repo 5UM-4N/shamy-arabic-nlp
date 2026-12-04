@@ -404,3 +404,31 @@ def test_lexicon_source_has_no_duplicate_keys():
     keys = [k.value for k in dicts[0].keys if isinstance(k, ast.Constant)]
     dupes = sorted(k for k, c in collections.Counter(keys).items() if c > 1)
     assert not dupes, "duplicate LEXICON keys: %s" % dupes
+
+
+@pytest.mark.parametrize("name", [
+    "__init__", "fit", "scores", "predict_proba", "predict", "accuracy", "save", "load",
+])
+def test_classifier_public_annotations_resolve(name):
+    import inspect
+    from typing import get_type_hints
+
+    method = getattr(DialectClassifier, name)
+    hints = get_type_hints(method)
+    assert "return" in hints
+    for parameter in inspect.signature(method).parameters.values():
+        if parameter.name not in ("self", "cls"):
+            assert parameter.name in hints
+
+
+def test_classifier_fit_annotations_match_supported_inputs():
+    from typing import Dict, Iterable, Tuple, Union, get_type_hints
+
+    data_type = Union[Dict[str, Iterable[str]], Iterable[Tuple[str, str]]]
+    assert get_type_hints(DialectClassifier.fit)["data"] == data_type
+    assert get_type_hints(DialectClassifier.fit)["return"] is DialectClassifier
+    assert get_type_hints(DialectClassifier.accuracy)["data"] == data_type
+    for data in ({"MSA": ["مرحبا"]}, iter([("مرحبا", "MSA")])):
+        classifier = DialectClassifier()
+        assert classifier.fit(data) is classifier
+        assert classifier.accuracy([("مرحبا", "MSA")]) == 1.0
