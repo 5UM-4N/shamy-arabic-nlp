@@ -10,7 +10,7 @@ _AR_NUMBER_SEPARATORS = str.maketrans({"٫": ".", "٬": ","})
 _ALEF = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا"})
 _ARABIC_LOOKALIKES = str.maketrans({"ک": "ك", "ی": "ي", "ھ": "ه"})
 _PUNCT = str.maketrans({"؟": "?", "،": ",", "؛": ";", "٪": "%"})
-_REPEAT = re.compile(r"(?!\d)(.)\1{2,}")
+_REPEAT = re.compile(r"(?![\d.])(.)\1{2,}")
 _SPACES = re.compile(r"\s+")
 
 
@@ -36,6 +36,7 @@ def squeeze_repeats(text: str, keep: int = 2) -> str:
     """Collapse runs of 3+ identical characters ('جداااا' -> 'جدا' when keep=1).
 
     Runs of digits are left alone, so numbers such as '1000' keep their zeros.
+    Runs of dots are left alone too, so an ellipsis ('...') stays as it is.
 
     keep must be at least 1. keep=0 would delete every run of 3 or more characters
     outright, so it raises ValueError. To leave repeats alone, skip the call

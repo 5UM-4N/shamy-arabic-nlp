@@ -299,6 +299,13 @@ def test_squeeze_repeats_leaves_digit_runs():
     assert squeeze_repeats("1000", 2) == "1000"
 
 
+def test_normalize_keeps_ellipsis():
+    assert normalize("wait... ok") == "wait... ok"
+    assert normalize("انتظر... تمام") == "انتظر... تمام"
+    assert normalize("جداااا...") == "جدا..."
+    assert squeeze_repeats("wait... ok", 1) == "wait... ok"
+
+
 def test_arabizi_leaves_mentions_and_hashtags():
     assert arabizi_to_arabic("@ahmed7 shof da") == "@ahmed7 شوف ده"
     assert arabizi_to_arabic("#ana_7abibi") == "#ana_7abibi"
