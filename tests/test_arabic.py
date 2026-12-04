@@ -521,3 +521,13 @@ def test_classifier_load_rejects_bad_counts(tmp_path, bad_counts):
 
     with pytest.raises(ValueError, match="not a valid saved"):
         DialectClassifier.load(path)
+
+
+@pytest.mark.parametrize("bad_keep", [1.5, True, "2"])
+def test_squeeze_repeats_rejects_non_int_keep(bad_keep):
+    with pytest.raises(TypeError, match="keep must be an int"):
+        squeeze_repeats("aaaa", keep=bad_keep)
+
+
+def test_squeeze_repeats_keeps_valid_int():
+    assert squeeze_repeats("aaaa", keep=2) == "aa"

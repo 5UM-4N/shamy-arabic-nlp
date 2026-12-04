@@ -42,6 +42,8 @@ def squeeze_repeats(text: str, keep: int = 2) -> str:
     outright, so it raises ValueError. To leave repeats alone, skip the call
     (normalize(repeats=0) does this).
     """
+    if isinstance(keep, bool) or not isinstance(keep, int):
+        raise TypeError("keep must be an int, got %r" % (keep,))
     if keep < 1:
         raise ValueError("keep must be >= 1, got %r" % (keep,))
     return _REPEAT.sub(lambda m: m.group(1) * keep, text)
