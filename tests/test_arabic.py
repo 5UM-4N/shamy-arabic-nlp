@@ -134,6 +134,26 @@ def test_classifier_known_sentences():
 def test_predict_dialect_blank_returns_none(text):
     assert predict_dialect(text) is None
 
+@pytest.mark.parametrize("text", [
+    "12345",
+    "hello world",
+    "\u061f\u061f\u061f",
+    "...",
+    "\u0661\u0662\u0663",
+    "3.14",
+    "ok!",
+    "\u060c \u061b",
+])
+def test_predict_dialect_without_arabic_letters_returns_none(text):
+    assert predict_dialect(text) is None
+
+@pytest.mark.parametrize("text,expected", [
+    ("\u0627\u0632\u064a\u0643 2024", "EGY"),
+    ("hello \u064a\u0627 \u0628\u0627\u0634\u0627", "EGY"),
+])
+def test_predict_dialect_keeps_text_with_arabic_letters(text, expected):
+    assert predict_dialect(text) == expected
+
 def test_proba_and_save_load(tmp_path):
     clf = DialectClassifier().fit(TRAIN)
     p = clf.predict_proba("انا مش عارف ايه ده")

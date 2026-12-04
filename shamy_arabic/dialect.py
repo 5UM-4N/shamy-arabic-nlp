@@ -118,10 +118,30 @@ def default_classifier() -> DialectClassifier:
     return _default
 
 
+_ARABIC_LETTER_BLOCKS = (
+    ("\u0600", "\u06ff"),
+    ("\u0750", "\u077f"),
+    ("\u08a0", "\u08ff"),
+    ("\ufb50", "\ufdff"),
+    ("\ufe70", "\ufeff"),
+)
+
+
+def _has_arabic_letter(text: str) -> bool:
+    """True if text holds at least one Arabic-script letter.
+
+    Digits (including Arabic-Indic ones), punctuation and Latin text do not count,
+    so a string made only of those has nothing for the classifier to read."""
+    for ch in text:
+        if ch.isalpha() and any(lo <= ch <= hi for lo, hi in _ARABIC_LETTER_BLOCKS):
+            return True
+    return False
+
+
 def predict_dialect(text: str) -> Optional[str]:
     """Predict one of MSA, EGY, GLF, LEV, MAG using the built-in toy baseline.
 
-    Returns None if text is empty or only whitespace."""
-    if not text.strip():
+    Returns None if text is empty, only whitespace, or holds no Arabic letter."""
+    if not text.strip() or not _has_arabic_letter(text):
         return None
     return default_classifier().predict(text)
