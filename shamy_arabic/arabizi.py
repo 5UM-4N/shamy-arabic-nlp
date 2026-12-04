@@ -7,7 +7,7 @@ is applied first, then letter rules.
 import re
 
 # Digits used as letters
-_DIGIT_MAP = {"2": "ء", "3": "ع", "5": "خ", "6": "ط", "7": "ح", "8": "غ", "9": "ق"}
+_DIGIT_MAP = {"2": "ء", "3": "ع", "4": "ش", "5": "خ", "6": "ط", "7": "ح", "8": "غ", "9": "ق"}
 _DIGRAPHS = [  # longest first
     ("sh", "ش"), ("kh", "خ"), ("gh", "غ"), ("th", "ث"), ("dh", "ذ"), ("ch", "تش"),
     ("ee", "ي"), ("oo", "و"), ("aa", "ا"), ("ou", "و"), ("ei", "ي"), ("ai", "ي"), ("ay", "ي"),
@@ -57,6 +57,9 @@ LEXICON = {
     "y2ol": "يقول", "t2ol": "تقول", "n2ol": "نقول", "2ol": "قول", "2olt": "قلت",
     "by2ol": "بيقول", "bet2ol": "بتقول",
     "7ob": "حب", "7obi": "حبي", "7obak": "حبك",
+    # 4 is sh (see _DIGIT_MAP); these need the long vowel or tanwin the letter rules omit
+    "m4": "مش", "4ams": "شمس", "4okran": "شكراً", "4ab": "شاب",
+    "4waya": "شوية", "4wayya": "شوية",
     # Lexicon batch 27
     "mo7tram": "محترم", "kebdet": "كبدة", "el7amdolellah": "الحمدلله", "3a4an": "عشان",
     "2a7mar": "أحمر", "fo2": "فوق",

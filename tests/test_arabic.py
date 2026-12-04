@@ -70,6 +70,23 @@ def test_normalize_disabled_steps(options, src, expected):
 def test_arabizi_cases(src, exp):
     assert arabizi_to_arabic(src) == exp
 
+@pytest.mark.parametrize("src,exp", [
+    ("m4", "مش"),
+    ("4ams", "شمس"),
+    ("4okran", "شكراً"),
+    ("4ab", "شاب"),
+    ("4waya", "شوية"),
+    ("4wayya", "شوية"),
+    ("3a4an", "عشان"),
+    ("3ala4an", "عشان"),
+    ("ka4f", "كشف"),  # digit 4 outside the lexicon goes through the letter rules
+    ("4", "4"),
+    ("2024", "2024"),
+])
+def test_arabizi_digit_4_is_sheen(src, exp):
+    assert arabizi_to_arabic(src) == exp
+
+
 def test_arabizi_digits_letters_and_digraphs():
     out = arabizi_to_arabic("sh5s")
     assert out.startswith("ش") and "خ" in out
