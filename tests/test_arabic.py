@@ -1,6 +1,5 @@
 import re
 import json
-import re
 import pytest
 from shamy_arabic import (normalize, strip_diacritics, to_ascii_digits, squeeze_repeats,
                           arabizi_to_arabic, is_arabizi, DialectClassifier, predict_dialect, DIALECTS)
