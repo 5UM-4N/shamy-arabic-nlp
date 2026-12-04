@@ -110,6 +110,9 @@ class DialectClassifier:
         required_keys = {"alpha", "counts", "priors"}
         if not isinstance(d, dict) or not required_keys.issubset(d):
             raise ValueError(f"{path} is not a valid saved DialectClassifier model")
+        counts = d["counts"]
+        if not isinstance(counts, dict) or not all(isinstance(v, dict) for v in counts.values()):
+            raise ValueError(f"{path} is not a valid saved DialectClassifier model")
         c = cls(d["alpha"])
         c.counts, c.priors = d["counts"], d["priors"]
         c.labels = sorted(c.counts)

@@ -511,3 +511,12 @@ def test_classifier_rejects_non_positive_alpha(bad_alpha):
 
 def test_classifier_default_alpha():
     assert DialectClassifier().alpha == 0.3
+
+
+@pytest.mark.parametrize("bad_counts", [[1, 2], "not-a-dict", {"EGY": [1, 2]}])
+def test_classifier_load_rejects_bad_counts(tmp_path, bad_counts):
+    path = tmp_path / "bad-counts-model.json"
+    path.write_text(json.dumps({"alpha": 0.3, "counts": bad_counts, "priors": {}}), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="not a valid saved"):
+        DialectClassifier.load(path)
