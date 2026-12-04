@@ -1,3 +1,4 @@
+import re
 import json
 import pytest
 from shamy_arabic import (normalize, strip_diacritics, to_ascii_digits, squeeze_repeats,
@@ -333,7 +334,7 @@ def test_classifier_load_rejects_missing_model_keys(tmp_path, missing_key):
     path = tmp_path / "invalid-model.json"
     path.write_text(json.dumps(model), encoding="utf-8")
 
-    with pytest.raises(ValueError, match=str(path)) as exc_info:
+    with pytest.raises(ValueError, match=re.escape(str(path))) as exc_info:
         DialectClassifier.load(path)
 
     assert "not a valid saved DialectClassifier model" in str(exc_info.value)
@@ -344,7 +345,7 @@ def test_classifier_load_rejects_invalid_json(tmp_path, contents):
     path = tmp_path / "invalid-model.json"
     path.write_text(contents, encoding="utf-8")
 
-    with pytest.raises(ValueError, match=str(path)) as exc_info:
+    with pytest.raises(ValueError, match=re.escape(str(path))) as exc_info:
         DialectClassifier.load(path)
 
     assert "not a valid saved DialectClassifier model" in str(exc_info.value)
