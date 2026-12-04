@@ -57,6 +57,9 @@ LEXICON = {
     "y2ol": "يقول", "t2ol": "تقول", "n2ol": "نقول", "2ol": "قول", "2olt": "قلت",
     "by2ol": "بيقول", "bet2ol": "بتقول",
     "7ob": "حب", "7obi": "حبي", "7obak": "حبك",
+    # Lexicon batch 21
+    "ma3ana": "معانا", "3arfa": "عارفة", "kalam": "كلام", "7asel": "حاصل",
+    "nayem": "نايم", "rayi7": "رايح",
     # 4 is sh (see _DIGIT_MAP); these need the long vowel or tanwin the letter rules omit
     "m4": "مش", "4ams": "شمس", "4okran": "شكراً", "4ab": "شاب",
     "4waya": "شوية", "4wayya": "شوية",
