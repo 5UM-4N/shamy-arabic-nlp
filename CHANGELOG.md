@@ -17,6 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `normalize()` converts the Arabic decimal and thousands separators when digit normalization is enabled; `to_ascii_digits()` remains limited to digit conversion.
 
 ### Fixed
+- Public text functions (`strip_diacritics`, `to_ascii_digits`, `squeeze_repeats`, `normalize`, `is_arabizi`, `arabizi_to_arabic`, `predict_dialect`) now validate that input is a `str` and raise a consistent `TypeError` naming the function and received type (#271).
 - `normalize()` now strips invisible direction marks and zero-width characters (`U+200B`, `U+200C`, `U+200E`, `U+200F`, `U+FEFF`) while preserving `U+200D` (ZWJ) (#270).
 - `DialectClassifier.__init__()` now rejects `alpha <= 0` with `ValueError` instead of failing later with a math domain error during `scores()`.
 - `DialectClassifier.load()` now raises a path-specific `ValueError` when `counts` or any per-label value in it is not a dict.

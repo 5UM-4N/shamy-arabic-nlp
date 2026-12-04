@@ -23,13 +23,20 @@ def fold_presentation_forms(text: str) -> str:
     return _PRESENTATION_FORMS.sub(lambda m: unicodedata.normalize("NFKC", m.group(0)), text)
 
 
+def _check_text(text: object, name: str) -> None:
+    if not isinstance(text, str):
+        raise TypeError(f"{name}() expects a str, got {type(text).__name__}")
+
+
 def strip_diacritics(text: str) -> str:
     """Remove tashkeel (harakat, shadda, sukun, dagger alef) and tatweel."""
+    _check_text(text, "strip_diacritics")
     return _DIACRITICS.sub("", text).replace(_TATWEEL, "")
 
 
 def to_ascii_digits(text: str) -> str:
     """Arabic-Indic and Persian digits to 0-9."""
+    _check_text(text, "to_ascii_digits")
     return text.translate(_AR_DIGITS)
 
 
@@ -43,6 +50,7 @@ def squeeze_repeats(text: str, keep: int = 2) -> str:
     outright, so it raises ValueError. To leave repeats alone, skip the call
     (normalize(repeats=0) does this).
     """
+    _check_text(text, "squeeze_repeats")
     if isinstance(keep, bool) or not isinstance(keep, int):
         raise TypeError("keep must be an int, got %r" % (keep,))
     if keep < 1:
@@ -62,6 +70,7 @@ def normalize(text: str, *, alef: bool = True, ya: bool = False, ta_marbuta: boo
     Defaults are conservative: ya and ta_marbuta are left alone because
     they change meaning in dialects (e.g. Egyptian ة/ه and ى/ي differ in spelling habits).
     """
+    _check_text(text, "normalize")
     text = fold_presentation_forms(text)
     text = text.translate(_INVISIBLE)
     if diacritics:

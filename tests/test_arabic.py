@@ -626,3 +626,24 @@ def test_normalize_strips_invisible_marks(raw, expected):
 
 def test_normalize_keeps_zero_width_joiner():
     assert normalize("كلمة\u200dكلمة") == "كلمة\u200dكلمة"
+
+
+@pytest.mark.parametrize(
+    "fn_name",
+    [
+        "strip_diacritics",
+        "to_ascii_digits",
+        "squeeze_repeats",
+        "normalize",
+        "is_arabizi",
+        "arabizi_to_arabic",
+        "predict_dialect",
+    ],
+)
+@pytest.mark.parametrize("bad_input,expected_type", [(None, "NoneType"), (5, "int")])
+def test_public_text_functions_reject_non_str(fn_name, bad_input, expected_type):
+    import shamy_arabic
+
+    fn = getattr(shamy_arabic, fn_name)
+    with pytest.raises(TypeError, match=rf"{fn_name}\(\) expects a str, got {expected_type}"):
+        fn(bad_input)

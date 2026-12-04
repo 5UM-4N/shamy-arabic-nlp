@@ -6,6 +6,8 @@ is applied first, then letter rules.
 """
 import re
 
+from .normalize import _check_text
+
 # Digits used as letters
 _DIGIT_MAP = {"2": "ء", "3": "ع", "4": "ش", "5": "خ", "6": "ط", "7": "ح", "8": "غ", "9": "ق"}
 _DIGRAPHS = [  # longest first
@@ -150,6 +152,7 @@ def _convert_word(w: str) -> str:
 
 def is_arabizi(text: str) -> bool:
     """True if text looks like Latin-script Arabic: Latin letters plus Arabizi digits or known words."""
+    _check_text(text, "is_arabizi")
     toks = [t.lower() for t in _TOKEN.findall(text)]
     if not toks or re.search("[\u0600-\u06FF]", text):
         return False
@@ -173,6 +176,7 @@ def arabizi_to_arabic(text: str) -> str:
     punctuation. A trailing comma or question mark on a URL without a query
     or fragment is treated as sentence punctuation.
     """
+    _check_text(text, "arabizi_to_arabic")
     if not _TOKEN_OR_HANDLE.search(text):
         return text
 
