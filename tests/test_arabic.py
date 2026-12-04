@@ -521,3 +521,22 @@ def test_classifier_load_rejects_bad_counts(tmp_path, bad_counts):
 
     with pytest.raises(ValueError, match="not a valid saved"):
         DialectClassifier.load(path)
+
+
+def test_dialect_features_strip_surrounding_punctuation():
+    from shamy_arabic.dialect import _features
+
+    feats = _features("انا بحبك جدا!!")
+    assert "w:جدا" in feats
+    assert "w:جدا!!" not in feats
+    assert "c:!!" not in feats
+    assert "c:!$" not in feats
+    assert "c:!!$" not in feats
+    assert _features("انا بحبك جدا!!") == _features("انا بحبك جدا")
+    assert _features("!!! ؟؟؟") == []
+    assert _features("جدا") == [
+        "w:جدا",
+        "c:^ج", "c:جد", "c:دا", "c:ا$",
+        "c:^جد", "c:جدا", "c:دا$",
+        "c:^جدا", "c:جدا$",
+    ]
