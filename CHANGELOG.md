@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Regression test for `default_classifier()` cache reuse and sorted dialect labels.
 - Python 3.8-compatible parameter and return annotations for the public `DialectClassifier` methods.
 - Added a doctest regression test for the first Python example in README.md.
 - Regression coverage for large numbers, decimals, thousands separators, Arabic-Indic digits, and repeat-handling options in `normalize()`.
