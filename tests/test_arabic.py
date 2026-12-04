@@ -481,3 +481,15 @@ def test_every_public_name_has_a_docstring():
         and not (getattr(shamy_arabic, name).__doc__ or "").strip()
     ]
     assert not missing, f"public names without a docstring: {missing}"
+
+
+@pytest.mark.parametrize("arabizi", [
+    "el7amdulillah",
+    "al7amdulillah",
+    "el7amdulellah",
+    "hamdella",
+])
+def test_arabizi_alhamdulillah_variants(arabizi):
+    from shamy_arabic import arabizi_to_arabic
+    assert arabizi_to_arabic(arabizi) == "الحمد لله"
+    assert "الحمد لله" in arabizi_to_arabic(f"ana tamam {arabizi} shukran")
