@@ -79,6 +79,22 @@ def test_arabizi_cases(src, exp):
 def test_arabizi_nour_has_no_article(src, exp):
     assert arabizi_to_arabic(src) == exp
 
+@pytest.mark.parametrize("src,exp", [
+    ("m4", "مش"),
+    ("4ams", "شمس"),
+    ("4okran", "شكراً"),
+    ("4ab", "شاب"),
+    ("4waya", "شوية"),
+    ("4wayya", "شوية"),
+    ("3a4an", "عشان"),
+    ("3ala4an", "عشان"),
+    ("ka4f", "كشف"),  # digit 4 outside the lexicon goes through the letter rules
+    ("4", "4"),
+    ("2024", "2024"),
+])
+def test_arabizi_digit_4_is_sheen(src, exp):
+    assert arabizi_to_arabic(src) == exp
+
 
 def test_arabizi_digits_letters_and_digraphs():
     out = arabizi_to_arabic("sh5s")
@@ -143,6 +159,26 @@ def test_classifier_known_sentences():
 @pytest.mark.parametrize("text", ["", "   ", "\n\t"])
 def test_predict_dialect_blank_returns_none(text):
     assert predict_dialect(text) is None
+
+@pytest.mark.parametrize("text", [
+    "12345",
+    "hello world",
+    "\u061f\u061f\u061f",
+    "...",
+    "\u0661\u0662\u0663",
+    "3.14",
+    "ok!",
+    "\u060c \u061b",
+])
+def test_predict_dialect_without_arabic_letters_returns_none(text):
+    assert predict_dialect(text) is None
+
+@pytest.mark.parametrize("text,expected", [
+    ("\u0627\u0632\u064a\u0643 2024", "EGY"),
+    ("hello \u064a\u0627 \u0628\u0627\u0634\u0627", "EGY"),
+])
+def test_predict_dialect_keeps_text_with_arabic_letters(text, expected):
+    assert predict_dialect(text) == expected
 
 def test_proba_and_save_load(tmp_path):
     clf = DialectClassifier().fit(TRAIN)
@@ -345,3 +381,19 @@ def test_unfitted_classifier_raises_not_fitted(method):
 def test_default_classifier_still_predicts_after_unfitted_check():
     from shamy_arabic import default_classifier
     assert default_classifier().predict("\u0627\u0632\u064a\u0643 \u064a\u0627 \u0628\u0627\u0634\u0627 \u0639\u0627\u0645\u0644 \u0627\u064a\u0647") in DIALECTS
+
+
+def test_lexicon_source_has_no_duplicate_keys():
+    import ast, collections
+    import shamy_arabic.arabizi as mod
+    with open(mod.__file__, encoding="utf-8") as f:
+        tree = ast.parse(f.read())
+    dicts = [n.value for n in tree.body
+             if isinstance(n, (ast.Assign, ast.AnnAssign))
+             and any(isinstance(t, ast.Name) and t.id == "LEXICON"
+                     for t in (n.targets if isinstance(n, ast.Assign) else [n.target]))
+             and isinstance(n.value, ast.Dict)]
+    assert len(dicts) == 1
+    keys = [k.value for k in dicts[0].keys if isinstance(k, ast.Constant)]
+    dupes = sorted(k for k, c in collections.Counter(keys).items() if c > 1)
+    assert not dupes, "duplicate LEXICON keys: %s" % dupes

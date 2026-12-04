@@ -7,7 +7,7 @@ is applied first, then letter rules.
 import re
 
 # Digits used as letters
-_DIGIT_MAP = {"2": "ء", "3": "ع", "5": "خ", "6": "ط", "7": "ح", "8": "غ", "9": "ق"}
+_DIGIT_MAP = {"2": "ء", "3": "ع", "4": "ش", "5": "خ", "6": "ط", "7": "ح", "8": "غ", "9": "ق"}
 _DIGRAPHS = [  # longest first
     ("sh", "ش"), ("kh", "خ"), ("gh", "غ"), ("th", "ث"), ("dh", "ذ"), ("ch", "تش"),
     ("ee", "ي"), ("oo", "و"), ("aa", "ا"), ("ou", "و"), ("ei", "ي"), ("ai", "ي"), ("ay", "ي"),
@@ -30,11 +30,11 @@ LEXICON = {
     "yala": "يلا", "ezayak": "ازيك", "ezzayak": "ازيك", "ezayek": "ازيك", "kifak": "كيفك",
     "kifek": "كيفك", "shlonak": "شلونك", "shlonek": "شلونك", "eh": "ايه", "ayh": "ايه", "saad": "سعد",
     "leh": "ليه", "ezay": "ازاي", "feen": "فين", "fen": "فين", "emta": "امتى", "ma3lesh": "معلش",
-    "maaleesh": "معلش", "la2": "لا", "aywa": "ايوه", "aywa": "ايوه", "tab3an": "طبعا",
+    "maaleesh": "معلش", "la2": "لا", "aywa": "ايوه", "tab3an": "طبعا",
     "kteer": "كتير", "kter": "كتير", "awi": "اوي", "awy": "اوي", "awiy": "اوي", "gedan": "جدا", "gdn": "جدا",
     "el": "ال", "fi": "في", "fe": "في", "min": "من", "ma3": "مع", "ala": "على", "3ala": "على","soad": "سعاد",
     "da": "ده", "dah": "ده", "di": "دي", "dy": "دي", "mesh": "مش", "msh": "مش", "bas": "بس",
-    "kda": "كده", "keda": "كده", "keda": "كده", "ya3ni": "يعني", "ba2a": "بقى", "baa": "بقى",
+    "kda": "كده", "keda": "كده", "ya3ni": "يعني", "ba2a": "بقى", "baa": "بقى",
     "kitab": "كتاب", "7abibi": "حبيبي", "7abibti": "حبيبتي", "7abeby": "حبيبي", "kebir": "كبير", "kabir": "كبير", "salah": "صلاح", "mohamed": "محمد", "muhammad": "محمد", "ahmed": "احمد", "omar": "عمر", "ali": "علي",
     "allah": "الله", "rabbena": "ربنا", "sah": "صح", "sa7": "صح", "tamam": "تمام",
     "mabrouk": "مبروك", "mabrook": "مبروك", "sabah": "صباح", "masa": "مساء", "masaa": "مساء", "el5eer": "الخير",
@@ -49,7 +49,7 @@ LEXICON = {
     "7aga": "حاجة", "7agat": "حاجات", "7agteen": "حاجتين",
     "3ashan": "عشان", "3ala4an": "عشان", "ma3a": "مع", "ma3aya": "معايا", "ma3ak": "معاك", "estethmar": "استثمار", "ta3weed": "تعويض",
     "hona": "هنا", "hena": "هنا", "bara": "برا", "gowa": "جوه",
-    "keda": "كده", "kda": "كده", "awwy": "اوي", "khales": "خالص",
+    "awwy": "اوي", "khales": "خالص",
     # pronouns, common verbs and nouns the letter rules mangle
     "howa": "هو", "howwa": "هو", "heya": "هي", "heia": "هي", "homa": "هم", "hom": "هم",
     "e7na": "احنا", "ehna": "احنا", "2ahwa": "قهوة", "2alb": "قلب", "2alby": "قلبي",
@@ -57,6 +57,9 @@ LEXICON = {
     "y2ol": "يقول", "t2ol": "تقول", "n2ol": "نقول", "2ol": "قول", "2olt": "قلت",
     "by2ol": "بيقول", "bet2ol": "بتقول",
     "7ob": "حب", "7obi": "حبي", "7obak": "حبك",
+    # 4 is sh (see _DIGIT_MAP); these need the long vowel or tanwin the letter rules omit
+    "m4": "مش", "4ams": "شمس", "4okran": "شكراً", "4ab": "شاب",
+    "4waya": "شوية", "4wayya": "شوية",
     # Lexicon batch 27
     "mo7tram": "محترم", "kebdet": "كبدة", "el7amdolellah": "الحمدلله", "3a4an": "عشان",
     "2a7mar": "أحمر", "fo2": "فوق",
