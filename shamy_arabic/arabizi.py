@@ -265,6 +265,9 @@ LEXICON = {
     # Lexicon batch 20
     "sa7be": "صاحبي", "mashy": "ماشي", "tele3": "طلع",
     "nazel": "نازل", "5od": "خد", "ghaly": "غالي",
+    # Lexicon batch 13
+     "mama": "ماما", "baba": "بابا", "3ammo": "عمو", "teta": "تيتة", "ostaz": "أستاذ",
+     "mo3alem": "معلم",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
