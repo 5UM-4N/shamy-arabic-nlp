@@ -464,3 +464,13 @@ def test_readme_python_example_doctest():
 
     assert result.attempted > 0, "README Python block contains no doctest examples"
     assert result.failed == 0, "README Python examples do not match expected output"
+
+
+def test_every_public_name_has_a_docstring():
+    import shamy_arabic
+    missing = [
+        name for name in shamy_arabic.__all__
+        if callable(getattr(shamy_arabic, name))
+        and not (getattr(shamy_arabic, name).__doc__ or "").strip()
+    ]
+    assert not missing, f"public names without a docstring: {missing}"
