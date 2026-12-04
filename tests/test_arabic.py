@@ -521,3 +521,14 @@ def test_classifier_load_rejects_bad_counts(tmp_path, bad_counts):
 
     with pytest.raises(ValueError, match="not a valid saved"):
         DialectClassifier.load(path)
+
+
+@pytest.mark.parametrize("bad_alpha", [float("nan"), float("inf"), float("-inf")])
+def test_classifier_rejects_non_finite_alpha(bad_alpha):
+    with pytest.raises(ValueError, match="alpha must be > 0"):
+        DialectClassifier(alpha=bad_alpha)
+
+
+def test_classifier_valid_alpha_works():
+    clf = DialectClassifier(alpha=0.3).fit({"EGY": ["ازيك"], "MSA": ["كيف"]})
+    assert clf.predict("ازيك") == "EGY"
