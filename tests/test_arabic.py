@@ -236,6 +236,12 @@ def test_ta5asous():
     assert arabizi_to_arabic("ta5asous") == "تخصص"
 
 
+def test_arabizi_wa_conjunction():
+    assert arabizi_to_arabic("wa") == "و"
+    assert arabizi_to_arabic("ahlan wa marhaba") == "اهلا و مرحبا"
+    assert arabizi_to_arabic("ana wa enta") == "انا و انت"
+
+
 @pytest.mark.parametrize("word,expected", [
     ("elephant", "البهنت"),   # "ph" is not Arabizi: the el- is part of the word, not the article
     ("alien", "الين"),        # "ie" is not an Arabizi vowel pair
