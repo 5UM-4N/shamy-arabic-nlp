@@ -254,6 +254,16 @@ def test_proba_and_save_load(tmp_path):
     clf2 = DialectClassifier.load(f)
     assert clf2.predict("ايه الحلاوة دي") == clf.predict("ايه الحلاوة دي")
 
+
+def test_save_writes_readable_utf8(tmp_path):
+    model = DialectClassifier().fit({"EGY": ["ازيك يا باشا"]})
+    path = tmp_path / "m.json"
+    model.save(path)
+
+    text = path.read_text(encoding="utf-8")
+    assert "ازيك" in text
+    assert "\\u" not in text
+
 def test_pipeline_arabizi_then_dialect():
     assert predict_dialect(arabizi_to_arabic("ezayak ya basha eh el a5bar")) == "EGY"
 
