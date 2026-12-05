@@ -17,6 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Regression coverage that saved models keep Arabic features as readable UTF-8 instead of `\\u` escapes (#165).
 - Documented the one-in-four-token threshold and Arabic-letter exclusion used by `is_arabizi()` (#166).
 - Arabizi `bardo` (Egyptian "also") converts to `برضو` instead of `بردو` (#258).
+- Arabizi feeling words `za3lan`, `farhan`, `3atshan`, `ga3an`, `na3san` and `mabsoot` keep their long alef or vowel (`زعلان`, `فرحان`, `عطشان`, `جعان`, `نعسان`, `مبسوط`) (#297).
 - Regression test for `default_classifier()` cache reuse and sorted dialect labels.
 - Regression test that `normalize()` leaves Latin text and emoji untouched, strips Arabic diacritics in mixed Latin/Arabic/emoji text without touching the rest, and returns `''` for empty or whitespace-only input (spaces, newline/tab, no-break space).
 - Regression tests for two non-Arabic edge cases in `normalize()`: a run of three or more identical emoji collapses like any other repeat (`😀😀😀` becomes `😀`), and a byte order mark is stripped in any position, so a string of only a mark and spaces normalizes to `''`.

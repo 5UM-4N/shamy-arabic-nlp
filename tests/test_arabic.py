@@ -196,6 +196,19 @@ def test_arabizi_bardo_also(src, exp):
     assert arabizi_to_arabic(src) == exp
 
 
+@pytest.mark.parametrize("src,exp", [
+    ("za3lan", "زعلان"),
+    ("farhan", "فرحان"),
+    ("3atshan", "عطشان"),
+    ("ga3an", "جعان"),
+    ("na3san", "نعسان"),
+    ("mabsoot", "مبسوط"),
+])
+def test_arabizi_feeling_words_keep_alef(src, exp):
+    """Feeling words ending in long alef + nun keep the alef and the ta/tah letters (issue #297)."""
+    assert arabizi_to_arabic(src) == exp
+
+
 def test_arabizi_keeps_punctuation_and_arabic():
     assert arabizi_to_arabic("ahlan, ezayak?") == "اهلا، ازيك؟"
     assert arabizi_to_arabic("مرحبا") == "مرحبا"
