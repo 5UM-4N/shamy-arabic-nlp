@@ -70,6 +70,8 @@ LEXICON = {
     "beta3t": "بتاعت", "ma4oftsh": "ماشفتش", "fo2eer": "فقير", "tab2a": "طبقة", "ta2reban": "تقريبا", "ba2olak": "بقولك",
     "iskandariya": "اسكندرية",
     "gay3an": "جعان", "wi7sha": "وحشة",
+    # Lexicon batch 3
+    "3shan": "عشان", "khalas": "خلاص", "ezzay": "ازاي", "ta7iya": "تحية", "salama": "سلامة", "sha3er": "شاعر",
 }
 
 # Words ending in -a that keep a plain alef (adverbs and particles, not nouns).
