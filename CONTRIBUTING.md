@@ -56,6 +56,12 @@ dependency at the version pinned in `uv.lock`.
 - Word lists with no source.
 - Changes that only improve a reported metric.
 
+## Claiming an issue
+
+Say so on the issue and wait for a reply before you start. One account can hold up to
+three claimed issues at a time: claim more and the first three stand, while the rest stay
+open for other people until those are done.
+
 ## Pull requests
 
 Keep them small and focused on one thing. Say what changed and why, link the issue it
