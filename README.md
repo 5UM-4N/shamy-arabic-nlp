@@ -61,6 +61,7 @@ from shamy_arabic import (
     arabizi_to_arabic, is_arabizi,
     DialectClassifier, default_classifier, predict_dialect, DIALECTS,
 )
+from shamy_arabic.normalize import fold_presentation_forms
 
 normalize("أَحْمَد  إبراهيم آمن؟")        # 'احمد ابراهيم امن?'
 normalize("مصرررر ٣")                     # 'مصر 3'
@@ -71,6 +72,7 @@ normalize("مدرسة")                        # 'مدرسة'  (left alone by de
 strip_diacritics("مُحَمَّدٌ")              # 'محمد'
 to_ascii_digits("٢٠٢٤ و۱۲")                # '2024 و12'
 squeeze_repeats("جداااا", 1)               # 'جدا'
+fold_presentation_forms("ﻻ ﷲ ﻣﺮﺣﺒﺎ")      # 'لا الله مرحبا' (normalize() calls this too)
 
 arabizi_to_arabic("ana 3ayez a2ol 7aga")  # 'انا عايز اقول حاجة'
 arabizi_to_arabic("ahlan, ezayak?")       # 'اهلا، ازيك؟'
@@ -87,6 +89,7 @@ predict_dialect("ازيك يا باشا عامل ايه")   # 'EGY'
 | `strip_diacritics` | `(text)` | Removes harakat, shadda, sukun, dagger alef and tatweel. |
 | `to_ascii_digits` | `(text)` | Arabic-Indic and Persian digits to `0-9`. |
 | `squeeze_repeats` | `(text, keep=2)` | Collapses runs of 3+ identical characters. |
+| `fold_presentation_forms` | `(text)` | Converts Arabic presentation forms to normal letters; import it from `shamy_arabic.normalize`. `normalize()` already calls it. |
 | `arabizi_to_arabic` | `(text)` | Converts Arabizi words, leaves Arabic text and numbers alone. |
 | `is_arabizi` | `(text)` | Heuristic: Latin letters plus Arabizi digits or known words. |
 | `DialectClassifier` | `(alpha=0.3)` | `.fit(data)`, `.predict(text)`, `.predict_proba(text)`, `.accuracy(data)`, `.save(path)`, `DialectClassifier.load(path)`. `predict`, `predict_proba` and `scores` raise `ValueError` ("classifier is not fitted") before `fit()`. |
