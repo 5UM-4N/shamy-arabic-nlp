@@ -45,6 +45,10 @@ def test_normalize_arabic_number_separators():
     assert normalize("٣٫١٤", digits=False) == "٣٫١٤"
     assert to_ascii_digits("٣٫١٤") == "3٫14"
 
+def test_normalize_punctuation_and_digit_switches():
+    assert normalize("٣ ؟", digits=False, punct=False) == "٣ ؟"
+    assert normalize("٣ ؟") == "3 ?"
+
 def test_normalize_defaults():
     assert normalize("أَحْمَد  إبراهيم آمن؟") == "احمد ابراهيم امن?"
     assert normalize("مصرررر ٣") == "مصر 3"
