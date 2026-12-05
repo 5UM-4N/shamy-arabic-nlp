@@ -461,6 +461,7 @@ def test_arabizi_lines_example_reads_stdin_and_skips_blank_lines():
         input="ezayak ya 7abibi\n\nshokran\n",
         capture_output=True,
         text=True,
+        encoding="utf-8",
         timeout=60,
         env={**os.environ, "PYTHONIOENCODING": "utf-8"},
     )
