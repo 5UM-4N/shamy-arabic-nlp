@@ -215,6 +215,17 @@ def test_classifier_accuracy_handles_empty_data():
     assert clf.accuracy([]) == 0.0
     assert clf.accuracy([("ازيك يا باشا", "EGY")]) == 1.0
 
+
+def test_accuracy_dict_vs_pairs():
+    clf = DialectClassifier().fit({
+        "EGY": ["ازيك يا باشا"],
+        "GLF": ["شلونك يا طويل العمر"],
+    })
+    mapping = {"EGY": ["ازيك يا باشا", "شلونك يا طويل العمر"]}
+    pairs = [("ازيك يا باشا", "EGY"), ("شلونك يا طويل العمر", "EGY")]
+
+    assert clf.accuracy(mapping) == clf.accuracy(pairs) == 0.5
+
 def test_classifier_known_sentences():
     assert predict_dialect("ازيك يا باشا عامل ايه النهاردة") == "EGY"
     assert predict_dialect("شو بدك تعمل هلق") == "LEV"
