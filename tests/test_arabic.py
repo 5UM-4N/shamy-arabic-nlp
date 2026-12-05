@@ -26,6 +26,20 @@ def test_digits_and_repeats():
     assert squeeze_repeats("جداااا", 1) == "جدا"
     assert squeeze_repeats("هههه", 2) == "هه"
 
+def test_strip_diacritics_edge_cases():
+    assert strip_diacritics("") == ""
+    assert strip_diacritics("hello") == "hello"
+    assert strip_diacritics("ـــ") == ""
+    assert strip_diacritics("hello مُحَمَّد 123") == "hello محمد 123"
+
+def test_squeeze_repeats_edge_cases():
+    assert squeeze_repeats("", 1) == ""
+    assert squeeze_repeats("hello", 1) == "hello"
+    assert squeeze_repeats("هههههه", 1) == "ه"
+    assert squeeze_repeats("هههههه", 3) == "ههه"
+    assert squeeze_repeats("كـــــتاب", 2) == "كــتاب"
+    assert squeeze_repeats("هههههه hello coool", 2) == "هه hello cool"
+
 def test_normalize_arabic_number_separators():
     assert normalize("٣٫١٤ و ١٬٢٣٤") == "3.14 و 1,234"
     assert normalize("٣٫١٤", digits=False) == "٣٫١٤"
