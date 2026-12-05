@@ -178,6 +178,15 @@ def test_arabizi_egyptian_words(src, exp):
     assert arabizi_to_arabic(src) == exp
 
 
+@pytest.mark.parametrize("src,exp", [
+    ("bardo", "برضو"),
+    ("ana bardo 3ayez", "انا برضو عايز"),
+])
+def test_arabizi_bardo_also(src, exp):
+    """'bardo' means 'also' in Egyptian Arabic and is written برضو (issue #258)."""
+    assert arabizi_to_arabic(src) == exp
+
+
 def test_arabizi_keeps_punctuation_and_arabic():
     assert arabizi_to_arabic("ahlan, ezayak?") == "اهلا، ازيك؟"
     assert arabizi_to_arabic("مرحبا") == "مرحبا"
