@@ -81,6 +81,17 @@ is_arabizi("ana 3ayez a2ol 7aga")         # True
 predict_dialect("ازيك يا باشا عامل ايه")   # 'EGY'
 ```
 
+## Examples
+
+Runnable scripts live in [`examples/`](examples/):
+
+- `quickstart.py` — normalize, convert Arabizi, predict a dialect in one pass.
+- `normalize_options.py` — every `normalize()` switch side by side on one string.
+- `extend_lexicon.py` — add a word to `LEXICON` for the current process.
+- `train_and_save.py` — fit a `DialectClassifier`, save it, load it, predict.
+
+Run any of them with `python examples/quickstart.py` from the repo root.
+
 ## API
 
 | Name | Signature | What it does |
@@ -140,11 +151,11 @@ sdist and wheel.
 
 Contributions are welcome, including small ones. You do not need to ask first.
 
-1. Pick an issue labelled [`good first issue`](https://github.com/omarelshamy25x/shamy-arabic-nlp/labels/good%20first%20issue) and comment that you are taking it.
+1. Pick an issue labelled [`good first issue`](https://github.com/omarelshamy25x/shamy-arabic-nlp/labels/good%20first%20issue) and comment that you are taking it. One account holds at most three claimed issues at a time; the rest stay open until those are done.
 2. Fork the repo, run `uv sync`, then run `uv run pytest`.
 3. Make one focused change with a test, and open a pull request that says what it changes and why.
 
-Details are in [CONTRIBUTING.md](CONTRIBUTING.md). Arabic and English are both fine in issues and pull requests.
+Details are in [CONTRIBUTING.md](CONTRIBUTING.md). Arabic and English are both fine in issues and pull requests. What changed between versions is in [CHANGELOG.md](CHANGELOG.md).
 
 
 ## License
