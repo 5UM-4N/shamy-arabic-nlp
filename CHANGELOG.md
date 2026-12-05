@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Added guards that every public `__all__` name exists and that `DIALECTS` keeps its documented order (#156).
 - Added a corpus guard that keeps `TRAIN` aligned with `DIALECTS` and at least 20 sentences per label (#157).
 - Added `examples/normalize_options.py` to show all normalization switches side by side (#159).
 - Added an end-to-end train, save, load and predict example for `DialectClassifier` (#160).
