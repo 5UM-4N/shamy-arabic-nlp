@@ -73,6 +73,11 @@ LEXICON = {
     # Issue #258: Egyptian "also". Source: Talk in Arabic, "How to say also and too in
     # Egyptian Arabic" (talkinarabic.com/egyptian/grammar/also/), which uses برضو.
     "bardo": "برضو",
+    # Issue #297: everyday feeling words. The letter rules drop the long alef of -an endings.
+    # Spellings are the standard Arabic forms of these words (za3lan = angry, farhan = happy,
+    # 3atshan = thirsty, ga3an = hungry, na3san = sleepy, mabsoot = happy/glad).
+    "za3lan": "زعلان", "farhan": "فرحان", "3atshan": "عطشان",
+    "ga3an": "جعان", "na3san": "نعسان", "mabsoot": "مبسوط",
     # Lexicon batch 3
     "3shan": "عشان", "khalas": "خلاص", "ezzay": "ازاي", "ta7iya": "تحية", "salama": "سلامة", "sha3er": "شاعر",
 }
