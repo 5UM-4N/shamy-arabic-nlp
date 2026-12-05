@@ -2,6 +2,7 @@ import doctest
 import pathlib
 import re
 import json
+import os
 import subprocess
 import sys
 import pytest
@@ -263,7 +264,12 @@ def test_pipeline_arabizi_then_dialect():
 def test_quickstart_runs_from_another_directory(tmp_path):
     path = pathlib.Path(__file__).parent.parent / "examples" / "quickstart.py"
     result = subprocess.run(
-        [sys.executable, path], capture_output=True, text=True, timeout=60, cwd=tmp_path
+        [sys.executable, path],
+        capture_output=True,
+        text=True,
+        timeout=60,
+        cwd=tmp_path,
+        env={**os.environ, "PYTHONIOENCODING": "utf-8"},
     )
     assert result.returncode == 0, result.stderr
     assert "trained on 4 sentences" in result.stdout
