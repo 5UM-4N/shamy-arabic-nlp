@@ -764,3 +764,36 @@ def test_arabizi_gay3an_and_wi7sha(word, expected):
 def test_arabizi_lexicon_batch_3(word, expected):
     assert arabizi_to_arabic(word) == expected
     assert expected in arabizi_to_arabic(f"ana {word} tamam")
+
+
+@pytest.mark.parametrize("src,expected", [
+    ("kol sana w enta tayeb", "كل سنة و انت طيب"),
+    ("ramadan kareem", "رمضان كريم"),
+    ("7amdellah 3ala el salama", "حمدلله على السلامة"),
+    ("ta7iyati", "تحياتي"),
+    ("kol", "كل"),
+    ("sana", "سنة"),
+    ("tayeb", "طيب"),
+    ("ramadan", "رمضان"),
+    ("salama", "سلامة"),
+    ("3eed sa3eed", "عيد سعيد"),
+    ("mabrouk", "مبروك"),
+])
+def test_arabizi_holiday_and_wish_phrases(src, expected):
+    assert arabizi_to_arabic(src) == expected
+
+
+@pytest.mark.parametrize("src,expected", [
+    # A phrase inside a URL, handle, hashtag, email address or longer word is not converted.
+    ("https://ex.com/kol sana", "https://ex.com/kol سنة"),
+    ("www.ex.com/ramadan kareem", "www.ex.com/ramadan كريم"),
+    ("@kol sana", "@kol سنة"),
+    ("#ramadan_kareem", "#ramadan_kareem"),
+    ("mail kol@x.com sana", "ميل kol@x.com سنة"),
+    ("xramadan kareem", "كسرمدن كريم"),
+    ("ramadan kareemo", "رمضان كريمو"),
+    # Punctuation after a phrase is a word boundary, so the phrase still converts.
+    ("ramadan kareem!", "رمضان كريم!"),
+])
+def test_arabizi_holiday_phrase_boundaries(src, expected):
+    assert arabizi_to_arabic(src) == expected

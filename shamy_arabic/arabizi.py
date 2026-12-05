@@ -80,7 +80,22 @@ LEXICON = {
     "ga3an": "جعان", "na3san": "نعسان", "mabsoot": "مبسوط",
     # Lexicon batch 3
     "3shan": "عشان", "khalas": "خلاص", "ezzay": "ازاي", "ta7iya": "تحية", "salama": "سلامة", "sha3er": "شاعر",
+    # Issue #290: holiday and wish words. Source: the standard Arabic spellings of these
+    # greetings (كل سنة وانت طيب, رمضان كريم, حمدلله على السلامة, تحياتي), as given in the issue.
+    # Phrase keys (with a space) are matched as whole phrases before word conversion.
+    "kol": "كل", "sana": "سنة", "tayeb": "طيب", "ramadan": "رمضان", "ta7iyati": "تحياتي",
+    "ramadan kareem": "رمضان كريم", "el salama": "السلامة",
 }
+
+# Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
+# word rules cannot change them first. A phrase is not matched inside a URL, handle or
+# email address, or inside a longer word.
+_PHRASE_RE = re.compile(
+    r"(?<![A-Za-z0-9'@#_./:-])("
+    + "|".join(re.escape(p) for p in sorted((k for k in LEXICON if " " in k), key=len, reverse=True))
+    + r")(?![A-Za-z0-9'_/])",
+    re.I,
+)
 
 # Words ending in -a that keep a plain alef (adverbs and particles, not nouns).
 _KEEP_FINAL_A = {"hona", "hena", "bara", "gowa", "wara", "fo2", "ta7t"}
@@ -194,6 +209,7 @@ def arabizi_to_arabic(text: str) -> str:
     or fragment is treated as sentence punctuation.
     """
     _check_text(text, "arabizi_to_arabic")
+    text = _PHRASE_RE.sub(lambda m: LEXICON[m.group(1).lower()], text)
     if not _TOKEN_OR_HANDLE.search(text):
         return text
 
