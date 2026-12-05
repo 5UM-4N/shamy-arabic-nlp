@@ -2,6 +2,9 @@ import doctest
 import pathlib
 import re
 import json
+import os
+import subprocess
+import sys
 import pytest
 import shamy_arabic
 from shamy_arabic import (normalize, strip_diacritics, to_ascii_digits, squeeze_repeats,
@@ -277,6 +280,20 @@ def test_save_writes_readable_utf8(tmp_path):
 
 def test_pipeline_arabizi_then_dialect():
     assert predict_dialect(arabizi_to_arabic("ezayak ya basha eh el a5bar")) == "EGY"
+
+
+def test_quickstart_runs_from_another_directory(tmp_path):
+    path = pathlib.Path(__file__).parent.parent / "examples" / "quickstart.py"
+    result = subprocess.run(
+        [sys.executable, path],
+        capture_output=True,
+        text=True,
+        timeout=60,
+        cwd=tmp_path,
+        env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+    )
+    assert result.returncode == 0, result.stderr
+    assert "trained on 4 sentences" in result.stdout
 
 
 @pytest.mark.parametrize("src,exp", [
