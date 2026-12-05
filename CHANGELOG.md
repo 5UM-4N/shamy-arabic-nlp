@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Regression coverage that saved models keep Arabic features as readable UTF-8 instead of `\\u` escapes (#165).
 - Documented the one-in-four-token threshold and Arabic-letter exclusion used by `is_arabizi()` (#166).
 - Arabizi `bardo` (Egyptian "also") converts to `برضو` instead of `بردو` (#258).
 - Regression test for `default_classifier()` cache reuse and sorted dialect labels.
