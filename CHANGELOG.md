@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Added `examples/normalize_options.py` to show all normalization switches side by side (#159).
 - Added an end-to-end train, save, load and predict example for `DialectClassifier` (#160).
 - Added `examples/extend_lexicon.py` to demonstrate a process-local Arabizi lexicon extension (#161).
 - Documented `fold_presentation_forms()` in the quick start and API table with a runnable example (#162).
