@@ -88,6 +88,10 @@ class DialectClassifier:
         return out
 
     def predict_proba(self, text: str) -> Dict[str, float]:
+        """Return probabilities by label; values sum to 1.
+
+        Raises ``ValueError`` if the classifier has not been fitted.
+        """
         sc = self.scores(text)
         m = max(sc.values())
         exps = {l: math.exp(s - m) for l, s in sc.items()}
@@ -95,6 +99,10 @@ class DialectClassifier:
         return {l: e / z for l, e in exps.items()}
 
     def predict(self, text: str) -> str:
+        """Return the label with the highest score.
+
+        Raises ``ValueError`` if the classifier has not been fitted.
+        """
         sc = self.scores(text)
         return max(sc, key=sc.get)
 
@@ -106,11 +114,13 @@ class DialectClassifier:
         return sum(self.predict(t) == l for t, l in pairs) / len(pairs)
 
     def save(self, path: Union[str, PathLike]) -> None:
+        """Write ``alpha``, feature counts and priors to a UTF-8 JSON file."""
         with open(path, "w", encoding="utf-8") as f:
             json.dump({"alpha": self.alpha, "counts": self.counts, "priors": self.priors}, f, ensure_ascii=False)
 
     @classmethod
     def load(cls, path: Union[str, PathLike]) -> "DialectClassifier":
+        """Load a saved model, raising ``ValueError`` if it is malformed or incomplete."""
         try:
             with open(path, encoding="utf-8") as f:
                 d = json.load(f)
