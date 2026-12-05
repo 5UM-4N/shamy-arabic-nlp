@@ -16,6 +16,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `normalize()` folds Persian kaf, Persian yeh and Urdu heh doachashmee to their Arabic counterparts.
 - `normalize()` converts the Arabic decimal and thousands separators when digit normalization is enabled; `to_ascii_digits()` remains limited to digit conversion.
 
+### Changed
+- The project is now managed with [uv](https://docs.astral.sh/uv/): the test dependency lives in the `dev` group of `[dependency-groups]`, `uv.lock` pins it, and CI runs `uv sync --locked` plus `uv run pytest` on both the Linux matrix and the Windows job. The build backend moved from setuptools to `uv_build`; the published sdist and wheel carry the same files as before, with the licence declared as the SPDX expression `MIT`. The package itself still has no dependencies, and `pip install shamy-arabic-nlp` is unchanged.
+
 ### Fixed
 - Public text functions (`strip_diacritics`, `to_ascii_digits`, `squeeze_repeats`, `normalize`, `is_arabizi`, `arabizi_to_arabic`, `predict_dialect`) now validate that input is a `str` and raise a consistent `TypeError` naming the function and received type (#271).
 - `normalize()` now strips invisible direction marks and zero-width characters (`U+200B`, `U+200C`, `U+200E`, `U+200F`, `U+FEFF`) while preserving `U+200D` (ZWJ) (#270).
