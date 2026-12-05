@@ -454,6 +454,22 @@ def test_quickstart_runs_from_another_directory(tmp_path):
     assert "trained on 4 sentences" in result.stdout
 
 
+def test_arabizi_lines_example_reads_stdin_and_skips_blank_lines():
+    path = pathlib.Path(__file__).parent.parent / "examples" / "arabizi_lines.py"
+    result = subprocess.run(
+        [sys.executable, path],
+        input="ezayak ya 7abibi\n\nshokran\n",
+        capture_output=True,
+        text=True,
+        timeout=60,
+        env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+    )
+    assert result.returncode == 0, result.stderr
+    lines = result.stdout.splitlines()
+    assert len(lines) == 2, result.stdout
+    assert lines[0] == "ezayak ya 7abibi -> ازيك يا حبيبي"
+
+
 @pytest.mark.parametrize("src,exp", [
     ("kter", "كتير"),
     ("awiy", "اوي"),

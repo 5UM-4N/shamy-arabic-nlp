@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Regression test that loading a missing classifier model raises `FileNotFoundError` (#337).
 - Parameterized tests that `alef=False` preserves أ, إ and آ while default normalization folds them to ا (#314).
 - Regression test that fitting a one-shot generator produces the same classifier labels and scores as fitting a list (#338).
+- Added `examples/arabizi_lines.py` to convert a file of Arabizi lines, or stdin, one per line (#321).
 - Added edge-case tests for `strip_diacritics()` and `squeeze_repeats()` covering empty input, non-Arabic text, `keep=1` and `keep=3`, a tatweel run and mixed scripts (#312).
 - Added a subprocess regression test that runs `examples/quickstart.py` from another directory (#158).
 - Added guards that every public `__all__` name exists and that `DIALECTS` keeps its documented order (#156).
