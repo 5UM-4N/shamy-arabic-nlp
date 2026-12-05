@@ -125,6 +125,8 @@ class DialectClassifier:
         counts = d["counts"]
         if not isinstance(counts, dict) or not all(isinstance(v, dict) for v in counts.values()):
             raise ValueError(f"{path} is not a valid saved DialectClassifier model")
+        if not isinstance(d["priors"], dict) or set(d["priors"]) != set(counts):
+            raise ValueError(f"{path} is not a valid saved DialectClassifier model")
         c = cls(d["alpha"])
         c.counts, c.priors = d["counts"], d["priors"]
         c.labels = sorted(c.counts)

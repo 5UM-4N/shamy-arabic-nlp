@@ -579,6 +579,19 @@ def test_classifier_load_rejects_bad_counts(tmp_path, bad_counts):
         DialectClassifier.load(path)
 
 
+@pytest.mark.parametrize("priors", [
+    {"EGY": -0.69},                          # missing GLF
+    {"EGY": -0.69, "GLF": -0.69, "LEV": -1.0},  # extra LEV with no counts
+])
+def test_classifier_load_rejects_priors_mismatch(tmp_path, priors):
+    counts = {"EGY": {"w:ازيك": 1}, "GLF": {"w:شلونك": 1}}
+    path = tmp_path / "priors-mismatch-model.json"
+    path.write_text(json.dumps({"alpha": 0.3, "counts": counts, "priors": priors}), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="not a valid saved"):
+        DialectClassifier.load(path)
+
+
 @pytest.mark.parametrize("bad_keep", [1.5, True, "2"])
 def test_squeeze_repeats_rejects_non_int_keep(bad_keep):
     with pytest.raises(TypeError, match="keep must be an int"):
