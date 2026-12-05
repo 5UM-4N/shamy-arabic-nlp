@@ -158,7 +158,12 @@ def _convert_word(w: str) -> str:
 
 
 def is_arabizi(text: str) -> bool:
-    """True if text looks like Latin-script Arabic: Latin letters plus Arabizi digits or known words."""
+    """True if at least one in four tokens looks like Latin-script Arabic.
+
+    A token counts when it is a known lexicon word, or has at least three
+    letters and an Arabizi digit next to a letter. Empty text and any text
+    containing Arabic-script letters return ``False``.
+    """
     _check_text(text, "is_arabizi")
     toks = [t.lower() for t in _TOKEN.findall(text)]
     if not toks or re.search("[\u0600-\u06FF]", text):
