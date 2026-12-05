@@ -215,6 +215,24 @@ def test_arabizi_bardo_also(src, exp):
 
 
 @pytest.mark.parametrize("src,exp", [
+    ("inshalla", "ان شاء الله"),
+    ("enshalla", "ان شاء الله"),
+    ("enshallah", "ان شاء الله"),
+    ("mashalla", "ما شاء الله"),
+    ("masha2allah", "ما شاء الله"),
+    ("subhanallah", "سبحان الله"),
+    ("walahi", "والله"),
+    ("wallahy", "والله"),
+    ("yarab", "يا رب"),
+    ("elhamdulella", "الحمد لله"),
+    ("ana gay bokra inshalla", "انا جاي بكرة ان شاء الله"),
+])
+def test_arabizi_religious_phrase_spellings(src, exp):
+    """Common Arabizi spellings of religious phrases (issue #288)."""
+    assert arabizi_to_arabic(src) == exp
+
+
+@pytest.mark.parametrize("src,exp", [
     ("za3lan", "زعلان"),
     ("farhan", "فرحان"),
     ("3atshan", "عطشان"),
