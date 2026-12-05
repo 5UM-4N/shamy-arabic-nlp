@@ -209,6 +209,11 @@ def test_classifier_heldout_accuracy():
     assert acc >= 0.8
 
 
+def test_train_labels_match_public_dialects():
+    assert set(TRAIN) == set(DIALECTS)
+    assert all(len(TRAIN[label]) >= 20 for label in DIALECTS)
+
+
 def test_classifier_accuracy_handles_empty_data():
     clf = DialectClassifier().fit(TRAIN)
     assert clf.accuracy({}) == 0.0
