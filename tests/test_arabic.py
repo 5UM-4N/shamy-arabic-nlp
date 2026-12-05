@@ -526,6 +526,14 @@ def test_unfitted_classifier_raises_not_fitted(method):
         getattr(DialectClassifier(), method)("\u0645\u0631\u062d\u0628\u0627")
 
 
+@pytest.mark.parametrize("data", [{}, []])
+def test_fit_empty_data_keeps_classifier_unfitted(data):
+    classifier = DialectClassifier().fit(data)
+
+    with pytest.raises(ValueError, match="not fitted"):
+        classifier.predict("\u0645\u0631\u062d\u0628\u0627")
+
+
 def test_default_classifier_cached():
     from shamy_arabic import default_classifier
 
