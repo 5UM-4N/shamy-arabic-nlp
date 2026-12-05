@@ -647,3 +647,11 @@ def test_public_text_functions_reject_non_str(fn_name, bad_input, expected_type)
     fn = getattr(shamy_arabic, fn_name)
     with pytest.raises(TypeError, match=rf"{fn_name}\(\) expects a str, got {expected_type}"):
         fn(bad_input)
+
+
+@pytest.mark.parametrize("word,expected", [
+    ("iskandariya", "اسكندرية"),
+])
+def test_arabizi_iskandariya(word, expected):
+    assert arabizi_to_arabic(word) == expected
+    assert arabizi_to_arabic(f"ana raye7 {word} bokra") == f"انا رايح {expected} بكرة"
