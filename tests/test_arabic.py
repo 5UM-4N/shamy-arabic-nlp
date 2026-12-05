@@ -664,3 +664,16 @@ def test_arabizi_iskandariya(word, expected):
 def test_arabizi_gay3an_and_wi7sha(word, expected):
     assert arabizi_to_arabic(word) == expected
     assert expected in arabizi_to_arabic(f"ana {word} awi")
+
+
+@pytest.mark.parametrize("word,expected", [
+    ("3shan", "عشان"),
+    ("khalas", "خلاص"),
+    ("ezzay", "ازاي"),
+    ("ta7iya", "تحية"),
+    ("salama", "سلامة"),
+    ("sha3er", "شاعر"),
+])
+def test_arabizi_lexicon_batch_3(word, expected):
+    assert arabizi_to_arabic(word) == expected
+    assert expected in arabizi_to_arabic(f"ana {word} tamam")
