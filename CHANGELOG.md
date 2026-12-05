@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Added `examples/extend_lexicon.py` to demonstrate a process-local Arabizi lexicon extension (#161).
 - Documented `fold_presentation_forms()` in the quick start and API table with a runnable example (#162).
 - Added API docstrings for `DialectClassifier.predict()`, `predict_proba()`, `save()` and `load()` (#163).
 - Regression coverage that saved models keep Arabic features as readable UTF-8 instead of `\\u` escapes (#165).
