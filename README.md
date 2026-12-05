@@ -22,7 +22,7 @@ Arabic text tools in pure Python: normalization, Arabizi (Latin chat Arabic) to 
 ## بداية سريعة
 
 ```bash
-pip install shamy-arabic-nlp
+uv add shamy-arabic-nlp    # or: pip install shamy-arabic-nlp
 ```
 
 ```python
@@ -48,7 +48,7 @@ pip install shamy-arabic-nlp
 ## Install
 
 ```bash
-pip install shamy-arabic-nlp
+uv add shamy-arabic-nlp    # or: pip install shamy-arabic-nlp
 ```
 
 Python 3.8 or newer. No dependencies.
@@ -120,20 +120,25 @@ For real work, retrain on a proper dataset. MADAR and NADI are the usual startin
 
 ## Development
 
+The project is managed with [uv](https://docs.astral.sh/uv/).
+
 ```bash
 git clone https://github.com/omarelshamy25x/shamy-arabic-nlp.git
 cd shamy-arabic-nlp
-pip install -e .
-pip install pytest
-pytest -q
+uv sync
+uv run pytest -q
 ```
+
+`uv sync` creates `.venv`, installs the package in editable mode and adds the test
+dependency (`pytest`) at the version pinned in `uv.lock`. `uv build` produces the
+sdist and wheel.
 
 ## Contributing
 
 Contributions are welcome, including small ones. You do not need to ask first.
 
 1. Pick an issue labelled [`good first issue`](https://github.com/omarelshamy25x/shamy-arabic-nlp/labels/good%20first%20issue) and comment that you are taking it.
-2. Fork the repo and install it with `pip install -e .`, then run `python -m pytest`.
+2. Fork the repo, run `uv sync`, then run `uv run pytest`.
 3. Make one focused change with a test, and open a pull request that says what it changes and why.
 
 Details are in [CONTRIBUTING.md](CONTRIBUTING.md). Arabic and English are both fine in issues and pull requests.
