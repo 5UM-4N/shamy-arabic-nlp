@@ -49,6 +49,14 @@ def test_normalize_persian_urdu_lookalikes(src, expected):
 def test_normalize_disabled_steps(options, src, expected):
     assert normalize(src, **options) == expected
 
+
+@pytest.mark.parametrize("src,expected", [
+    ("أَهْلاً ـــ", "اَهْلاً"),
+    ("مُحَمَّدٌ", "مُحَمَّدٌ"),
+])
+def test_normalize_diacritics_false_keeps_tashkeel(src, expected):
+    assert normalize(src, diacritics=False) == expected
+
 _NON_ARABIC_AND_BLANK = [
     ("Hello 😀 World", "Hello 😀 World"),
     ("Hello مُحَمَّد 😀", "Hello محمد 😀"),
