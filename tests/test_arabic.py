@@ -801,3 +801,12 @@ def test_arabizi_holiday_and_wish_phrases(src, expected):
 ])
 def test_arabizi_holiday_phrase_boundaries(src, expected):
     assert arabizi_to_arabic(src) == expected
+
+
+def test_classifier_fit_generator():
+    pairs = [("ازيك يا باشا", "EGY"), ("شلونك يا طويل العمر", "GLF")]
+    from_list = DialectClassifier().fit(pairs)
+    from_generator = DialectClassifier().fit((pair for pair in pairs))
+
+    assert from_generator.labels == from_list.labels == ["EGY", "GLF"]
+    assert from_generator.scores("ازيك") == from_list.scores("ازيك")
