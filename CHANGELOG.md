@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Arabizi `bardo` (Egyptian "also") converts to `برضو` instead of `بردو` (#258).
 - Regression test for `default_classifier()` cache reuse and sorted dialect labels.
 - Regression test that `normalize()` leaves Latin text and emoji untouched, strips Arabic diacritics in mixed Latin/Arabic/emoji text without touching the rest, and returns `''` for empty or whitespace-only input (spaces, newline/tab, no-break space).
 - Regression tests for two non-Arabic edge cases in `normalize()`: a run of three or more identical emoji collapses like any other repeat (`😀😀😀` becomes `😀`), and a byte order mark is stripped in any position, so a string of only a mark and spaces normalizes to `''`.

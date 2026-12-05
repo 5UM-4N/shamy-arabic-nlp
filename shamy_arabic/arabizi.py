@@ -70,6 +70,9 @@ LEXICON = {
     "beta3t": "بتاعت", "ma4oftsh": "ماشفتش", "fo2eer": "فقير", "tab2a": "طبقة", "ta2reban": "تقريبا", "ba2olak": "بقولك",
     "iskandariya": "اسكندرية",
     "gay3an": "جعان", "wi7sha": "وحشة",
+    # Issue #258: Egyptian "also". Source: Talk in Arabic, "How to say also and too in
+    # Egyptian Arabic" (talkinarabic.com/egyptian/grammar/also/), which uses برضو.
+    "bardo": "برضو",
     # Lexicon batch 3
     "3shan": "عشان", "khalas": "خلاص", "ezzay": "ازاي", "ta7iya": "تحية", "salama": "سلامة", "sha3er": "شاعر",
 }
