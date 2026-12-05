@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Added guards that every public `__all__` name exists and that `DIALECTS` keeps its documented order (#156).
 - Arabizi `bardo` (Egyptian "also") converts to `برضو` instead of `بردو` (#258).
 - Regression test for `default_classifier()` cache reuse and sorted dialect labels.
 - Regression test that `normalize()` leaves Latin text and emoji untouched, strips Arabic diacritics in mixed Latin/Arabic/emoji text without touching the rest, and returns `''` for empty or whitespace-only input (spaces, newline/tab, no-break space).

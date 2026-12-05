@@ -3,9 +3,15 @@ import pathlib
 import re
 import json
 import pytest
+import shamy_arabic
 from shamy_arabic import (normalize, strip_diacritics, to_ascii_digits, squeeze_repeats,
                           arabizi_to_arabic, is_arabizi, DialectClassifier, predict_dialect, DIALECTS)
 from shamy_arabic._corpus import TRAIN, TEST
+
+
+def test_public_names_and_dialect_order():
+    assert all(hasattr(shamy_arabic, name) for name in shamy_arabic.__all__)
+    assert DIALECTS == ("MSA", "EGY", "GLF", "LEV", "MAG")
 
 
 def test_strip_diacritics():
