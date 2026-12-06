@@ -261,6 +261,15 @@ def test_arabizi_egyptian_words(src, exp):
 
 
 @pytest.mark.parametrize("src,exp", [
+    ("3arabiyya", "عربية"),
+    ("3arabiya", "عربية"),
+])
+def test_arabizi_arabiyya_is_arabia(src, exp):
+    """'3arabiyya' and '3arabiya' convert to عربية, not to a word with extra ي (issue #243)."""
+    assert arabizi_to_arabic(src) == exp
+
+
+@pytest.mark.parametrize("src,exp", [
     ("bardo", "برضو"),
     ("ana bardo 3ayez", "انا برضو عايز"),
 ])
