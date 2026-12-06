@@ -70,6 +70,8 @@ LEXICON = {
     "7ob": "حب", "7obi": "حبي", "7obak": "حبك",
     # 4 is sh (see _DIGIT_MAP); these need the long vowel or tanwin the letter rules omit
     "m4": "مش", "4ams": "شمس", "4okran": "شكراً", "4ab": "شاب",
+    # Everyday Egyptian/MSA Arabizi spellings (issue #374; 2 -> ق, 3 -> ع, vowel elision)
+    "2areeb": "قريب", "2awi": "قوي", "mo3allem": "معلم", "3afwan": "عفوا", "3azeem": "عظيم",
     "4waya": "شوية", "4wayya": "شوية",
     # Lexicon batch 27
     "mo7tram": "محترم", "kebdet": "كبدة", "el7amdolellah": "الحمدلله", "3a4an": "عشان",

@@ -299,6 +299,18 @@ def test_arabizi_digit_4_is_sheen(src, exp):
     assert arabizi_to_arabic(src) == exp
 
 
+@pytest.mark.parametrize("src,exp", [
+    ("2areeb", "قريب"),
+    ("2awi", "قوي"),
+    ("mo3allem", "معلم"),
+    ("3afwan", "عفوا"),
+    ("3azeem", "عظيم"),
+    ("3afwan ya 2awi", "عفوا يا قوي"),
+])
+def test_arabizi_lexicon_batch_5(src, exp):
+    assert arabizi_to_arabic(src) == exp
+
+
 def test_arabizi_digits_letters_and_digraphs():
     out = arabizi_to_arabic("sh5s")
     assert out.startswith("ش") and "خ" in out
