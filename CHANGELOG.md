@@ -24,6 +24,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `strip_diacritics()` and `normalize()` now remove Arabic Extended-A Quranic vowel marks (U+08D3-U+08E1, U+08E3-U+08FF) (#226).
 
 ### Added
+- `DialectClassifier.per_class_accuracy()` and `DialectClassifier.confusion()` break held-out results down by true label; `accuracy()` is unchanged (#5).
 - Seeded 5,000-input idempotence tests with base Arabic and extended presentation-form/Persian character pools (#142).
 - Parameterized end-to-end coverage for Persian digits, lookalike letters and mixed text through `normalize()` (#320).
 - Regression test that loading a missing classifier model raises `FileNotFoundError` (#337).

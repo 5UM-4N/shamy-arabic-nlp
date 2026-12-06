@@ -118,6 +118,34 @@ class DialectClassifier:
             return 0.0
         return sum(self.predict(t) == l for t, l in pairs) / len(pairs)
 
+    def confusion(
+        self, data: Union[Dict[str, Iterable[str]], Iterable[Tuple[str, str]]]
+    ) -> Dict[str, Dict[str, int]]:
+        """Count predictions per true label: ``{true_label: {predicted_label: count}}``.
+
+        ``data`` has the same shape as for ``fit()`` and ``accuracy()``. Every label that
+        has at least one sentence in ``data`` is a key, even if the model never saw it; inner dicts only
+        hold predicted labels that occurred at least once. Empty data returns ``{}``."""
+        pairs = [(t, l) for l, ts in data.items() for t in ts] if isinstance(data, dict) else list(data)
+        out: Dict[str, Dict[str, int]] = {}
+        for text, label in pairs:
+            row = out.setdefault(label, {})
+            predicted = self.predict(text)
+            row[predicted] = row.get(predicted, 0) + 1
+        return out
+
+    def per_class_accuracy(
+        self, data: Union[Dict[str, Iterable[str]], Iterable[Tuple[str, str]]]
+    ) -> Dict[str, float]:
+        """Return the fraction of correct predictions for each true label in ``data``.
+
+        ``data`` has the same shape as for ``fit()`` and ``accuracy()``. A label the model
+        was never trained on scores ``0.0``. Empty data returns ``{}``."""
+        return {
+            label: row.get(label, 0) / sum(row.values())
+            for label, row in self.confusion(data).items()
+        }
+
     def save(self, path: Union[str, PathLike]) -> None:
         """Write ``alpha``, feature counts and priors to a UTF-8 JSON file."""
         with open(path, "w", encoding="utf-8") as f:

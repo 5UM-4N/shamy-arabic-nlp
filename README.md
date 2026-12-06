@@ -117,7 +117,7 @@ Run any of them with `python examples/quickstart.py` from the repo root.
 | `fold_presentation_forms` | `(text)` | Converts Arabic presentation forms to normal letters; import it from `shamy_arabic.normalize`. `normalize()` already calls it. |
 | `arabizi_to_arabic` | `(text)` | Converts Arabizi words, leaves Arabic text and numbers alone. |
 | `is_arabizi` | `(text)` | Heuristic: Latin letters plus Arabizi digits or known words. |
-| `DialectClassifier` | `(alpha=0.3)` | `.fit(data)`, `.predict(text)`, `.predict_proba(text)`, `.accuracy(data)`, `.save(path)`, `DialectClassifier.load(path)`. `predict`, `predict_proba` and `scores` raise `ValueError` ("classifier is not fitted") before `fit()`. |
+| `DialectClassifier` | `(alpha=0.3)` | `.fit(data)`, `.predict(text)`, `.predict_proba(text)`, `.accuracy(data)`, `.per_class_accuracy(data)`, `.confusion(data)`, `.save(path)`, `DialectClassifier.load(path)`. `predict`, `predict_proba` and `scores` raise `ValueError` ("classifier is not fitted") before `fit()`. |
 | `default_classifier` | `()` | Lazily trained classifier over the built-in corpus. |
 | `predict_dialect` | `(text)` | One of `DIALECTS = ("MSA", "EGY", "GLF", "LEV", "MAG")`, or `None` for empty or whitespace-only text. |
 
@@ -153,6 +153,17 @@ clf.predict_proba("ازيك")          # {'EGY': 1.0, 'GLF': 0.0}  (sharp on a t
 clf.save("dialect.model.json")
 clf2 = DialectClassifier.load("dialect.model.json")
 ```
+
+`accuracy()` gives one number. To see which dialects get mixed up, `per_class_accuracy()` and `confusion()` take the same data shapes and break it down by true label:
+
+```python
+held_out = {"EGY": ["عامل ايه", "انت رايح فين"], "GLF": ["وين رايح"]}
+clf.accuracy(held_out)            # 0.666...
+clf.per_class_accuracy(held_out)  # {'EGY': 0.5, 'GLF': 1.0}
+clf.confusion(held_out)           # {'EGY': {'EGY': 1, 'GLF': 1}, 'GLF': {'GLF': 1}}
+```
+
+`confusion()` maps each true label to the labels it was predicted as; a label that is only in the data (never trained on) still gets a row and scores `0.0`.
 
 For real work, retrain on a proper dataset. MADAR and NADI are the usual starting points; check their licences first.
 
