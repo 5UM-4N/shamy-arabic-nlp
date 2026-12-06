@@ -100,6 +100,7 @@ Runnable scripts live in [`examples/`](examples/):
 
 - `quickstart.py` — normalize, convert Arabizi, predict a dialect in one pass.
 - `normalize_options.py` — every `normalize()` switch side by side on one string.
+- `arabizi_lines.py` — convert a file of Arabizi lines (or stdin), one `original -> Arabic` per line.
 - `extend_lexicon.py` — add a word to `LEXICON` for the current process.
 - `train_and_save.py` — fit a `DialectClassifier`, save it, load it, predict.
 
