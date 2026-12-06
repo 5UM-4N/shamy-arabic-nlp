@@ -101,6 +101,14 @@ LEXICON = {
     "2adar": "قدر",
     # Source: Learn Egyptian, Lesson 47 lists قبل as 2abl (before).
     "2abl": "قبل",
+
+    # Issue #246: Common Egyptian Arabizi words.
+    # Source: Expected Arabic spellings provided in issue #246.
+    "3arf": "عارف",
+    "3aref": "عارف",
+    "saba7": "صباح",
+    "3amel": "عامل",
+
     # Issue #258: Egyptian "also". Source: Talk in Arabic, "How to say also and too in
     # Egyptian Arabic" (talkinarabic.com/egyptian/grammar/also/), which uses برضو.
     "bardo": "برضو",

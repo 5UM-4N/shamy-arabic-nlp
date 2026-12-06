@@ -349,6 +349,16 @@ def test_arabizi_qaf_words_issue_245(src, exp):
     assert arabizi_to_arabic(src) == exp
 
 @pytest.mark.parametrize("src,exp", [
+    ("3arf", "عارف"),
+    ("3aref", "عارف"),
+    ("saba7", "صباح"),
+    ("3amel", "عامل"),
+])
+def test_arabizi_common_egyptian_words_issue_246(src, exp):
+    """Regression tests for the common Egyptian words requested in issue #246."""
+    assert arabizi_to_arabic(src) == exp
+
+@pytest.mark.parametrize("src,exp", [
     ("3arabiyya", "عربية"),
     ("3arabiya", "عربية"),
 ])
