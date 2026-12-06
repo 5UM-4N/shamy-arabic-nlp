@@ -485,6 +485,19 @@ def test_arabizi_keeps_punctuation_and_arabic():
     assert arabizi_to_arabic("مرحبا") == "مرحبا"
 
 
+@pytest.mark.parametrize("src,exp", [
+    ("dakhel", "داخل"),
+    ("ta3ban", "تعبان"),
+    ("shemal", "شمال"),
+    ("sa3b", "صعب"),
+    ("sakhn", "ساخن"),
+    ("qaddam", "قدام"),
+])
+def test_arabizi_lexicon_batch_7(src, exp):
+    """Six common Egyptian words whose long vowels or emphatic letters need lexicon entries (issue #386)."""
+    assert arabizi_to_arabic(src) == exp
+
+
 @pytest.mark.parametrize("src,expected", [
     ("", ""),
     ("   ", "   "),
