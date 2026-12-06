@@ -132,6 +132,14 @@ LEXICON = {
     # Issue #258: Egyptian "also". Source: Talk in Arabic, "How to say also and too in
     # Egyptian Arabic" (talkinarabic.com/egyptian/grammar/also/), which uses برضو.
     "bardo": "برضو",
+    # Issue #394: everyday Egyptian number words and currency ("pound"). Source: standard
+    # Egyptian Arabic spellings given in the issue (تلاتة three, ستة six, تمانية eight,
+    # مية hundred, جنيه Egyptian pound).
+    "talata": "تلاتة",
+    "setta": "ستة",
+    "tamanya": "تمانية",
+    "miyya": "مية",
+    "gineh": "جنيه",
     # Issue #373: Lexicon batch 4 — everyday Egyptian/MSA words whose long vowels or hamza
     # are dropped by the letter rules. Source: the standard Arabic and Egyptian spellings
     # given in the issue (احلى, رائع, ساعة, واحد, دلوقتي).
