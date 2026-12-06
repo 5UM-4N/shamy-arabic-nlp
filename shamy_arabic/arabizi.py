@@ -51,6 +51,10 @@ LEXICON = {
     # that are written with ta marbuta.
     "3ayez": "عايز", "3ayza": "عايزة", "3ayz": "عايز", "3ayzin": "عايزين", "3ayezin": "عايزين",
     "3awez": "عاوز", "3awza": "عاوزة", "3awzin": "عاوزين",
+    # Issue #372: six everyday Egyptian words. Spellings are the standard Arabic forms of the
+    # Egyptian words (ممكن, لازم, لسه, جامد, صحبة, زهقان); the letter rules cannot tell the
+    # long alef, the qaf written as 2, or the ta marbuta apart.
+    "mumkin": "ممكن", "lezim": "لازم", "lessa": "لسه", "gamed": "جامد", "so7ba": "صحبة", "zah2an": "زهقان",
     "a2ol": "اقول", "a2olak": "اقولك", "a2olk": "اقولك", "a2olo": "اقوله", "a2olha": "اقولها",
     "7aga": "حاجة", "7agat": "حاجات", "7agteen": "حاجتين",
     "3ashan": "عشان", "3ala4an": "عشان", "ma3a": "مع", "ma3aya": "معايا", "ma3ak": "معاك", "estethmar": "استثمار", "ta3weed": "تعويض",
