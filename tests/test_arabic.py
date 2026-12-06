@@ -1184,3 +1184,15 @@ def test_arabizi_doubled_vowel_words_keep_the_long_vowel(src, expected):
 def test_arabizi_aiwa_and_aywa_both_mean_aywa_yes():
     assert arabizi_to_arabic("aiwa") == "ايوه"
     assert arabizi_to_arabic("aywa") == "ايوه"
+
+
+@pytest.mark.parametrize("src,expected", [
+    ("subhanallah", "سبحان الله"),
+    ("sub7anallah", "سبحان الله"),
+    ("sub7an allah", "سبحان الله"),
+    ("subhan allah", "سبحان الله"),
+    ("ana 3ayez a2ol sub7anallah", "انا عايز اقول سبحان الله"),
+    ("sub7an allah 3ala kol 7aga", "سبحان الله على كل حاجة"),
+])
+def test_arabizi_subhanallah_spellings(src, expected):
+    assert arabizi_to_arabic(src) == expected
