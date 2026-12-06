@@ -373,6 +373,15 @@ def test_arabizi_bismillah():
 
 
 @pytest.mark.parametrize("src,exp", [
+    ("ustaz", "استاذ"),
+    ("ostaz", "استاذ"),
+])
+def test_arabizi_title_ustaz(src, exp):
+    """Issue #366: "ustaz" and "ostaz" must give استاذ, not the letter-rule output استز."""
+    assert arabizi_to_arabic(src) == exp
+
+
+@pytest.mark.parametrize("src,exp", [
     ("za3lan", "زعلان"),
     ("farhan", "فرحان"),
     ("3atshan", "عطشان"),

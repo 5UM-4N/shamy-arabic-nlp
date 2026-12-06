@@ -87,6 +87,10 @@ LEXICON = {
     # Issue #239: "bismillah". Source: the standard written form of the formula بسم الله
     # (the basmala that opens the Quran), which is the spelling used for this phrase.
     "bismillah": "بسم الله",
+    # Issue #366: the title of address (professor, or Mr. before a name). Source: the standard
+    # Arabic spelling أستاذ, written here without the hamza as in the other entries. The
+    # letter rules turn the final -az into ز, so these need entries.
+    "ustaz": "استاذ", "ostaz": "استاذ",
     # Lexicon batch 3
     "3shan": "عشان", "khalas": "خلاص", "ezzay": "ازاي", "ta7iya": "تحية", "salama": "سلامة", "sha3er": "شاعر",
     # Issue #290: holiday and wish words. Source: the standard Arabic spellings of these

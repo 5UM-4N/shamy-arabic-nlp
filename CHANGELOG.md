@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Replace the vague Arabizi digit-letter description with a verified conventions table and explain the ambiguity of `2` (#299).
 
 ### Fixed
+- `arabizi_to_arabic()` now converts `ustaz` and `ostaz` to استاذ instead of استز (#366).
 - `arabizi_to_arabic()` now converts `kitaab` and `fatoora` to كتاب and فاتورة instead of كيتاب and فتورة (#367).
 - `arabizi_to_arabic()` now converts `ta3bana`, `ge3an`, `kasalan`, `mabsout`, `z3lan` and `momken` to their real Arabic words (#355).
 - `arabizi_to_arabic()` now converts `bismillah` to بسم الله instead of بيسميلله (#239).
