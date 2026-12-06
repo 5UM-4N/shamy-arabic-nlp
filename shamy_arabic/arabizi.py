@@ -30,10 +30,13 @@ LEXICON = {
     "insha2allah": "ان شاء الله", "inshaallah": "ان شاء الله", "mashallah": "ما شاء الله",
     "alhamdulillah": "الحمد لله", "el7amdulillah": "الحمد لله", "al7amdulillah": "الحمد لله",
     "el7amdulellah": "الحمد لله", "hamdella": "الحمد لله", "wallah": "والله", "wallahi": "والله", "yalla": "يلا",
+    # Issue #363: "aiwa" is a spelling of Egyptian "aywa" (ايوه, "yes"). Source for the meaning:
+    # Talk in Arabic, "How To Say Yes In Arabic (Egyptian Dialect)" (talkinarabic.com/egyptian/phrases/yes),
+    # which gives aywa (أيوة) as the everyday Egyptian "yes". That page does not discuss the spelling "aiwa".
     "yala": "يلا", "ezayak": "ازيك", "ezzayak": "ازيك", "ezayek": "ازيك", "kifak": "كيفك",
     "kifek": "كيفك", "shlonak": "شلونك", "shlonek": "شلونك", "eh": "ايه", "ayh": "ايه", "saad": "سعد",
     "leh": "ليه", "ezay": "ازاي", "feen": "فين", "fen": "فين", "emta": "امتى", "ma3lesh": "معلش",
-    "maaleesh": "معلش", "la2": "لا", "aywa": "ايوه", "tab3an": "طبعا",
+    "maaleesh": "معلش", "la2": "لا", "aywa": "ايوه", "aiwa": "ايوه", "tab3an": "طبعا",
     "kteer": "كتير", "kter": "كتير", "awi": "اوي", "awy": "اوي", "awiy": "اوي", "gedan": "جدا", "gdn": "جدا",
     "el": "ال", "fi": "في", "fe": "في", "min": "من", "ma3": "مع", "ala": "على", "3ala": "على", "wa": "و", "soad": "سعاد",
     "da": "ده", "dah": "ده", "di": "دي", "dy": "دي", "mesh": "مش", "msh": "مش", "bas": "بس",
