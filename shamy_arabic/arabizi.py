@@ -91,6 +91,9 @@ LEXICON = {
     # Phrase keys (with a space) are matched as whole phrases before word conversion.
     "kol": "كل", "sana": "سنة", "tayeb": "طيب", "ramadan": "رمضان", "ta7iyati": "تحياتي",
     "ramadan kareem": "رمضان كريم", "el salama": "السلامة",
+    # Issue #257: Egyptian "how". Source: the same word as the existing ezay and ezzay
+    # entries (ازاي), which the issue gives as the expected spelling of this variant.
+    "azay": "ازاي",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the

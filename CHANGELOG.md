@@ -23,6 +23,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Added API docstrings for `DialectClassifier.predict()`, `predict_proba()`, `save()` and `load()` (#163).
 - Regression coverage that saved models keep Arabic features as readable UTF-8 instead of `\\u` escapes (#165).
 - Documented the one-in-four-token threshold and Arabic-letter exclusion used by `is_arabizi()` (#166).
+- Arabizi `azay` (Egyptian "how") converts to `ازاي` instead of `ازي` (#257).
 - Arabizi `bardo` (Egyptian "also") converts to `برضو` instead of `بردو` (#258).
 - Arabizi holiday and wish words and phrases (`kol sana w enta tayeb`, `ramadan kareem`, `el salama`, `ta7iyati`) convert to their standard spelling (#290).
 - Arabizi feeling words `za3lan`, `farhan`, `3atshan`, `ga3an`, `na3san` and `mabsoot` keep their long alef or vowel (`زعلان`, `فرحان`, `عطشان`, `جعان`, `نعسان`, `مبسوط`) (#297).
