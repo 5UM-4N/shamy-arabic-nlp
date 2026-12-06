@@ -22,6 +22,32 @@ def test_normalize_seeded_idempotent(extra):
         text = "".join(rng.choice(pool) for _ in range(rng.randint(0, 12)))
         once = normalize(text)
         assert normalize(once) == once, repr(text)
+
+
+@pytest.mark.parametrize("data,labels", [
+    ({"EGY": [], "GLF": ["شلونك يا طويل العمر"]}, "EGY"),
+    ({"LEV": [], "EGY": []}, "EGY, LEV"),
+    ({"EGY": iter(()), "GLF": iter(["شلونك يا طويل العمر"])}, "EGY"),
+])
+def test_fit_empty_labels_are_named(data, labels):
+    with pytest.raises(ValueError) as exc:
+        DialectClassifier().fit(data)
+    assert str(exc.value) == "no sentences for label(s): " + labels
+
+
+def test_fit_empty_labels_preserves_previous_model():
+    classifier = DialectClassifier().fit({"GLF": ["شلونك يا طويل العمر"]})
+    before = classifier.scores("شلونك")
+    with pytest.raises(ValueError, match="EGY"):
+        classifier.fit({"EGY": []})
+    assert classifier.labels == ["GLF"]
+    assert classifier.scores("شلونك") == before
+
+
+def test_fit_empty_labels_nonempty_generators_are_consumed_once():
+    classifier = DialectClassifier().fit({"GLF": iter(["شلونك يا طويل العمر"])})
+    assert classifier.labels == ["GLF"]
+    assert classifier.predict("شلونك") == "GLF"
 from shamy_arabic.normalize import fold_presentation_forms
 
 
