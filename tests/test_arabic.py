@@ -275,6 +275,15 @@ def test_arabizi_feeling_words_keep_alef(src, exp):
     assert arabizi_to_arabic(src) == exp
 
 
+@pytest.mark.parametrize("src,exp", [
+    ("azay", "ازاي"),
+    ("ana azay", "انا ازاي"),
+])
+def test_arabizi_azay_how(src, exp):
+    """'azay' is Egyptian 'how' and is written ازاي, alone and in a sentence (issue #257)."""
+    assert arabizi_to_arabic(src) == exp
+
+
 def test_arabizi_keeps_punctuation_and_arabic():
     assert arabizi_to_arabic("ahlan, ezayak?") == "اهلا، ازيك؟"
     assert arabizi_to_arabic("مرحبا") == "مرحبا"
