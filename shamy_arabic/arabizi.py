@@ -96,6 +96,10 @@ LEXICON = {
     # Issue #258: Egyptian "also". Source: Talk in Arabic, "How to say also and too in
     # Egyptian Arabic" (talkinarabic.com/egyptian/grammar/also/), which uses برضو.
     "bardo": "برضو",
+    # Issue #373: Lexicon batch 4 — everyday Egyptian/MSA words whose long vowels or hamza
+    # are dropped by the letter rules. Source: the standard Arabic and Egyptian spellings
+    # given in the issue (احلى, رائع, ساعة, واحد, دلوقتي).
+    "a7la": "احلى", "ra2i3": "رائع", "sa3a": "ساعة", "wa7ed": "واحد", "delwa2ty": "دلوقتي",
     # Issue #297: everyday feeling words. The letter rules drop the long alef of -an endings.
     # Spellings are the standard Arabic forms of these words (za3lan = angry, farhan = happy,
     # 3atshan = thirsty, ga3an = hungry, na3san = sleepy, mabsoot = happy/glad).
