@@ -402,6 +402,20 @@ def test_arabizi_feeling_words_keep_alef(src, exp):
 
 
 @pytest.mark.parametrize("src,exp", [
+    ("qahera", "القاهرة"),
+    ("el qahera", "القاهرة"),
+    ("fahem", "فاهم"),
+    ("rayeh", "رايح"),
+    ("shoghl", "شغل"),
+    ("ana mesh fahem", "انا مش فاهم"),
+    ("ana rayeh el shoghl", "انا رايح ال شغل"),
+])
+def test_arabizi_place_and_common_words(src, exp):
+    """Cairo and the common words fahem, rayeh and shoghl convert to their standard forms (issue #376)."""
+    assert arabizi_to_arabic(src) == exp
+
+
+@pytest.mark.parametrize("src,exp", [
     ("sahlan", "سهلا"),
     ("shukran jazilan", "شكرا جزيلا"),
 ])

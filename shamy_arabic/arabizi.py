@@ -55,6 +55,11 @@ LEXICON = {
     "awwy": "اوي", "khales": "خالص",
     # pronouns, common verbs and nouns the letter rules mangle
     "howa": "هو", "howwa": "هو", "heya": "هي", "heia": "هي", "homa": "هم", "hom": "هم",
+    # Issue #376: Cairo, and the common words fahem (understands), rayeh (going) and shoghl
+    # (work). Source: the expected spellings given in the issue (القاهرة, فاهم, رايح, شغل).
+    # The letter rules turned the q into ق with no alef, the h into ه, and the gh into غ.
+    "qahera": "القاهرة", "el qahera": "القاهرة", "fahem": "فاهم", "rayeh": "رايح",
+    "shoghl": "شغل",
     "e7na": "احنا", "ehna": "احنا", "2ahwa": "قهوة", "2alb": "قلب", "2alby": "قلبي",
     "raye7": "رايح", "ray7": "رايح", "rayha": "رايحة", "gay": "جاي", "gayya": "جاية",
     "y2ol": "يقول", "t2ol": "تقول", "n2ol": "نقول", "2ol": "قول", "2olt": "قلت",
