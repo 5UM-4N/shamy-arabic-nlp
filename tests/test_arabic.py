@@ -1221,3 +1221,12 @@ def test_arabizi_aiwa_and_aywa_both_mean_aywa_yes():
 ])
 def test_arabizi_subhanallah_spellings(src, expected):
     assert arabizi_to_arabic(src) == expected
+
+
+def test_predict_dialect_levantine_and_gulf_cue_words():
+    # Issue #80. Sources: Wiktionary, هلأ (North and South Levantine Arabic, "now") and
+    # "there is" (Iraqi Arabic أكو); ايش is the Hijazi/Gulf "what", not the Egyptian ايه.
+    assert predict_dialect("هلأ") == "LEV"
+    assert predict_dialect("اكو") == "GLF"
+    assert predict_dialect("ايش") in ("LEV", "GLF")
+    assert predict_dialect("ايش") != "EGY"
