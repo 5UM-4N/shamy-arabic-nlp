@@ -265,6 +265,17 @@ def test_arabizi_nour_has_no_article(src, exp):
     assert arabizi_to_arabic(src) == exp
 
 @pytest.mark.parametrize("src,exp", [
+    ("ta3bana", "تعبانة"),
+    ("ge3an", "جعان"),
+    ("kasalan", "كسلان"),
+    ("mabsout", "مبسوط"),
+    ("z3lan", "زعلان"),
+    ("momken", "ممكن"),
+])
+def test_arabizi_lexicon_batch30_common_words(src, exp):
+    assert arabizi_to_arabic(src) == exp
+
+@pytest.mark.parametrize("src,exp", [
     ("m4", "مش"),
     ("4ams", "شمس"),
     ("4okran", "شكراً"),
