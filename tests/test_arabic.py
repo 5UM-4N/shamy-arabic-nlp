@@ -410,6 +410,19 @@ def test_arabizi_bardo_also(src, exp):
 
 
 @pytest.mark.parametrize("src,exp", [
+    ("talata", "تلاتة"),
+    ("setta", "ستة"),
+    ("tamanya", "تمانية"),
+    ("miyya", "مية"),
+    ("gineh", "جنيه"),
+    ("talata gineh", "تلاتة جنيه"),
+])
+def test_arabizi_egyptian_numbers_394(src, exp):
+    """Five Egyptian number words and currency need lexicon entries (issue #394)."""
+    assert arabizi_to_arabic(src) == exp
+
+
+@pytest.mark.parametrize("src,exp", [
     ("a7la", "احلى"),
     ("ra2i3", "رائع"),
     ("sa3a", "ساعة"),
