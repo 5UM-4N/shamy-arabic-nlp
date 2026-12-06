@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Replace the vague Arabizi digit-letter description with a verified conventions table and explain the ambiguity of `2` (#299).
 
 ### Fixed
+- `predict_dialect()` now reads `هلأ` as Levantine and `اكو` and `ايش` as Gulf, instead of falling back to Egyptian for all three (#80).
 - `arabizi_to_arabic()` now converts the digit spelling `sub7anallah` and the two-word forms `sub7an allah` and `subhan allah` to سبحان الله, completing the spellings in #364.
 - `arabizi_to_arabic()` now converts `qahera` and `el qahera` to القاهرة, and `fahem`, `rayeh` and `shoghl` to فاهم, رايح and شغل (#376).
 - `arabizi_to_arabic()` now converts `masr` and `misr` to مصر instead of مسر and ميسر (#365).
