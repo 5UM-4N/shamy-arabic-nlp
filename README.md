@@ -107,6 +107,22 @@ Run any of them with `python examples/quickstart.py` from the repo root.
 | `default_classifier` | `()` | Lazily trained classifier over the built-in corpus. |
 | `predict_dialect` | `(text)` | One of `DIALECTS = ("MSA", "EGY", "GLF", "LEV", "MAG")`, or `None` for empty or whitespace-only text. |
 
+`normalize()` applies each step independently. These examples show the exact output
+with an option enabled and disabled:
+
+| Option | Default | Input | Enabled | Disabled |
+| --- | --- | --- | --- | --- |
+| `alef` | `True` | `أحمد` | `احمد` | `أحمد` |
+| `ya` | `False` | `على` | `علي` | `على` |
+| `ta_marbuta` | `False` | `مدرسة` | `مدرسه` | `مدرسة` |
+| `digits` | `True` | `سنة ٢٠٢٦` | `سنة 2026` | `سنة ٢٠٢٦` |
+| `punct` | `True` | `أهلاً؟` | `اهلا?` | `اهلا؟` |
+| `repeats` | `1` | `جداااا` | `جدا` | `جداااا` (`repeats=0`) |
+| `diacritics` | `True` | `مُحَمَّدٌ` | `محمد` | `مُحَمَّدٌ` |
+
+Enabling `ya` or `ta_marbuta` is lossy: it merges letters that can represent
+different spellings in dialect text.
+
 ### Training on your own data
 
 `fit()` accepts either a dict of `label -> [sentences]` or an iterable of `(text, label)` pairs:

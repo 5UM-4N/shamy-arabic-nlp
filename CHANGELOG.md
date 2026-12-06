@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 - `fold_presentation_forms()` and `normalize()` now fold Arabic mathematical alphabetic symbols (U+1EE00-U+1EEFF) to normal Arabic letters (#227).
+- `strip_diacritics()` and `normalize()` now remove Arabic Extended-A Quranic vowel marks (U+08D3-U+08E1, U+08E3-U+08FF) (#226).
 
 ### Added
 - Regression test that loading a missing classifier model raises `FileNotFoundError` (#337).
@@ -23,6 +24,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Added API docstrings for `DialectClassifier.predict()`, `predict_proba()`, `save()` and `load()` (#163).
 - Regression coverage that saved models keep Arabic features as readable UTF-8 instead of `\\u` escapes (#165).
 - Documented the one-in-four-token threshold and Arabic-letter exclusion used by `is_arabizi()` (#166).
+- Arabizi `azay` (Egyptian "how") converts to `ازاي` instead of `ازي` (#257).
 - Arabizi `bardo` (Egyptian "also") converts to `برضو` instead of `بردو` (#258).
 - Arabizi holiday and wish words and phrases (`kol sana w enta tayeb`, `ramadan kareem`, `el salama`, `ta7iyati`) convert to their standard spelling (#290).
 - Arabizi feeling words `za3lan`, `farhan`, `3atshan`, `ga3an`, `na3san` and `mabsoot` keep their long alef or vowel (`زعلان`, `فرحان`, `عطشان`, `جعان`, `نعسان`, `مبسوط`) (#297).
@@ -38,6 +40,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Direct tests of presentation-form folding for lam-alef and beh, with unchanged plain text and digits (#318).
 
 ### Fixed
+- Added lexicon entries for common Arabizi spellings of inshallah, mashallah, subhanallah, wallahi, yarab and elhamdulella, which converted to broken words (#288).
 - `DialectClassifier.load()` rejects a model whose `priors` keys differ from its `counts` keys with `ValueError` ("not a valid saved DialectClassifier model"), instead of loading it and failing later in `predict()` with `KeyError`.
 
 ### Changed
