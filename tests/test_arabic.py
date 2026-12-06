@@ -511,6 +511,52 @@ def test_accuracy_dict_vs_pairs():
 
     assert clf.accuracy(mapping) == clf.accuracy(pairs) == 0.5
 
+
+def test_confusion_and_per_class_accuracy_on_heldout_corpus():
+    clf = DialectClassifier().fit(TRAIN)
+    matrix = clf.confusion(TEST)
+    assert set(matrix) == set(TEST)
+    for label, sentences in TEST.items():
+        assert sum(matrix[label].values()) == len(sentences)
+        assert set(matrix[label]) <= set(DIALECTS)
+    per_class = clf.per_class_accuracy(TEST)
+    assert set(per_class) == set(TEST)
+    for label, row in matrix.items():
+        assert per_class[label] == row.get(label, 0) / len(TEST[label])
+    correct = sum(row.get(label, 0) for label, row in matrix.items())
+    total = sum(len(s) for s in TEST.values())
+    assert correct / total == clf.accuracy(TEST)
+
+
+def test_confusion_dict_vs_pairs_and_unseen_label():
+    clf = DialectClassifier().fit({
+        "EGY": ["ازيك يا باشا"],
+        "GLF": ["شلونك يا طويل العمر"],
+    })
+    mapping = {
+        "EGY": ["ازيك يا باشا", "شلونك يا طويل العمر"],
+        "LEV": ["ازيك يا باشا"],
+    }
+    pairs = [
+        ("ازيك يا باشا", "EGY"),
+        ("شلونك يا طويل العمر", "EGY"),
+        ("ازيك يا باشا", "LEV"),
+    ]
+    expected = {"EGY": {"EGY": 1, "GLF": 1}, "LEV": {"EGY": 1}}
+    assert clf.confusion(mapping) == clf.confusion(pairs) == expected
+    # LEV is only in the data: it is reported, scores 0.0 and raises no KeyError.
+    assert clf.per_class_accuracy(mapping) == clf.per_class_accuracy(iter(pairs)) == {
+        "EGY": 0.5,
+        "LEV": 0.0,
+    }
+
+
+def test_confusion_and_per_class_accuracy_handle_empty_data():
+    clf = DialectClassifier().fit(TRAIN)
+    assert clf.confusion({}) == clf.confusion([]) == {}
+    assert clf.per_class_accuracy({}) == clf.per_class_accuracy([]) == {}
+
+
 def test_classifier_known_sentences():
     assert predict_dialect("ازيك يا باشا عامل ايه النهاردة") == "EGY"
     assert predict_dialect("شو بدك تعمل هلق") == "LEV"
@@ -842,6 +888,7 @@ def test_lexicon_source_has_no_duplicate_keys():
 
 @pytest.mark.parametrize("name", [
     "__init__", "fit", "scores", "predict_proba", "predict", "accuracy", "save", "load",
+    "confusion", "per_class_accuracy",
 ])
 def test_classifier_public_annotations_resolve(name):
     import inspect
