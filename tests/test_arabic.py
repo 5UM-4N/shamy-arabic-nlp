@@ -10,6 +10,17 @@ import shamy_arabic
 from shamy_arabic import (normalize, strip_diacritics, to_ascii_digits, squeeze_repeats,
                           arabizi_to_arabic, is_arabizi, DialectClassifier, predict_dialect, DIALECTS)
 from shamy_arabic._corpus import TRAIN, TEST
+from shamy_arabic.normalize import fold_presentation_forms
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("ﻻ", "لا"),
+    ("ﺑ", "ب"),
+    ("كتاب hello", "كتاب hello"),
+    ("0123 ٠١٢٣ ۰۱۲۳", "0123 ٠١٢٣ ۰۱۲۳"),
+])
+def test_fold_presentation_forms_direct(text, expected):
+    assert fold_presentation_forms(text) == expected
 
 
 def test_public_names_and_dialect_order():
