@@ -56,6 +56,10 @@ LEXICON = {
     "3ashan": "عشان", "3ala4an": "عشان", "ma3a": "مع", "ma3aya": "معايا", "ma3ak": "معاك", "estethmar": "استثمار", "ta3weed": "تعويض",
     "hona": "هنا", "hena": "هنا", "hayda": "هيدا", "bara": "برا", "gowa": "جوه",
     "awwy": "اوي", "khales": "خالص",
+    # Issue #387: Lexicon batch 8 — four everyday Egyptian words whose glottal stop or long
+    # alef is mangled by the letter rules. Source: the standard Egyptian Arabic spellings
+    # given in the issue (انا, جاي, جامدة, هناك).
+    "2ana": "انا", "gai": "جاي", "gamda": "جامدة", "hnak": "هناك",
     # pronouns, common verbs and nouns the letter rules mangle
     "howa": "هو", "howwa": "هو", "heya": "هي", "heia": "هي", "homa": "هم", "hom": "هم",
     # Issue #376: Cairo, and the common words fahem (understands), rayeh (going) and shoghl

@@ -493,6 +493,17 @@ def test_arabizi_keeps_punctuation_and_arabic():
 def test_arabizi_whitespace(src, expected):
     assert arabizi_to_arabic(src) == expected
 
+
+@pytest.mark.parametrize("src,exp", [
+    ("2ana", "انا"),
+    ("gai", "جاي"),
+    ("gamda", "جامدة"),
+    ("hnak", "هناك"),
+])
+def test_arabizi_lexicon_batch_8(src, exp):
+    """Four common Egyptian words whose glottal stop or long alef need lexicon entries (issue #387)."""
+    assert arabizi_to_arabic(src) == exp
+
 def test_is_arabizi():
     assert is_arabizi("ana 3ayez a2ol 7aga")
     assert is_arabizi("ana 7abibi")
