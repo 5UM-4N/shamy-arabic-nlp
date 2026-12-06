@@ -50,6 +50,10 @@ LEXICON = {
     "mabrouk": "مبروك", "mabrook": "مبروك", "sabah": "صباح", "masa": "مساء", "masaa": "مساء", "el5eer": "الخير",
     "elkheir": "الخير", "elkhair": "الخير", "nour": "نور", "bokra": "بكرة", "bukra": "بكرة",
     "enharda": "النهاردة", "inaharda": "النهاردة", "lesa": "لسه", "ta3ala": "تعالى", "ta3al": "تعال","ta5asous": "تخصص",
+    # Issue #357: Lexicon batch 32 — five everyday Arabic/Egyptian words whose qaf (2),
+    # emphatic sad (s), or long vowels are mangled by the letter rules. Source: the
+    # standard Arabic spellings given in the issue (قريب, ورقة, مقفول, عصير, تفاح).
+    "2areb": "قريب", "wara2a": "ورقة", "ma2fool": "مقفول", "3asir": "عصير", "tofa7": "تفاح",
 
     # Egyptian words the letter rules get wrong: 2 for qaf, and nouns ending in -a
     # that are written with ta marbuta.
