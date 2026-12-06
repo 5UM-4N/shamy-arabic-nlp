@@ -357,6 +357,15 @@ def test_arabizi_feeling_words_keep_alef(src, exp):
 
 
 @pytest.mark.parametrize("src,exp", [
+    ("sahlan", "سهلا"),
+    ("shukran jazilan", "شكرا جزيلا"),
+])
+def test_arabizi_accusative_greeting_words(src, exp):
+    """'sahlan' and 'jazilan' take the accusative alef, not a final nun (issue #235)."""
+    assert arabizi_to_arabic(src) == exp
+
+
+@pytest.mark.parametrize("src,exp", [
     ("azay", "ازاي"),
     ("ana azay", "انا ازاي"),
 ])

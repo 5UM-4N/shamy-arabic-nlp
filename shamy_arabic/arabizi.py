@@ -94,6 +94,10 @@ LEXICON = {
     # Issue #257: Egyptian "how". Source: the same word as the existing ezay and ezzay
     # entries (ازاي), which the issue gives as the expected spelling of this variant.
     "azay": "ازاي",
+    # Issue #235: the accusative (-an) forms of two greeting/thanks words. Source: the standard
+    # Arabic phrases أهلاً وسهلاً and شكراً جزيلاً, where these words take the ا ending. The letter
+    # rules write the final -an as ن, which is wrong here. Do not generalise to a -an rule.
+    "sahlan": "سهلا", "jazilan": "جزيلا",
     # Issue #243: "3arabiyya" and "3arabiya" mean عربية (Arabic). Source: the expected
     # spelling given in the issue. The letter rules turned the doubled yy and final a into
     # extra ي and ي-ة letters.
