@@ -307,6 +307,31 @@ def test_is_arabizi():
     assert not is_arabizi("مرحبا")
     assert not is_arabizi("")
 
+
+@pytest.mark.parametrize("text,expected", [
+    ("ana 3ayez aro7", True),
+    ("e7na 7anro7 bokra", True),
+    ("mesh 3aref leh", True),
+    ("2oltelak 5alas", True),
+    ("7aga helwa awi", True),
+    ("3omri ma ansa", True),
+    ("ya 3am enta fein", True),
+    ("mabsoot 3ashanak", True),
+    ("hello world", False),
+    ("12345", False),
+    ("version 3.0", False),
+    ("مرحبا", False),
+    ("ana عربي", False),
+    ("room 404", False),
+    pytest.param(
+        "hello 3alam",
+        False,
+        marks=pytest.mark.xfail(reason="mixed English and Arabizi is currently a false positive"),
+    ),
+])
+def test_is_arabizi_chat_sentences(text, expected):
+    assert is_arabizi(text) is expected
+
 def test_classifier_heldout_accuracy():
     clf = DialectClassifier().fit(TRAIN)
     acc = clf.accuracy(TEST)
