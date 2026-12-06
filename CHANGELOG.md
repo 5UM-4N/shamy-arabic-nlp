@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Replace the vague Arabizi digit-letter description with a verified conventions table and explain the ambiguity of `2` (#299).
 
 ### Fixed
+- `arabizi_to_arabic()` now converts `2areb`, `wara2a`, `ma2fool`, `3asir` and `tofa7` to قريب, ورقة, مقفول, عصير and تفاح (#357).
 - `arabizi_to_arabic()` now converts `maalesh`, `hya`, `ensa`, `so3ban`, `rekhis` and `fatta` to معلش, هي, انسى, صعبان, رخيص and فتة (#385).
 - `DialectClassifier.fit()` now raises `TypeError` when a label in the dict form maps to a string instead of a list of sentences, rather than silently training on single letters (#266).
 - `to_ascii_digits()` and `normalize()` now convert full-width digits (０-９, U+FF10 to U+FF19) to 0-9, as they already did for Arabic-Indic and Persian digits (#63).
