@@ -1,6 +1,7 @@
 import doctest
 import pathlib
 import re
+import random
 import json
 import os
 import subprocess
@@ -10,6 +11,17 @@ import shamy_arabic
 from shamy_arabic import (normalize, strip_diacritics, to_ascii_digits, squeeze_repeats,
                           arabizi_to_arabic, is_arabizi, DialectClassifier, predict_dialect, DIALECTS)
 from shamy_arabic._corpus import TRAIN, TEST
+
+
+@pytest.mark.parametrize("extra", ["", "کیھ" + "".join(chr(c) for c in range(0xFB50, 0xFE00))],
+                         ids=["base-pool", "presentation-and-persian"])
+def test_normalize_seeded_idempotent(extra):
+    rng = random.Random(1)
+    pool = "ابتثجحخدذرزسشصضطظعغفقكلمنهويأإآىةًٌٍَُِّْـ٠١٢٣٤٥٦٧٨٩\u200b\u200f ؟،" + extra
+    for _ in range(5000):
+        text = "".join(rng.choice(pool) for _ in range(rng.randint(0, 12)))
+        once = normalize(text)
+        assert normalize(once) == once, repr(text)
 from shamy_arabic.normalize import fold_presentation_forms
 
 
