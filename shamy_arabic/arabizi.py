@@ -84,6 +84,9 @@ LEXICON = {
     "inshalla": "ان شاء الله", "enshalla": "ان شاء الله", "enshallah": "ان شاء الله",
     "mashalla": "ما شاء الله", "masha2allah": "ما شاء الله", "subhanallah": "سبحان الله",
     "walahi": "والله", "wallahy": "والله", "yarab": "يا رب", "elhamdulella": "الحمد لله",
+    # Issue #239: "bismillah". Source: the standard written form of the formula بسم الله
+    # (the basmala that opens the Quran), which is the spelling used for this phrase.
+    "bismillah": "بسم الله",
     # Lexicon batch 3
     "3shan": "عشان", "khalas": "خلاص", "ezzay": "ازاي", "ta7iya": "تحية", "salama": "سلامة", "sha3er": "شاعر",
     # Issue #290: holiday and wish words. Source: the standard Arabic spellings of these

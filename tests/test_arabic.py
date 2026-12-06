@@ -356,6 +356,11 @@ def test_arabizi_religious_phrase_spellings(src, exp):
     assert arabizi_to_arabic(src) == exp
 
 
+def test_arabizi_bismillah():
+    """Issue #239: "bismillah" must give بسم الله, not the letter-rule output بيسميلله."""
+    assert arabizi_to_arabic("bismillah") == "بسم الله"
+
+
 @pytest.mark.parametrize("src,exp", [
     ("za3lan", "زعلان"),
     ("farhan", "فرحان"),
