@@ -54,8 +54,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Regression coverage for large numbers, decimals, thousands separators, Arabic-Indic digits, and repeat-handling options in `normalize()`.
 - `normalize()` folds Persian kaf, Persian yeh and Urdu heh doachashmee to their Arabic counterparts.
 - `normalize()` converts the Arabic decimal and thousands separators when digit normalization is enabled; `to_ascii_digits()` remains limited to digit conversion.
+
+- Add six Egyptian Arabizi qaf-word lexicon corrections (#245).
 - Direct tests of presentation-form folding for lam-alef and beh, with unchanged plain text and digits (#318).
 - Python 3.12 mypy CI job and classifier typing fixes, with no ignored errors (#143; Arabic NLP repository).
+
 
 ### Fixed
 - Added lexicon entries for common Arabizi spellings of inshallah, mashallah, subhanallah, wallahi, yarab and elhamdulella, which converted to broken words (#288).
