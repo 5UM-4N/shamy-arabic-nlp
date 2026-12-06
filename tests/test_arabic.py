@@ -276,6 +276,13 @@ def test_arabizi_lexicon_batch30_common_words(src, exp):
     assert arabizi_to_arabic(src) == exp
 
 @pytest.mark.parametrize("src,exp", [
+    ("masr", "مصر"),
+    ("misr", "مصر"),
+])
+def test_arabizi_egypt_country_name(src, exp):
+    assert arabizi_to_arabic(src) == exp
+
+@pytest.mark.parametrize("src,exp", [
     ("m4", "مش"),
     ("4ams", "شمس"),
     ("4okran", "شكراً"),

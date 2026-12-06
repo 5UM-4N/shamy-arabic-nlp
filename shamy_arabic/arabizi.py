@@ -120,6 +120,10 @@ LEXICON = {
     # rules read the i and the oo as ي and و, so the long alef these two words carry is
     # lost.
     "kitaab": "كتاب", "fatoora": "فاتورة",
+    # Issue #365: the country name Egypt. Source: the standard Arabic spelling مصر, as given
+    # in the issue. The letter rules write s as س, so the spellings without a 9 marker
+    # gave مسر and ميسر.
+    "masr": "مصر", "misr": "مصر",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
