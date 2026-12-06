@@ -1285,3 +1285,24 @@ def test_predict_dialect_levantine_and_gulf_cue_words():
     assert predict_dialect("اكو") == "GLF"
     assert predict_dialect("ايش") in ("LEV", "GLF")
     assert predict_dialect("ايش") != "EGY"
+
+
+@pytest.mark.parametrize("value", ["ازيك", "", b"abc"])
+def test_fit_rejects_a_string_value_in_the_dict_form(value):
+    with pytest.raises(TypeError, match="list of sentences"):
+        DialectClassifier().fit({"EGY": value})
+
+
+def test_fit_string_value_preserves_previous_model():
+    classifier = DialectClassifier().fit({"GLF": ["شلونك يا طويل العمر"]})
+    before = classifier.scores("شلونك")
+    with pytest.raises(TypeError):
+        classifier.fit({"EGY": "ازيك"})
+    assert classifier.labels == ["GLF"]
+    assert classifier.scores("شلونك") == before
+
+
+def test_fit_list_value_still_works():
+    classifier = DialectClassifier().fit({"EGY": ["ازيك"], "MSA": ["كيف"]})
+    assert classifier.labels == ["EGY", "MSA"]
+    assert classifier.predict("ازيك") == "EGY"
