@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Fixed
+- `arabizi_to_arabic()` now converts `sahlan` to سهلا and `jazilan` to جزيلا instead of ending them in ن (#235).
 - Reject named labels with no training sentences instead of silently dropping them, preserving empty-dataset behavior (#228).
 - `arabizi_to_arabic()` now converts `3arabiyya` and `3arabiya` to عربية instead of a word with extra ي letters (#243).
 - `fold_presentation_forms()` and `normalize()` now fold Arabic mathematical alphabetic symbols (U+1EE00-U+1EEFF) to normal Arabic letters (#227).
