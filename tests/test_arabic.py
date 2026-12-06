@@ -314,6 +314,18 @@ def test_arabizi_lexicon_batch_5(src, exp):
     assert arabizi_to_arabic(src) == exp
 
 
+@pytest.mark.parametrize("src,exp", [
+    ("2areb", "قريب"),
+    ("wara2a", "ورقة"),
+    ("ma2fool", "مقفول"),
+    ("3asir", "عصير"),
+    ("tofa7", "تفاح"),
+])
+def test_arabizi_lexicon_batch_32(src, exp):
+    """Five everyday words whose qaf, emphatic sad, or long vowels need lexicon entries (issue #357)."""
+    assert arabizi_to_arabic(src) == exp
+
+
 def test_arabizi_digits_letters_and_digraphs():
     out = arabizi_to_arabic("sh5s")
     assert out.startswith("ش") and "خ" in out
