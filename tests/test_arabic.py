@@ -100,6 +100,9 @@ def test_normalize_alef_option(text, expected):
 
 def test_digits_and_repeats():
     assert to_ascii_digits("٢٠٢٤ و۱۲") == "2024 و12"
+    assert to_ascii_digits("１２３") == "123"
+    assert normalize("رقم ４５６") == "رقم 456"
+    assert normalize("رقم ４５６", digits=False) == "رقم ４５６"
     assert squeeze_repeats("جداااا", 1) == "جدا"
     assert squeeze_repeats("هههه", 2) == "هه"
 
