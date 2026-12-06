@@ -197,6 +197,11 @@ LEXICON = {
     # rules mis-spell the doubled vowels and the final -a of these words, and the ee of sa7eeh.
     "sa7eeh": "صحيح", "sa3at": "ساعات", "shokolata": "شوكولاتة", "mo5": "مخ",
     "kobbaya": "كوباية",
+    # Issue #402 (Lexicon batch 9): Egyptian place names and "streets". Source: the standard
+    # Arabic spellings given in the issue (أسوان Aswan, أسيوط Asyut, طنطا Tanta,
+    # المنصورة Mansoura, الإسكندرية Alexandria, شوارع streets).
+    "aswan": "أسوان", "asyut": "أسيوط", "tanta": "طنطا", "mansoura": "المنصورة",
+    "alexandria": "الإسكندرية", "shaware3": "شوارع",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
