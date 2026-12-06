@@ -98,6 +98,10 @@ LEXICON = {
     # spelling given in the issue. The letter rules turned the doubled yy and final a into
     # extra ي and ي-ة letters.
     "3arabiyya": "عربية", "3arabiya": "عربية",
+    # Issue #354: common food and animal words. Source: the standard Arabic spellings given
+    # in the issue (رز rice, سكر sugar, قطة cat, سمك fish, سلطة salad, برتقال orange).
+    "roz": "رز", "sokkar": "سكر", "qotta": "قطة", "sammak": "سمك", "salata": "سلطة",
+    "borto2al": "برتقال",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the

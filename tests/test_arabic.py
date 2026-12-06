@@ -326,6 +326,19 @@ def test_arabizi_bardo_also(src, exp):
 
 
 @pytest.mark.parametrize("src,exp", [
+    ("roz", "رز"),
+    ("sokkar", "سكر"),
+    ("qotta", "قطة"),
+    ("sammak", "سمك"),
+    ("salata", "سلطة"),
+    ("borto2al", "برتقال"),
+])
+def test_arabizi_common_food_and_animal_words(src, exp):
+    """Common words the letter rules converted wrongly now use the real spelling (issue #354)."""
+    assert arabizi_to_arabic(src) == exp
+
+
+@pytest.mark.parametrize("src,exp", [
     ("inshalla", "ان شاء الله"),
     ("enshalla", "ان شاء الله"),
     ("enshallah", "ان شاء الله"),
