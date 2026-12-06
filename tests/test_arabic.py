@@ -367,6 +367,19 @@ def test_arabizi_bardo_also(src, exp):
 
 
 @pytest.mark.parametrize("src,exp", [
+    ("a7la", "احلى"),
+    ("ra2i3", "رائع"),
+    ("sa3a", "ساعة"),
+    ("wa7ed", "واحد"),
+    ("delwa2ty", "دلوقتي"),
+    ("ana wa7ed 7elw", "انا واحد حلو"),
+])
+def test_arabizi_lexicon_batch_4(src, exp):
+    """Everyday Egyptian/MSA words whose long vowels or hamza need lexicon entries (issue #373)."""
+    assert arabizi_to_arabic(src) == exp
+
+
+@pytest.mark.parametrize("src,exp", [
     ("roz", "رز"),
     ("sokkar", "سكر"),
     ("qotta", "قطة"),
