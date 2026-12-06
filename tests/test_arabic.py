@@ -411,6 +411,18 @@ def test_arabizi_lexicon_batch_4(src, exp):
 
 
 @pytest.mark.parametrize("src,exp", [
+    ("sa7eeh", "صحيح"),
+    ("sa3at", "ساعات"),
+    ("shokolata", "شوكولاتة"),
+    ("mo5", "مخ"),
+    ("kobbaya", "كوباية"),
+])
+def test_arabizi_lexicon_batch_10(src, exp):
+    """Everyday Egyptian words the letter rules get wrong; standard spellings from issue #395."""
+    assert arabizi_to_arabic(src) == exp
+
+
+@pytest.mark.parametrize("src,exp", [
     ("roz", "رز"),
     ("sokkar", "سكر"),
     ("qotta", "قطة"),
