@@ -5,8 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Documentation
+- Replace the vague Arabizi digit-letter description with a verified conventions table and explain the ambiguity of `2` (#299).
+
 ### Fixed
 - `arabizi_to_arabic()` now converts `roz`, `sokkar`, `qotta`, `sammak`, `salata` and `borto2al` to رز, سكر, قطة, سمك, سلطة and برتقال instead of letter-rule spellings (#354).
+- `arabizi_to_arabic()` now converts `sahlan` to سهلا and `jazilan` to جزيلا instead of ending them in ن (#235).
 - Reject named labels with no training sentences instead of silently dropping them, preserving empty-dataset behavior (#228).
 - `arabizi_to_arabic()` now converts `3arabiyya` and `3arabiya` to عربية instead of a word with extra ي letters (#243).
 - `fold_presentation_forms()` and `normalize()` now fold Arabic mathematical alphabetic symbols (U+1EE00-U+1EEFF) to normal Arabic letters (#227).
