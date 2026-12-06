@@ -41,6 +41,10 @@ LEXICON = {
     "el": "ال", "fi": "في", "fe": "في", "min": "من", "ma3": "مع", "ala": "على", "3ala": "على", "wa": "و", "soad": "سعاد",
     "da": "ده", "dah": "ده", "di": "دي", "dy": "دي", "mesh": "مش", "msh": "مش", "bas": "بس",
     "kda": "كده", "keda": "كده", "ya3ni": "يعني", "ba2a": "بقى", "baa": "بقى",
+    # Issue #385: Lexicon batch 6 — six everyday Egyptian words whose long vowels or emphatic
+    # letters are mangled by the letter rules. Source: the standard Egyptian Arabic spellings
+    # given in the issue (معلش, هي, انسى, صعبان, رخيص, فتة).
+    "maalesh": "معلش", "hya": "هي", "ensa": "انسى", "so3ban": "صعبان", "rekhis": "رخيص", "fatta": "فتة",
     "kitab": "كتاب", "7abibi": "حبيبي", "7abibti": "حبيبتي", "7abeby": "حبيبي", "kebir": "كبير", "kabir": "كبير", "salah": "صلاح", "mohamed": "محمد", "muhammad": "محمد", "ahmed": "احمد", "omar": "عمر", "ali": "علي",
     "allah": "الله", "rabbena": "ربنا", "sah": "صح", "sa7": "صح", "tamam": "تمام",
     "mabrouk": "مبروك", "mabrook": "مبروك", "sabah": "صباح", "masa": "مساء", "masaa": "مساء", "el5eer": "الخير",
