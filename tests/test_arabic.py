@@ -1093,3 +1093,8 @@ def test_classifier_load_missing(tmp_path):
 ])
 def test_arabizi_doubled_vowel_words_keep_the_long_vowel(src, expected):
     assert arabizi_to_arabic(src) == expected
+
+
+def test_arabizi_aiwa_and_aywa_both_mean_aywa_yes():
+    assert arabizi_to_arabic("aiwa") == "ايوه"
+    assert arabizi_to_arabic("aywa") == "ايوه"
