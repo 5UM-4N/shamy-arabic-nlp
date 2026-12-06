@@ -511,6 +511,19 @@ def test_arabizi_azay_how(src, exp):
     assert arabizi_to_arabic(src) == exp
 
 
+@pytest.mark.parametrize("src,exp", [
+    ("maalesh", "معلش"),
+    ("hya", "هي"),
+    ("ensa", "انسى"),
+    ("so3ban", "صعبان"),
+    ("rekhis", "رخيص"),
+    ("fatta", "فتة"),
+])
+def test_arabizi_lexicon_batch_6(src, exp):
+    """Six common Egyptian words whose long vowels or emphatic letters need lexicon entries (issue #385)."""
+    assert arabizi_to_arabic(src) == exp
+
+
 def test_arabizi_keeps_punctuation_and_arabic():
     assert arabizi_to_arabic("ahlan, ezayak?") == "اهلا، ازيك؟"
     assert arabizi_to_arabic("مرحبا") == "مرحبا"
