@@ -109,6 +109,12 @@ LEXICON = {
     # in the issue (رز rice, سكر sugar, قطة cat, سمك fish, سلطة salad, برتقال orange).
     "roz": "رز", "sokkar": "سكر", "qotta": "قطة", "sammak": "سمك", "salata": "سلطة",
     "borto2al": "برتقال",
+    # Lexicon batch 30: everyday feeling and state words. Source: the expected spellings
+    # given in issue #355 (standard Arabic forms: تعبانة, جعان, كسلان, مبسوط, زعلان, ممكن).
+    # The letter rules drop the long alef of -an endings and turn the 3 and the ma- prefix
+    # into broken letters.
+    "ta3bana": "تعبانة", "ge3an": "جعان", "kasalan": "كسلان", "mabsout": "مبسوط",
+    "z3lan": "زعلان", "momken": "ممكن",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
