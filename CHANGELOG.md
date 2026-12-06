@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Replace the vague Arabizi digit-letter description with a verified conventions table and explain the ambiguity of `2` (#299).
 
 ### Fixed
+- `DialectClassifier.fit()` now raises `TypeError` when a label in the dict form maps to a string instead of a list of sentences, rather than silently training on single letters (#266).
 - `to_ascii_digits()` and `normalize()` now convert full-width digits (０-９, U+FF10 to U+FF19) to 0-9, as they already did for Arabic-Indic and Persian digits (#63).
 - `predict_dialect()` now reads `هلأ` as Levantine and `اكو` and `ايش` as Gulf, instead of falling back to Egyptian for all three (#80).
 - `arabizi_to_arabic()` now converts the digit spelling `sub7anallah` and the two-word forms `sub7an allah` and `subhan allah` to سبحان الله, completing the spellings in #364.
