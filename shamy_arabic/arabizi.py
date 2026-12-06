@@ -115,6 +115,11 @@ LEXICON = {
     # into broken letters.
     "ta3bana": "تعبانة", "ge3an": "جعان", "kasalan": "كسلان", "mabsout": "مبسوط",
     "z3lan": "زعلان", "momken": "ممكن",
+    # Issue #367: "kitaab" (book) and "fatoora" (invoice) spell a long vowel by doubling
+    # it. Source: the expected spellings given in the issue (كتاب, فاتورة). The letter
+    # rules read the i and the oo as ي and و, so the long alef these two words carry is
+    # lost.
+    "kitaab": "كتاب", "fatoora": "فاتورة",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
