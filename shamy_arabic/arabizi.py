@@ -105,6 +105,10 @@ LEXICON = {
     "inshalla": "ان شاء الله", "enshalla": "ان شاء الله", "enshallah": "ان شاء الله",
     "mashalla": "ما شاء الله", "masha2allah": "ما شاء الله", "subhanallah": "سبحان الله",
     "walahi": "والله", "wallahy": "والله", "yarab": "يا رب", "elhamdulella": "الحمد لله",
+    # Issue #364: the same formula written with 7 for ح, and with the two words apart. The
+    # joined spelling "subhanallah" came in with #288. Source: the standard written form
+    # سبحان الله, the spelling the issue gives for the phrase.
+    "sub7anallah": "سبحان الله", "sub7an allah": "سبحان الله", "subhan allah": "سبحان الله",
     # Issue #239: "bismillah". Source: the standard written form of the formula بسم الله
     # (the basmala that opens the Quran), which is the spelling used for this phrase.
     "bismillah": "بسم الله",
