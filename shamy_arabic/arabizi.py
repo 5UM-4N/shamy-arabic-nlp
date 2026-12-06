@@ -88,6 +88,10 @@ LEXICON = {
     "y2ol": "يقول", "t2ol": "تقول", "n2ol": "نقول", "2ol": "قول", "2olt": "قلت",
     "by2ol": "بيقول", "bet2ol": "بتقول",
     "7ob": "حب", "7obi": "حبي", "7obak": "حبك",
+    # Issue #401: six everyday Egyptian words the letter rules misspell. Source: standard
+    # Arabic/Egyptian spellings given in the issue (فاضي free/empty, احساس feeling,
+    # ناقص missing, حلاوة sweetness, ساعد help, نظرة glance).
+    "fadi": "فاضي", "e7sas": "احساس", "na2es": "ناقص", "7alawa": "حلاوة", "sa3ed": "ساعد", "nazra": "نظرة",
     # 4 is sh (see _DIGIT_MAP); these need the long vowel or tanwin the letter rules omit
     "m4": "مش", "4ams": "شمس", "4okran": "شكراً", "4ab": "شاب",
     # Everyday Egyptian/MSA Arabizi spellings (issue #374; 2 -> ق, 3 -> ع, vowel elision)
