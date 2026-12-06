@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- `fold_presentation_forms()` and `normalize()` now fold Arabic mathematical alphabetic symbols (U+1EE00-U+1EEFF) to normal Arabic letters (#227).
+
 ### Added
 - Regression test that loading a missing classifier model raises `FileNotFoundError` (#337).
 - Parameterized tests that `alef=False` preserves أ, إ and آ while default normalization folds them to ا (#314).

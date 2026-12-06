@@ -534,6 +534,15 @@ def test_arabizi_preserves_links_and_emails(src, expected):
     assert arabizi_to_arabic(src) == expected
 
 
+def test_normalize_folds_arabic_mathematical_letters():
+    assert normalize("\U0001EE00") == "\u0627"
+    assert normalize("\U0001EE01") == "\u0628"
+    assert normalize("\U0001EEBB") == "\u063a"
+    # U+1EE8A has no compatibility mapping, so it is returned unchanged.
+    assert normalize("\U0001EE8A") == "\U0001EE8A"
+    assert normalize("abc 123") == "abc 123"
+
+
 def test_normalize_folds_presentation_forms():
     assert normalize("\ufefb") == "\u0644\u0627"
     assert normalize("\ufdf2") == "\u0627\u0644\u0644\u0647"
