@@ -337,6 +337,24 @@ def test_arabizi_egyptian_words(src, exp):
     assert arabizi_to_arabic(src) == exp
 
 @pytest.mark.parametrize("src,exp", [
+    ("mumkin", "ممكن"),
+    ("Mumkin", "ممكن"),
+    ("lezim", "لازم"),
+    ("lessa", "لسه"),
+    ("gamed", "جامد"),
+    ("so7ba", "صحبة"),
+    ("zah2an", "زهقان"),
+    ("ana mumkin", "انا ممكن"),
+    ("ana lezim", "انا لازم"),
+    ("ana lessa", "انا لسه"),
+    ("ezay el film gamed", "ازاي ال فيلم جامد"),
+    ("ana so7ba", "انا صحبة"),
+    ("ana zah2an", "انا زهقان"),
+])
+def test_arabizi_egyptian_words_batch(src, exp):
+    assert arabizi_to_arabic(src) == exp
+
+@pytest.mark.parametrize("src,exp", [
     ("2adeem", "قديم"),
     ("wa2t", "وقت"),
     ("sho2", "شوق"),
