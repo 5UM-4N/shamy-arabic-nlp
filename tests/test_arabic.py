@@ -1343,3 +1343,15 @@ def test_fit_list_value_still_works():
     classifier = DialectClassifier().fit({"EGY": ["ازيك"], "MSA": ["كيف"]})
     assert classifier.labels == ["EGY", "MSA"]
     assert classifier.predict("ازيك") == "EGY"
+
+
+@pytest.mark.parametrize("arabizi,expected", [
+    ("aswan", "أسوان"),
+    ("asyut", "أسيوط"),
+    ("tanta", "طنطا"),
+    ("mansoura", "المنصورة"),
+    ("alexandria", "الإسكندرية"),
+    ("shaware3", "شوارع"),
+])
+def test_arabizi_lexicon_batch_9(arabizi, expected):
+    assert arabizi_to_arabic(arabizi) == expected
