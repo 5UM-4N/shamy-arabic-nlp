@@ -47,6 +47,10 @@ LEXICON = {
     "maalesh": "معلش", "hya": "هي", "ensa": "انسى", "so3ban": "صعبان", "rekhis": "رخيص", "fatta": "فتة",
     "kitab": "كتاب", "7abibi": "حبيبي", "7abibti": "حبيبتي", "7abeby": "حبيبي", "kebir": "كبير", "kabir": "كبير", "salah": "صلاح", "mohamed": "محمد", "muhammad": "محمد", "ahmed": "احمد", "omar": "عمر", "ali": "علي",
     "allah": "الله", "rabbena": "ربنا", "sah": "صح", "sa7": "صح", "tamam": "تمام",
+    # Issue #399: six everyday Egyptian words the letter rules misspell. Source: standard
+    # Arabic/Egyptian spellings given in the issue (تعبان tired, جاية coming [f.],
+    # مطعم restaurant, بتاع of/belonging to, تمام fine/ok, اخبار news).
+    "t3ban": "تعبان", "gaya": "جاية", "mat3am": "مطعم", "bat3a": "بتاع", "tmam": "تمام", "a5bar": "اخبار",
     "mabrouk": "مبروك", "mabrook": "مبروك", "sabah": "صباح", "masa": "مساء", "masaa": "مساء", "el5eer": "الخير",
     "elkheir": "الخير", "elkhair": "الخير", "nour": "نور", "bokra": "بكرة", "bukra": "بكرة",
     "enharda": "النهاردة", "inaharda": "النهاردة", "lesa": "لسه", "ta3ala": "تعالى", "ta3al": "تعال","ta5asous": "تخصص",

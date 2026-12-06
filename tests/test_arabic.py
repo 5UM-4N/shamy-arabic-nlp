@@ -598,6 +598,19 @@ def test_arabizi_lexicon_batch_8(src, exp):
     """Four common Egyptian words whose glottal stop or long alef need lexicon entries (issue #387)."""
     assert arabizi_to_arabic(src) == exp
 
+
+@pytest.mark.parametrize("src,exp", [
+    ("t3ban", "تعبان"),
+    ("gaya", "جاية"),
+    ("mat3am", "مطعم"),
+    ("bat3a", "بتاع"),
+    ("tmam", "تمام"),
+    ("a5bar", "اخبار"),
+])
+def test_arabizi_lexicon_everyday_399(src, exp):
+    """Six everyday Egyptian words whose vowels or emphatic letters need lexicon entries (issue #399)."""
+    assert arabizi_to_arabic(src) == exp
+
 def test_is_arabizi():
     assert is_arabizi("ana 3ayez a2ol 7aga")
     assert is_arabizi("ana 7abibi")
