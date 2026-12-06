@@ -425,6 +425,17 @@ def test_arabizi_accusative_greeting_words(src, exp):
 
 
 @pytest.mark.parametrize("src,exp", [
+    ("sabah el kheir", "صباح الخير"),
+    ("masa2 el kheir", "مساء الخير"),
+    ("tesbah 3ala 5er", "تصبح على خير"),
+    ("sabah el kheir ya habibi", "صباح الخير يا حبيبي"),
+])
+def test_arabizi_everyday_greeting_phrases(src, exp):
+    """Everyday greeting phrases convert as whole phrases, alone and in a sentence (issue #375)."""
+    assert arabizi_to_arabic(src) == exp
+
+
+@pytest.mark.parametrize("src,exp", [
     ("azay", "ازاي"),
     ("ana azay", "انا ازاي"),
 ])
