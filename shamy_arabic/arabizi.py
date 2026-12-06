@@ -126,6 +126,11 @@ LEXICON = {
     # Arabic phrases أهلاً وسهلاً and شكراً جزيلاً, where these words take the ا ending. The letter
     # rules write the final -an as ن, which is wrong here. Do not generalise to a -an rule.
     "sahlan": "سهلا", "jazilan": "جزيلا",
+    # Issue #375: everyday greeting phrases. Source: the standard Arabic greetings صباح الخير,
+    # مساء الخير and تصبح على خير, as given in the issue. The letter rules split the el article
+    # and turn the 2 and 5 digits into broken letters.
+    "sabah el kheir": "صباح الخير", "masa2 el kheir": "مساء الخير",
+    "tesbah 3ala 5er": "تصبح على خير",
     # Issue #243: "3arabiyya" and "3arabiya" mean عربية (Arabic). Source: the expected
     # spelling given in the issue. The letter rules turned the doubled yy and final a into
     # extra ي and ي-ة letters.
