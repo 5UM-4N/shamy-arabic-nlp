@@ -566,6 +566,19 @@ def test_arabizi_lexicon_batch_7(src, exp):
     assert arabizi_to_arabic(src) == exp
 
 
+@pytest.mark.parametrize("src,exp", [
+    ("fadi", "فاضي"),
+    ("e7sas", "احساس"),
+    ("na2es", "ناقص"),
+    ("7alawa", "حلاوة"),
+    ("sa3ed", "ساعد"),
+    ("nazra", "نظرة"),
+])
+def test_arabizi_lexicon_everyday_401(src, exp):
+    """Six everyday Egyptian words whose emphatic letters or long vowels need lexicon entries (issue #401)."""
+    assert arabizi_to_arabic(src) == exp
+
+
 @pytest.mark.parametrize("src,expected", [
     ("", ""),
     ("   ", "   "),
