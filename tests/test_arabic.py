@@ -86,6 +86,14 @@ def test_normalize_defaults():
     assert normalize("مدرسة", ta_marbuta=True) == "مدرسه"
     assert normalize("مدرسة") == "مدرسة"
 
+
+@pytest.mark.parametrize("src,options,expected", [
+    ("مدرسة على", {"ya": True, "ta_marbuta": True}, "مدرسه علي"),
+    ("ٱلله", {}, "الله"),
+])
+def test_normalize_ya_and_ta_marbuta_with_alef_wasla(src, options, expected):
+    assert normalize(src, **options) == expected
+
 @pytest.mark.parametrize("src,expected", [
     ("کتاب", "كتاب"),
     ("علی", "علي"),
