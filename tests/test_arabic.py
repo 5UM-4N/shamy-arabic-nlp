@@ -137,6 +137,15 @@ def test_normalize_non_arabic_and_blank_input(src, expected):
     assert normalize(src) == expected
 
 
+@pytest.mark.parametrize("src,expected", [
+    ("a \t b\n\n c\u00a0d  ", "a b c d"),
+    (" \t\n\u00a0 ", ""),
+    ("\nمرحبا\t", "مرحبا"),
+])
+def test_normalize_whitespace(src, expected):
+    assert normalize(src) == expected
+
+
 @pytest.mark.parametrize("src", [
     *(src for src, _ in _NON_ARABIC_AND_BLANK),
     "مصرررر ٣",
