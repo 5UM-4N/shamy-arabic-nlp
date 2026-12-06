@@ -810,3 +810,8 @@ def test_classifier_fit_generator():
 
     assert from_generator.labels == from_list.labels == ["EGY", "GLF"]
     assert from_generator.scores("ازيك") == from_list.scores("ازيك")
+
+
+def test_classifier_load_missing(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        DialectClassifier.load(tmp_path / "missing.json")
