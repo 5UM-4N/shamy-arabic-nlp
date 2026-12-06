@@ -58,6 +58,12 @@ class DialectClassifier:
     def fit(self, data: Union[Dict[str, Iterable[str]], Iterable[Tuple[str, str]]]) -> "DialectClassifier":
         """data: dict label -> list of sentences, or iterable of (text, label)."""
         if isinstance(data, dict):
+            for label, texts in data.items():
+                if isinstance(texts, (str, bytes)):
+                    raise TypeError(
+                        f"fit(): the value for label {label!r} is a {type(texts).__name__}; "
+                        "pass a list of sentences"
+                    )
             pairs = [(t, l) for l, ts in data.items() for t in ts]
             empty_labels = sorted(set(data) - {label for _, label in pairs})
             if empty_labels:
