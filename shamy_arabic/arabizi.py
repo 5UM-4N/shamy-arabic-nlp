@@ -94,6 +94,10 @@ LEXICON = {
     # Issue #257: Egyptian "how". Source: the same word as the existing ezay and ezzay
     # entries (ازاي), which the issue gives as the expected spelling of this variant.
     "azay": "ازاي",
+    # Issue #243: "3arabiyya" and "3arabiya" mean عربية (Arabic). Source: the expected
+    # spelling given in the issue. The letter rules turned the doubled yy and final a into
+    # extra ي and ي-ة letters.
+    "3arabiyya": "عربية", "3arabiya": "عربية",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
