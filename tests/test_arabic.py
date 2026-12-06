@@ -21,6 +21,16 @@ def test_strip_diacritics():
     assert strip_diacritics("مُحَمَّدٌ") == "محمد"
     assert strip_diacritics("كـــتاب") == "كتاب"
 
+
+@pytest.mark.parametrize("text,expected", [
+    ("أحمد", "احمد"),
+    ("إيمان", "ايمان"),
+    ("آدم", "ادم"),
+])
+def test_normalize_alef_option(text, expected):
+    assert normalize(text, alef=False) == text
+    assert normalize(text) == expected
+
 def test_digits_and_repeats():
     assert to_ascii_digits("٢٠٢٤ و۱۲") == "2024 و12"
     assert squeeze_repeats("جداااا", 1) == "جدا"
