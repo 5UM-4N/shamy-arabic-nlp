@@ -55,6 +55,10 @@ LEXICON = {
     "7aga": "حاجة", "7agat": "حاجات", "7agteen": "حاجتين",
     "3ashan": "عشان", "3ala4an": "عشان", "ma3a": "مع", "ma3aya": "معايا", "ma3ak": "معاك", "estethmar": "استثمار", "ta3weed": "تعويض",
     "hona": "هنا", "hena": "هنا", "hayda": "هيدا", "bara": "برا", "gowa": "جوه",
+    # Issue #386: Lexicon batch 7 — six everyday Egyptian words whose long vowels or emphatic
+    # letters are dropped by the letter rules. Source: the standard Egyptian Arabic spellings
+    # given in the issue (داخل, تعبان, شمال, صعب, ساخن, قدام).
+    "dakhel": "داخل", "ta3ban": "تعبان", "shemal": "شمال", "sa3b": "صعب", "sakhn": "ساخن", "qaddam": "قدام",
     "awwy": "اوي", "khales": "خالص",
     # Issue #387: Lexicon batch 8 — four everyday Egyptian words whose glottal stop or long
     # alef is mangled by the letter rules. Source: the standard Egyptian Arabic spellings
