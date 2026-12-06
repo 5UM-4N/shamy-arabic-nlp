@@ -30,10 +30,13 @@ LEXICON = {
     "insha2allah": "ان شاء الله", "inshaallah": "ان شاء الله", "mashallah": "ما شاء الله",
     "alhamdulillah": "الحمد لله", "el7amdulillah": "الحمد لله", "al7amdulillah": "الحمد لله",
     "el7amdulellah": "الحمد لله", "hamdella": "الحمد لله", "wallah": "والله", "wallahi": "والله", "yalla": "يلا",
+    # Issue #363: "aiwa" is a spelling of Egyptian "aywa" (ايوه, "yes"). Source for the meaning:
+    # Talk in Arabic, "How To Say Yes In Arabic (Egyptian Dialect)" (talkinarabic.com/egyptian/phrases/yes),
+    # which gives aywa (أيوة) as the everyday Egyptian "yes". That page does not discuss the spelling "aiwa".
     "yala": "يلا", "ezayak": "ازيك", "ezzayak": "ازيك", "ezayek": "ازيك", "kifak": "كيفك",
     "kifek": "كيفك", "shlonak": "شلونك", "shlonek": "شلونك", "eh": "ايه", "ayh": "ايه", "saad": "سعد",
     "leh": "ليه", "ezay": "ازاي", "feen": "فين", "fen": "فين", "emta": "امتى", "ma3lesh": "معلش",
-    "maaleesh": "معلش", "la2": "لا", "aywa": "ايوه", "tab3an": "طبعا",
+    "maaleesh": "معلش", "la2": "لا", "aywa": "ايوه", "aiwa": "ايوه", "tab3an": "طبعا",
     "kteer": "كتير", "kter": "كتير", "awi": "اوي", "awy": "اوي", "awiy": "اوي", "gedan": "جدا", "gdn": "جدا",
     "el": "ال", "fi": "في", "fe": "في", "min": "من", "ma3": "مع", "ala": "على", "3ala": "على", "wa": "و", "soad": "سعاد",
     "da": "ده", "dah": "ده", "di": "دي", "dy": "دي", "mesh": "مش", "msh": "مش", "bas": "بس",
@@ -55,6 +58,11 @@ LEXICON = {
     "awwy": "اوي", "khales": "خالص",
     # pronouns, common verbs and nouns the letter rules mangle
     "howa": "هو", "howwa": "هو", "heya": "هي", "heia": "هي", "homa": "هم", "hom": "هم",
+    # Issue #376: Cairo, and the common words fahem (understands), rayeh (going) and shoghl
+    # (work). Source: the expected spellings given in the issue (القاهرة, فاهم, رايح, شغل).
+    # The letter rules turned the q into ق with no alef, the h into ه, and the gh into غ.
+    "qahera": "القاهرة", "el qahera": "القاهرة", "fahem": "فاهم", "rayeh": "رايح",
+    "shoghl": "شغل",
     "e7na": "احنا", "ehna": "احنا", "2ahwa": "قهوة", "2alb": "قلب", "2alby": "قلبي",
     "raye7": "رايح", "ray7": "رايح", "rayha": "رايحة", "gay": "جاي", "gayya": "جاية",
     "y2ol": "يقول", "t2ol": "تقول", "n2ol": "نقول", "2ol": "قول", "2olt": "قلت",
@@ -91,6 +99,19 @@ LEXICON = {
     # 3atshan = thirsty, ga3an = hungry, na3san = sleepy, mabsoot = happy/glad).
     "za3lan": "زعلان", "farhan": "فرحان", "3atshan": "عطشان",
     "ga3an": "جعان", "na3san": "نعسان", "mabsoot": "مبسوط",
+    # Issue #288: common Arabizi spellings of religious phrases. The letter rules turn the
+    # doubled l and the 2 in these words into broken letters. Spellings and expected forms
+    # are the standard Arabic ones given in the issue.
+    "inshalla": "ان شاء الله", "enshalla": "ان شاء الله", "enshallah": "ان شاء الله",
+    "mashalla": "ما شاء الله", "masha2allah": "ما شاء الله", "subhanallah": "سبحان الله",
+    "walahi": "والله", "wallahy": "والله", "yarab": "يا رب", "elhamdulella": "الحمد لله",
+    # Issue #239: "bismillah". Source: the standard written form of the formula بسم الله
+    # (the basmala that opens the Quran), which is the spelling used for this phrase.
+    "bismillah": "بسم الله",
+    # Issue #366: the title of address (professor, or Mr. before a name). Source: the standard
+    # Arabic spelling أستاذ, written here without the hamza as in the other entries. The
+    # letter rules turn the final -az into ز, so these need entries.
+    "ustaz": "استاذ", "ostaz": "استاذ",
     # Lexicon batch 3
     "3shan": "عشان", "khalas": "خلاص", "ezzay": "ازاي", "ta7iya": "تحية", "salama": "سلامة", "sha3er": "شاعر",
     # Issue #290: holiday and wish words. Source: the standard Arabic spellings of these
@@ -98,6 +119,36 @@ LEXICON = {
     # Phrase keys (with a space) are matched as whole phrases before word conversion.
     "kol": "كل", "sana": "سنة", "tayeb": "طيب", "ramadan": "رمضان", "ta7iyati": "تحياتي",
     "ramadan kareem": "رمضان كريم", "el salama": "السلامة",
+    # Issue #257: Egyptian "how". Source: the same word as the existing ezay and ezzay
+    # entries (ازاي), which the issue gives as the expected spelling of this variant.
+    "azay": "ازاي",
+    # Issue #235: the accusative (-an) forms of two greeting/thanks words. Source: the standard
+    # Arabic phrases أهلاً وسهلاً and شكراً جزيلاً, where these words take the ا ending. The letter
+    # rules write the final -an as ن, which is wrong here. Do not generalise to a -an rule.
+    "sahlan": "سهلا", "jazilan": "جزيلا",
+    # Issue #243: "3arabiyya" and "3arabiya" mean عربية (Arabic). Source: the expected
+    # spelling given in the issue. The letter rules turned the doubled yy and final a into
+    # extra ي and ي-ة letters.
+    "3arabiyya": "عربية", "3arabiya": "عربية",
+    # Issue #354: common food and animal words. Source: the standard Arabic spellings given
+    # in the issue (رز rice, سكر sugar, قطة cat, سمك fish, سلطة salad, برتقال orange).
+    "roz": "رز", "sokkar": "سكر", "qotta": "قطة", "sammak": "سمك", "salata": "سلطة",
+    "borto2al": "برتقال",
+    # Lexicon batch 30: everyday feeling and state words. Source: the expected spellings
+    # given in issue #355 (standard Arabic forms: تعبانة, جعان, كسلان, مبسوط, زعلان, ممكن).
+    # The letter rules drop the long alef of -an endings and turn the 3 and the ma- prefix
+    # into broken letters.
+    "ta3bana": "تعبانة", "ge3an": "جعان", "kasalan": "كسلان", "mabsout": "مبسوط",
+    "z3lan": "زعلان", "momken": "ممكن",
+    # Issue #367: "kitaab" (book) and "fatoora" (invoice) spell a long vowel by doubling
+    # it. Source: the expected spellings given in the issue (كتاب, فاتورة). The letter
+    # rules read the i and the oo as ي and و, so the long alef these two words carry is
+    # lost.
+    "kitaab": "كتاب", "fatoora": "فاتورة",
+    # Issue #365: the country name Egypt. Source: the standard Arabic spelling مصر, as given
+    # in the issue. The letter rules write s as س, so the spellings without a 9 marker
+    # gave مسر and ميسر.
+    "masr": "مصر", "misr": "مصر",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
