@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Documentation
+- Replace the vague Arabizi digit-letter description with a verified conventions table and explain the ambiguity of `2` (#299).
+
 ### Fixed
 - Reject named labels with no training sentences instead of silently dropping them, preserving empty-dataset behavior (#228).
 - `arabizi_to_arabic()` now converts `3arabiyya` and `3arabiya` to عربية instead of a word with extra ي letters (#243).
