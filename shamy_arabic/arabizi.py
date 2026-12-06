@@ -78,6 +78,12 @@ LEXICON = {
     # 3atshan = thirsty, ga3an = hungry, na3san = sleepy, mabsoot = happy/glad).
     "za3lan": "زعلان", "farhan": "فرحان", "3atshan": "عطشان",
     "ga3an": "جعان", "na3san": "نعسان", "mabsoot": "مبسوط",
+    # Issue #288: common Arabizi spellings of religious phrases. The letter rules turn the
+    # doubled l and the 2 in these words into broken letters. Spellings and expected forms
+    # are the standard Arabic ones given in the issue.
+    "inshalla": "ان شاء الله", "enshalla": "ان شاء الله", "enshallah": "ان شاء الله",
+    "mashalla": "ما شاء الله", "masha2allah": "ما شاء الله", "subhanallah": "سبحان الله",
+    "walahi": "والله", "wallahy": "والله", "yarab": "يا رب", "elhamdulella": "الحمد لله",
     # Lexicon batch 3
     "3shan": "عشان", "khalas": "خلاص", "ezzay": "ازاي", "ta7iya": "تحية", "salama": "سلامة", "sha3er": "شاعر",
     # Issue #290: holiday and wish words. Source: the standard Arabic spellings of these
