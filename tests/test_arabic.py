@@ -1053,3 +1053,13 @@ def test_classifier_fit_generator():
 def test_classifier_load_missing(tmp_path):
     with pytest.raises(FileNotFoundError):
         DialectClassifier.load(tmp_path / "missing.json")
+
+
+@pytest.mark.parametrize("src,expected", [
+    ("kitaab", "كتاب"),
+    ("fatoora", "فاتورة"),
+    ("ana 3ayez kitaab", "انا عايز كتاب"),
+    ("3ayez fatoora", "عايز فاتورة"),
+])
+def test_arabizi_doubled_vowel_words_keep_the_long_vowel(src, expected):
+    assert arabizi_to_arabic(src) == expected
