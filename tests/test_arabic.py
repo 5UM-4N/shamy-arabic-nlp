@@ -204,6 +204,17 @@ def test_arabizi_egyptian_words(src, exp):
     2 as qaf, word-final -a as ta marbuta, and common Egyptian lexicon entries."""
     assert arabizi_to_arabic(src) == exp
 
+@pytest.mark.parametrize("src,exp", [
+    ("2adeem", "قديم"),
+    ("wa2t", "وقت"),
+    ("sho2", "شوق"),
+    ("2awy", "قوي"),
+    ("2adar", "قدر"),
+    ("2abl", "قبل"),
+])
+def test_arabizi_qaf_words_issue_245(src, exp):
+    """Regression tests for the Egyptian qaf-word lexicon corrections."""
+    assert arabizi_to_arabic(src) == exp
 
 @pytest.mark.parametrize("src,exp", [
     ("bardo", "برضو"),

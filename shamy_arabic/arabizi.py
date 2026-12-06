@@ -70,6 +70,19 @@ LEXICON = {
     "beta3t": "بتاعت", "ma4oftsh": "ماشفتش", "fo2eer": "فقير", "tab2a": "طبقة", "ta2reban": "تقريبا", "ba2olak": "بقولك",
     "iskandariya": "اسكندرية",
     "gay3an": "جعان", "wi7sha": "وحشة",
+    # Issue #245: Egyptian qaf-word corrections.
+    # Source: Egyptian Arabic dictionary spelling for قديم (old).
+    "2adeem": "قديم",
+    # Source: Egyptian Arabic dictionary spelling for وقت (time).
+    "wa2t": "وقت",
+    # Source: Loai's published "Ah ya sho2" transliteration uses sho2 for شوق.
+    "sho2": "شوق",
+    # Source: Learn Egyptian, Lesson 44 lists قوي as 2awy (very).
+    "2awy": "قوي",
+    # Source: Spiro dictionary gives qadar (قدر); 2 follows the issue's qaf convention.
+    "2adar": "قدر",
+    # Source: Learn Egyptian, Lesson 47 lists قبل as 2abl (before).
+    "2abl": "قبل",
     # Issue #258: Egyptian "also". Source: Talk in Arabic, "How to say also and too in
     # Egyptian Arabic" (talkinarabic.com/egyptian/grammar/also/), which uses برضو.
     "bardo": "برضو",
