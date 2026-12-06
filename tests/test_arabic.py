@@ -33,6 +33,15 @@ def test_strip_diacritics():
     assert strip_diacritics("كـــتاب") == "كتاب"
 
 
+def test_strip_diacritics_extended_a_marks():
+    # Arabic Extended-A Quranic marks (U+08D3-U+08E1, U+08E3-U+08FF) are removed.
+    for mark in ("࣓", "ࣣ", "ࣰ", "ࣱ", "ࣿ"):
+        assert strip_diacritics("ب" + mark) == "ب"
+    # U+08A0 is a letter and U+08E2 is a format character; both stay.
+    assert strip_diacritics("ࢠ") == "ࢠ"
+    assert strip_diacritics("ب࣢") == "ب࣢"
+
+
 @pytest.mark.parametrize("text,expected", [
     ("أحمد", "احمد"),
     ("إيمان", "ايمان"),

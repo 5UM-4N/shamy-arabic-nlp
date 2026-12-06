@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- `strip_diacritics()` and `normalize()` now remove Arabic Extended-A Quranic vowel marks (U+08D3-U+08E1, U+08E3-U+08FF) (#226).
+
 ### Added
 - Regression test that loading a missing classifier model raises `FileNotFoundError` (#337).
 - Parameterized tests that `alef=False` preserves أ, إ and آ while default normalization folds them to ا (#314).
