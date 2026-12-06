@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Replace the vague Arabizi digit-letter description with a verified conventions table and explain the ambiguity of `2` (#299).
 
 ### Fixed
+- `arabizi_to_arabic()` now converts `fadi`, `e7sas`, `na2es`, `7alawa`, `sa3ed` and `nazra` to فاضي, احساس, ناقص, حلاوة, ساعد and نظرة (#401).
 - `arabizi_to_arabic()` now converts `aswan`, `asyut`, `tanta`, `mansoura`, `alexandria` and `shaware3` to أسوان, أسيوط, طنطا, المنصورة, الإسكندرية and شوارع (#402).
 - `arabizi_to_arabic()` now converts `2areb`, `wara2a`, `ma2fool`, `3asir` and `tofa7` to قريب, ورقة, مقفول, عصير and تفاح (#357).
 - `arabizi_to_arabic()` now converts `maalesh`, `hya`, `ensa`, `so3ban`, `rekhis` and `fatta` to معلش, هي, انسى, صعبان, رخيص and فتة (#385).
