@@ -235,11 +235,11 @@ LEXICON = {
     # the letter rules mis-read both.
     "bortogal": "برتقال", "matbakh": "مطبخ", "ma3rad": "معرض",
     "saydaliya": "صيدلية", "taree2": "طريق", "share3": "شارع",
-    # Issue #413: word-initial 2 is qaf. The rule above fixes 2albak and 2adim; these four
-    # need a long alef or an emphatic letter that the letter rules cannot produce. Source:
-    # the standard Arabic spellings given in the issue (قال said, قصر palace, قانون law,
-    # قرض loan).
+    # Issue #413: a word-initial 2 reads as hamza by default, so these six words are listed
+    # with their qaf reading. Source: the standard Arabic spellings given in the issue
+    # (قال said, قصر palace, قانون law, قرض loan, قلبك your heart, قديم old).
     "2al": "قال", "2asr": "قصر", "2anon": "قانون", "2erd": "قرض",
+    "2albak": "قلبك", "2adim": "قديم",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
@@ -318,9 +318,7 @@ def _convert_word(w: str) -> str:
                 out.append(ar); i += len(dg); break
         else:
             c = lw[i]
-            if c == "2" and i == 0:
-                out.append("ق")  # word-initial 2 is qaf in Egyptian Arabizi (issue #413)
-            elif c in _DIGIT_MAP:
+            if c in _DIGIT_MAP:
                 out.append(_DIGIT_MAP[c])
             elif c in _LETTERS:
                 out.append(_LETTERS[c])

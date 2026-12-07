@@ -9,7 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Replace the vague Arabizi digit-letter description with a verified conventions table and explain the ambiguity of `2` (#299).
 
 ### Fixed
-- `arabizi_to_arabic()` reads a word-initial `2` as qaf (ق) instead of hamza, so `2albak` and `2adim` read قلبك and قديم. `2al`, `2asr`, `2anon` and `2erd` are added to the lexicon as قال, قصر, قانون and قرض (#413).
+- `arabizi_to_arabic()` adds these six words to the lexicon: `2al`, `2asr`, `2anon`, `2erd`, `2albak` and `2adim` read قال, قصر, قانون, قرض, قلبك and قديم (#413).
 - `arabizi_to_arabic()` joins a hyphenated definite article to the word after it, so `el-bent` reads البنت instead of ال-بنت (#416).
 - `arabizi_to_arabic()` now joins a standalone `el` or `al` to the word after it, so `el bent` reads البنت instead of ال بنت (#414).
 - `arabizi_to_arabic()` now converts `sayyara`, `shebak`, `korsy`, `trabeza`, `shanta` and `2alam` to سيارة, شباك, كرسي, ترابيزة, شنطة and قلم (#356).
