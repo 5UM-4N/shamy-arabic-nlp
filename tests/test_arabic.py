@@ -1468,6 +1468,18 @@ def test_arabizi_lexicon_batch_34(src, exp):
     """Six everyday place and object words whose 2, 3, or doubled letters need lexicon entries (issue #409)."""
     assert arabizi_to_arabic(src) == exp
 
+@pytest.mark.parametrize("src, exp", [
+    ("2al", "قال"),
+    ("2asr", "قصر"),
+    ("2albak", "قلبك"),
+    ("2adim", "قديم"),
+    ("2anon", "قانون"),
+    ("2erd", "قرض"),
+])
+def test_arabizi_word_initial_2_is_qaf_issue_413(src, exp):
+    """A word-initial 2 is qaf in Egyptian Arabizi, not hamza (issue #413)."""
+    assert arabizi_to_arabic(src) == exp
+
 def test_unseen_features_use_class_priors():
     clf = DialectClassifier().fit({
         "EGY": ["ازيك يا باشا"],

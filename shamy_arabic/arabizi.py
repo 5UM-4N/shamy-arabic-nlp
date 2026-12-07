@@ -235,6 +235,11 @@ LEXICON = {
     # the letter rules mis-read both.
     "bortogal": "برتقال", "matbakh": "مطبخ", "ma3rad": "معرض",
     "saydaliya": "صيدلية", "taree2": "طريق", "share3": "شارع",
+    # Issue #413: a word-initial 2 reads as hamza by default, so these six words are listed
+    # with their qaf reading. Source: the standard Arabic spellings given in the issue
+    # (قال said, قصر palace, قانون law, قرض loan, قلبك your heart, قديم old).
+    "2al": "قال", "2asr": "قصر", "2anon": "قانون", "2erd": "قرض",
+    "2albak": "قلبك", "2adim": "قديم",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
