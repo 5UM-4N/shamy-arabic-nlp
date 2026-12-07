@@ -42,7 +42,20 @@ uv add shamy-arabic-nlp    # or: pip install shamy-arabic-nlp
 ## What is in here
 
 1. **Normalizer** (`shamy_arabic.normalize`): strips tashkeel and tatweel, unifies alef forms, converts Arabic-Indic and Persian digits to 0-9, maps Arabic punctuation, collapses stretched letters and extra whitespace. Every rule is a keyword argument you can turn off.
-2. **Arabizi to Arabic** (`shamy_arabic.arabizi_to_arabic`): rule based conversion tuned for Egyptian, Levantine and Gulf chat spelling. Handles the digit letters (2 3 5 6 7 8 9), digraphs (sh kh gh th dh ch), the `el`/`al` definite article, word-final `-a` as ta marbuta (`madrasa` -> `مدرسة`), and a lexicon of common Egyptian, Levantine and Gulf words (`3ayez` -> `عايز`, `a2ol` -> `اقول`, `7aga` -> `حاجة`). `is_arabizi()` tells you whether a string looks like Arabizi at all.
+2. **Arabizi to Arabic** (`shamy_arabic.arabizi_to_arabic`): rule based conversion tuned for Egyptian, Levantine and Gulf chat spelling. Handles digraphs (sh kh gh th dh ch), the `el`/`al` definite article, word-final `-a` as ta marbuta (`madrasa` -> `مدرسة`), and a lexicon of common Egyptian, Levantine and Gulf words (`3ayez` -> `عايز`, `a2ol` -> `اقول`, `7aga` -> `حاجة`). `is_arabizi()` tells you whether a string looks like Arabizi at all.
+
+   | Digit | Usually represents | Converter example |
+   | --- | --- | --- |
+   | 2 | hamza ء, or qaf ق in Egyptian | `a2ol` → `اقول`, `2ahwa` → `قهوة` |
+   | 3 | ع | `3ayez` → `عايز` |
+   | 5 | خ | `5alas` → `خلس` |
+   | 6 | ط | `6ayeb` → `طيب` |
+   | 7 | ح | `7aga` → `حاجة` |
+   | 8 | غ | `8ali` → `غلي` |
+   | 9 | ق | `9alb` → `قلب` |
+
+   These digits stand in for Arabic consonants such as ع خ ح غ ط ق that have no single English-letter equivalent; short vowels are normally unwritten in Arabic script. The digit `2` is ambiguous: letter rules use ء, while the lexicon supplies common qaf spellings.
+
 3. **Dialect classifier** (`shamy_arabic.DialectClassifier`): multinomial Naive Bayes over word and character n-grams for MSA, Egyptian (EGY), Gulf (GLF), Levantine (LEV) and Maghrebi (MAG). Ships with a small seed corpus, trains on your own data in a few lines, and serializes to JSON.
 
 ## Install
@@ -61,6 +74,7 @@ from shamy_arabic import (
     arabizi_to_arabic, is_arabizi,
     DialectClassifier, default_classifier, predict_dialect, DIALECTS,
 )
+from shamy_arabic.normalize import fold_presentation_forms
 
 normalize("أَحْمَد  إبراهيم آمن؟")        # 'احمد ابراهيم امن?'
 normalize("مصرررر ٣")                     # 'مصر 3'
@@ -71,6 +85,7 @@ normalize("مدرسة")                        # 'مدرسة'  (left alone by de
 strip_diacritics("مُحَمَّدٌ")              # 'محمد'
 to_ascii_digits("٢٠٢٤ و۱۲")                # '2024 و12'
 squeeze_repeats("جداااا", 1)               # 'جدا'
+fold_presentation_forms("ﻻ ﷲ ﻣﺮﺣﺒﺎ")      # 'لا الله مرحبا' (normalize() calls this too)
 
 arabizi_to_arabic("ana 3ayez a2ol 7aga")  # 'انا عايز اقول حاجة'
 arabizi_to_arabic("ahlan, ezayak?")       # 'اهلا، ازيك؟'
@@ -78,6 +93,18 @@ is_arabizi("ana 3ayez a2ol 7aga")         # True
 
 predict_dialect("ازيك يا باشا عامل ايه")   # 'EGY'
 ```
+
+## Examples
+
+Runnable scripts live in [`examples/`](examples/):
+
+- `quickstart.py` — normalize, convert Arabizi, predict a dialect in one pass.
+- `normalize_options.py` — every `normalize()` switch side by side on one string.
+- `arabizi_lines.py` — convert a file of Arabizi lines (or stdin), one `original -> Arabic` per line.
+- `extend_lexicon.py` — add a word to `LEXICON` for the current process.
+- `train_and_save.py` — fit a `DialectClassifier`, save it, load it, predict.
+
+Run any of them with `python examples/quickstart.py` from the repo root.
 
 ## API
 
@@ -87,11 +114,28 @@ predict_dialect("ازيك يا باشا عامل ايه")   # 'EGY'
 | `strip_diacritics` | `(text)` | Removes harakat, shadda, sukun, dagger alef and tatweel. |
 | `to_ascii_digits` | `(text)` | Arabic-Indic and Persian digits to `0-9`. |
 | `squeeze_repeats` | `(text, keep=2)` | Collapses runs of 3+ identical characters. |
+| `fold_presentation_forms` | `(text)` | Converts Arabic presentation forms to normal letters; import it from `shamy_arabic.normalize`. `normalize()` already calls it. |
 | `arabizi_to_arabic` | `(text)` | Converts Arabizi words, leaves Arabic text and numbers alone. |
 | `is_arabizi` | `(text)` | Heuristic: Latin letters plus Arabizi digits or known words. |
-| `DialectClassifier` | `(alpha=0.3)` | `.fit(data)`, `.predict(text)`, `.predict_proba(text)`, `.accuracy(data)`, `.save(path)`, `DialectClassifier.load(path)`. `predict`, `predict_proba` and `scores` raise `ValueError` ("classifier is not fitted") before `fit()`. |
+| `DialectClassifier` | `(alpha=0.3)` | `.fit(data)`, `.predict(text)`, `.predict_proba(text)`, `.accuracy(data)`, `.per_class_accuracy(data)`, `.confusion(data)`, `.save(path)`, `DialectClassifier.load(path)`. `predict`, `predict_proba` and `scores` raise `ValueError` ("classifier is not fitted") before `fit()`. |
 | `default_classifier` | `()` | Lazily trained classifier over the built-in corpus. |
 | `predict_dialect` | `(text)` | One of `DIALECTS = ("MSA", "EGY", "GLF", "LEV", "MAG")`, or `None` for empty or whitespace-only text. |
+
+`normalize()` applies each step independently. These examples show the exact output
+with an option enabled and disabled:
+
+| Option | Default | Input | Enabled | Disabled |
+| --- | --- | --- | --- | --- |
+| `alef` | `True` | `أحمد` | `احمد` | `أحمد` |
+| `ya` | `False` | `على` | `علي` | `على` |
+| `ta_marbuta` | `False` | `مدرسة` | `مدرسه` | `مدرسة` |
+| `digits` | `True` | `سنة ٢٠٢٦` | `سنة 2026` | `سنة ٢٠٢٦` |
+| `punct` | `True` | `أهلاً؟` | `اهلا?` | `اهلا؟` |
+| `repeats` | `1` | `جداااا` | `جدا` | `جداااا` (`repeats=0`) |
+| `diacritics` | `True` | `مُحَمَّدٌ` | `محمد` | `مُحَمَّدٌ` |
+
+Enabling `ya` or `ta_marbuta` is lossy: it merges letters that can represent
+different spellings in dialect text.
 
 ### Training on your own data
 
@@ -109,6 +153,17 @@ clf.predict_proba("ازيك")          # {'EGY': 1.0, 'GLF': 0.0}  (sharp on a t
 clf.save("dialect.model.json")
 clf2 = DialectClassifier.load("dialect.model.json")
 ```
+
+`accuracy()` gives one number. To see which dialects get mixed up, `per_class_accuracy()` and `confusion()` take the same data shapes and break it down by true label:
+
+```python
+held_out = {"EGY": ["عامل ايه", "انت رايح فين"], "GLF": ["وين رايح"]}
+clf.accuracy(held_out)            # 0.666...
+clf.per_class_accuracy(held_out)  # {'EGY': 0.5, 'GLF': 1.0}
+clf.confusion(held_out)           # {'EGY': {'EGY': 1, 'GLF': 1}, 'GLF': {'GLF': 1}}
+```
+
+`confusion()` maps each true label to the labels it was predicted as; a label that is only in the data (never trained on) still gets a row and scores `0.0`.
 
 For real work, retrain on a proper dataset. MADAR and NADI are the usual starting points; check their licences first.
 
@@ -137,11 +192,11 @@ sdist and wheel.
 
 Contributions are welcome, including small ones. You do not need to ask first.
 
-1. Pick an issue labelled [`good first issue`](https://github.com/omarelshamy25x/shamy-arabic-nlp/labels/good%20first%20issue) and comment that you are taking it.
+1. Pick an issue labelled [`good first issue`](https://github.com/omarelshamy25x/shamy-arabic-nlp/labels/good%20first%20issue) and comment that you are taking it. One account holds at most three claimed issues at a time; the rest stay open until those are done.
 2. Fork the repo, run `uv sync`, then run `uv run pytest`.
 3. Make one focused change with a test, and open a pull request that says what it changes and why.
 
-Details are in [CONTRIBUTING.md](CONTRIBUTING.md). Arabic and English are both fine in issues and pull requests.
+Details are in [CONTRIBUTING.md](CONTRIBUTING.md). Arabic and English are both fine in issues and pull requests. What changed between versions is in [CHANGELOG.md](CHANGELOG.md).
 
 
 ## License

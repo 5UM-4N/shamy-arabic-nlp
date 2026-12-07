@@ -4,7 +4,8 @@ import json
 import math
 import unicodedata
 from os import PathLike
-from typing import Dict, Iterable, Optional, Tuple, Union
+from typing import Counter as CounterType
+from typing import DefaultDict, Dict, Iterable, List, Optional, Set, Tuple, Union
 from collections import Counter, defaultdict
 
 from .normalize import _check_text, normalize
@@ -48,18 +49,28 @@ class DialectClassifier:
         if isinstance(alpha, bool) or not isinstance(alpha, (int, float)) or not math.isfinite(alpha) or alpha <= 0:
             raise ValueError("alpha must be > 0, got %r" % (alpha,))
         self.alpha = alpha
-        self.labels = []
-        self.counts = {}
-        self.totals = {}
-        self.priors = {}
-        self.vocab = set()
+        self.labels: List[str] = []
+        self.counts: Dict[str, Dict[str, int]] = {}
+        self.totals: Dict[str, int] = {}
+        self.priors: Dict[str, float] = {}
+        self.vocab: Set[str] = set()
 
     def fit(self, data: Union[Dict[str, Iterable[str]], Iterable[Tuple[str, str]]]) -> "DialectClassifier":
         """data: dict label -> list of sentences, or iterable of (text, label)."""
         if isinstance(data, dict):
-            data = [(t, l) for l, ts in data.items() for t in ts]
-        counts = defaultdict(Counter)
-        docs = Counter()
+            for label, texts in data.items():
+                if isinstance(texts, (str, bytes)):
+                    raise TypeError(
+                        f"fit(): the value for label {label!r} is a {type(texts).__name__}; "
+                        "pass a list of sentences"
+                    )
+            pairs = [(t, l) for l, ts in data.items() for t in ts]
+            empty_labels = sorted(set(data) - {label for _, label in pairs})
+            if empty_labels:
+                raise ValueError("no sentences for label(s): " + ", ".join(empty_labels))
+            data = pairs
+        counts: DefaultDict[str, CounterType[str]] = defaultdict(Counter)
+        docs: CounterType[str] = Counter()
         for text, label in data:
             docs[label] += 1
             counts[label].update(_features(text))
@@ -88,6 +99,10 @@ class DialectClassifier:
         return out
 
     def predict_proba(self, text: str) -> Dict[str, float]:
+        """Return probabilities by label; values sum to 1.
+
+        Raises ``ValueError`` if the classifier has not been fitted.
+        """
         sc = self.scores(text)
         m = max(sc.values())
         exps = {l: math.exp(s - m) for l, s in sc.items()}
@@ -95,8 +110,12 @@ class DialectClassifier:
         return {l: e / z for l, e in exps.items()}
 
     def predict(self, text: str) -> str:
+        """Return the label with the highest score.
+
+        Raises ``ValueError`` if the classifier has not been fitted.
+        """
         sc = self.scores(text)
-        return max(sc, key=sc.get)
+        return max(sc, key=lambda label: sc[label])
 
     def accuracy(self, data: Union[Dict[str, Iterable[str]], Iterable[Tuple[str, str]]]) -> float:
         """Return the fraction of correct predictions, or ``0.0`` for no pairs."""
@@ -105,12 +124,42 @@ class DialectClassifier:
             return 0.0
         return sum(self.predict(t) == l for t, l in pairs) / len(pairs)
 
+    def confusion(
+        self, data: Union[Dict[str, Iterable[str]], Iterable[Tuple[str, str]]]
+    ) -> Dict[str, Dict[str, int]]:
+        """Count predictions per true label: ``{true_label: {predicted_label: count}}``.
+
+        ``data`` has the same shape as for ``fit()`` and ``accuracy()``. Every label that
+        has at least one sentence in ``data`` is a key, even if the model never saw it; inner dicts only
+        hold predicted labels that occurred at least once. Empty data returns ``{}``."""
+        pairs = [(t, l) for l, ts in data.items() for t in ts] if isinstance(data, dict) else list(data)
+        out: Dict[str, Dict[str, int]] = {}
+        for text, label in pairs:
+            row = out.setdefault(label, {})
+            predicted = self.predict(text)
+            row[predicted] = row.get(predicted, 0) + 1
+        return out
+
+    def per_class_accuracy(
+        self, data: Union[Dict[str, Iterable[str]], Iterable[Tuple[str, str]]]
+    ) -> Dict[str, float]:
+        """Return the fraction of correct predictions for each true label in ``data``.
+
+        ``data`` has the same shape as for ``fit()`` and ``accuracy()``. A label the model
+        was never trained on scores ``0.0``. Empty data returns ``{}``."""
+        return {
+            label: row.get(label, 0) / sum(row.values())
+            for label, row in self.confusion(data).items()
+        }
+
     def save(self, path: Union[str, PathLike]) -> None:
+        """Write ``alpha``, feature counts and priors to a UTF-8 JSON file."""
         with open(path, "w", encoding="utf-8") as f:
             json.dump({"alpha": self.alpha, "counts": self.counts, "priors": self.priors}, f, ensure_ascii=False)
 
     @classmethod
     def load(cls, path: Union[str, PathLike]) -> "DialectClassifier":
+        """Load a saved model, raising ``ValueError`` if it is malformed or incomplete."""
         try:
             with open(path, encoding="utf-8") as f:
                 d = json.load(f)
@@ -144,7 +193,9 @@ def default_classifier() -> DialectClassifier:
     It is built on the first call and reused after that."""
     global _default
     if _default is None:
-        _default = DialectClassifier().fit(TRAIN)
+        # Dict values are invariant; a typed copy keeps fit's public input type.
+        training_data: Dict[str, Iterable[str]] = dict(TRAIN)
+        _default = DialectClassifier().fit(training_data)
     return _default
 
 
