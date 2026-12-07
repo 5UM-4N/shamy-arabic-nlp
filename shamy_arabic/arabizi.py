@@ -58,6 +58,12 @@ LEXICON = {
     # emphatic sad (s), or long vowels are mangled by the letter rules. Source: the
     # standard Arabic spellings given in the issue (قريب, ورقة, مقفول, عصير, تفاح).
     "2areb": "قريب", "wara2a": "ورقة", "ma2fool": "مقفول", "3asir": "عصير", "tofa7": "تفاح",
+    # Issue #356: Lexicon batch 31 — six everyday Egyptian/MSA words whose doubled letters,
+    # emphatic ta, qaf (2), or long vowels are mangled by the letter rules. Source: the
+    # standard spellings given in the issue (سيارة car, شباك window, كرسي chair,
+    # ترابيزة table, شنطة bag, قلم pen).
+    "sayyara": "سيارة", "shebak": "شباك", "korsy": "كرسي", "trabeza": "ترابيزة",
+    "shanta": "شنطة", "2alam": "قلم",
 
     # Egyptian words the letter rules get wrong: 2 for qaf, and nouns ending in -a
     # that are written with ta marbuta.

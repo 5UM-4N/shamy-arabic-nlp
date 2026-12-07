@@ -1394,3 +1394,17 @@ def test_fit_list_value_still_works():
 ])
 def test_arabizi_lexicon_batch_9(arabizi, expected):
     assert arabizi_to_arabic(arabizi) == expected
+
+
+@pytest.mark.parametrize("src,exp", [
+    ("sayyara", "سيارة"),
+    ("shebak", "شباك"),
+    ("korsy", "كرسي"),
+    ("trabeza", "ترابيزة"),
+    ("shanta", "شنطة"),
+    ("2alam", "قلم"),
+])
+def test_arabizi_lexicon_batch_31(src, exp):
+    """Six everyday words whose doubled letters, qaf, or long vowels need lexicon entries (issue #356)."""
+    assert arabizi_to_arabic(src) == exp
+
