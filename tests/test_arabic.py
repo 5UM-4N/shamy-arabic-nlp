@@ -1376,6 +1376,19 @@ def test_arabizi_definite_article_joins_the_next_word(src, expected):
     assert arabizi_to_arabic(src) == expected
 
 
+@pytest.mark.parametrize("src,expected", [
+    ("el-bent", "البنت"),
+    ("al-7aga", "الحاجة"),
+    ("el-2alb", "القلب"),
+    ("ana raye7 el-madrasa", "انا رايح المدرسة"),
+    ("el-bent w el-walad", "البنت و الولد"),
+    ("el -", "ال -"),
+])
+def test_arabizi_hyphenated_article_joins_the_next_word(src, expected):
+    """A hyphen between the article and the word joins like a space (issue #416)."""
+    assert arabizi_to_arabic(src) == expected
+
+
 def test_predict_dialect_levantine_and_gulf_cue_words():
     # Issue #80. Sources: Wiktionary, هلأ (North and South Levantine Arabic, "now") and
     # "there is" (Iraqi Arabic أكو); ايش is the Hijazi/Gulf "what", not the Egyptian ايه.
