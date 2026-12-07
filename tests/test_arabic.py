@@ -1476,8 +1476,8 @@ def test_arabizi_lexicon_batch_34(src, exp):
     ("2anon", "قانون"),
     ("2erd", "قرض"),
 ])
-def test_arabizi_word_initial_2_is_qaf_issue_413(src, exp):
-    """A word-initial 2 is qaf in Egyptian Arabizi, not hamza (issue #413)."""
+def test_arabizi_qaf_words_in_lexicon_issue_413(src, exp):
+    """Six words whose word-initial 2 stands for qaf are covered by lexicon entries (issue #413)."""
     assert arabizi_to_arabic(src) == exp
 
 def test_unseen_features_use_class_priors():
