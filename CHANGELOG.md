@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `arabizi_to_arabic()` now converts `fadi`, `e7sas`, `na2es`, `7alawa`, `sa3ed` and `nazra` to فاضي, احساس, ناقص, حلاوة, ساعد and نظرة (#401).
 - `arabizi_to_arabic()` now converts `aswan`, `asyut`, `tanta`, `mansoura`, `alexandria` and `shaware3` to أسوان, أسيوط, طنطا, المنصورة, الإسكندرية and شوارع (#402).
 - `arabizi_to_arabic()` now converts `bortogal`, `matbakh`, `ma3rad`, `saydaliya`, `taree2` and `share3` to برتقال, مطبخ, معرض, صيدلية, طريق and شارع (#409).
+- `arabizi_to_arabic()` now converts `bab`, `dolab`, `tefl`, `wezara`, `mohandis` and `kwayyes` to باب, دولاب, طفل, وزارة, مهندس and كويس (#410).
 - `arabizi_to_arabic()` now converts `2areb`, `wara2a`, `ma2fool`, `3asir` and `tofa7` to قريب, ورقة, مقفول, عصير and تفاح (#357).
 - `arabizi_to_arabic()` now converts `maalesh`, `hya`, `ensa`, `so3ban`, `rekhis` and `fatta` to معلش, هي, انسى, صعبان, رخيص and فتة (#385).
 - `DialectClassifier.fit()` now raises `TypeError` when a label in the dict form maps to a string instead of a list of sentences, rather than silently training on single letters (#266).
