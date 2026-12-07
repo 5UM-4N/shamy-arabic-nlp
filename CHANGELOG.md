@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Replace the vague Arabizi digit-letter description with a verified conventions table and explain the ambiguity of `2` (#299).
 
 ### Fixed
+- `arabizi_to_arabic()` now converts `sayyara`, `shebak`, `korsy`, `trabeza`, `shanta` and `2alam` to سيارة, شباك, كرسي, ترابيزة, شنطة and قلم (#356).
 - `arabizi_to_arabic()` now converts the number and currency words `talata`, `setta`, `tamanya`, `miyya` and `gineh` to تلاتة, ستة, تمانية, مية and جنيه, so `talata gineh` reads تلاتة جنيه (#394).
 - `arabizi_to_arabic()` now converts `t3ban`, `gaya`, `mat3am`, `bat3a`, `tmam` and `a5bar` to تعبان, جاية, مطعم, بتاع, تمام and اخبار (#399).
 - `arabizi_to_arabic()` now converts `fadi`, `e7sas`, `na2es`, `7alawa`, `sa3ed` and `nazra` to فاضي, احساس, ناقص, حلاوة, ساعد and نظرة (#401).
