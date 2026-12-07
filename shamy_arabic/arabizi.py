@@ -229,6 +229,12 @@ LEXICON = {
     # المنصورة Mansoura, الإسكندرية Alexandria, شوارع streets).
     "aswan": "أسوان", "asyut": "أسيوط", "tanta": "طنطا", "mansoura": "المنصورة",
     "alexandria": "الإسكندرية", "shaware3": "شوارع",
+    # Issue #409 (Lexicon batch 34): everyday places and things. Source: the Arabic
+    # spellings are entries in Hans Wehr, A Dictionary of Modern Written Arabic (برتقال,
+    # مطبخ, معرض, صيدلية, طريق, شارع). The 2 is ق in taree2 and the 3 is ع in share3;
+    # the letter rules mis-read both.
+    "bortogal": "برتقال", "matbakh": "مطبخ", "ma3rad": "معرض",
+    "saydaliya": "صيدلية", "taree2": "طريق", "share3": "شارع",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
