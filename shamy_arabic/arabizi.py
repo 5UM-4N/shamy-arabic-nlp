@@ -251,7 +251,7 @@ _PHRASE_RE = re.compile(
 # The space is removed so the letter rules read the article as the ال prefix of the word.
 # A number, URL, handle or email after the article is left alone.
 _ARTICLE_SPACE_RE = re.compile(
-    r"(?<![A-Za-z0-9'@#_./:-])((?:el|al)[ \t]+)"
+    r"(?<![A-Za-z0-9'@#_./:-])((?:el|al)(?:[ \t]+|-))"
     r"(?=[A-Za-z0-9']*[A-Za-z][A-Za-z0-9']*(?![A-Za-z0-9'_@/]|\.[A-Za-z0-9]|:/))",
     re.I,
 )
@@ -369,7 +369,7 @@ def arabizi_to_arabic(text: str) -> str:
     """
     _check_text(text, "arabizi_to_arabic")
     text = _PHRASE_RE.sub(lambda m: LEXICON[m.group(1).lower()], text)
-    text = _ARTICLE_SPACE_RE.sub(lambda m: m.group(1).rstrip(" \t"), text)
+    text = _ARTICLE_SPACE_RE.sub(lambda m: m.group(1).rstrip(" \t-"), text)
     if not _TOKEN_OR_HANDLE.search(text):
         return text
 
