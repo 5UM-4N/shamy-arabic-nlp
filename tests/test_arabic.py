@@ -1404,6 +1404,18 @@ def test_arabizi_lexicon_batch_9(arabizi, expected):
     assert arabizi_to_arabic(arabizi) == expected
 
 
+@pytest.mark.parametrize("arabizi,expected", [
+    ("bab", "باب"),
+    ("dolab", "دولاب"),
+    ("tefl", "طفل"),
+    ("wezara", "وزارة"),
+    ("mohandis", "مهندس"),
+    ("kwayyes", "كويس"),
+])
+def test_arabizi_lexicon_batch_35(arabizi, expected):
+    assert arabizi_to_arabic(arabizi) == expected
+
+
 @pytest.mark.parametrize("src,exp", [
     ("sayyara", "سيارة"),
     ("shebak", "شباك"),

@@ -210,6 +210,11 @@ LEXICON = {
     # rules read the i and the oo as ي and و, so the long alef these two words carry is
     # lost.
     "kitaab": "كتاب", "fatoora": "فاتورة",
+    # Issue #410 (Lexicon batch 35): everyday words the letter rules get wrong. Source: the
+    # standard Arabic spellings given in the issue (باب door, دولاب wardrobe, طفل child,
+    # وزارة ministry, مهندس engineer, كويس good). mohandis is a second spelling of mohandes.
+    "bab": "باب", "dolab": "دولاب", "tefl": "طفل", "wezara": "وزارة",
+    "mohandis": "مهندس", "kwayyes": "كويس",
     # Issue #365: the country name Egypt. Source: the standard Arabic spelling مصر, as given
     # in the issue. The letter rules write s as س, so the spellings without a 9 marker
     # gave مسر and ميسر.
