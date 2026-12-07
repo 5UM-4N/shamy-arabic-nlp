@@ -1416,6 +1416,19 @@ def test_arabizi_lexicon_batch_31(src, exp):
     """Six everyday words whose doubled letters, qaf, or long vowels need lexicon entries (issue #356)."""
     assert arabizi_to_arabic(src) == exp
 
+
+@pytest.mark.parametrize("src,exp", [
+    ("bortogal", "برتقال"),
+    ("matbakh", "مطبخ"),
+    ("ma3rad", "معرض"),
+    ("saydaliya", "صيدلية"),
+    ("taree2", "طريق"),
+    ("share3", "شارع"),
+])
+def test_arabizi_lexicon_batch_34(src, exp):
+    """Six everyday place and object words whose 2, 3, or doubled letters need lexicon entries (issue #409)."""
+    assert arabizi_to_arabic(src) == exp
+
 def test_unseen_features_use_class_priors():
     clf = DialectClassifier().fit({
         "EGY": ["ازيك يا باشا"],
