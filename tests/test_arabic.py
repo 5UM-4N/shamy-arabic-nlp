@@ -743,7 +743,6 @@ def test_confusion_and_per_class_accuracy_handle_empty_data():
     assert clf.confusion({}) == clf.confusion([]) == {}
     assert clf.per_class_accuracy({}) == clf.per_class_accuracy([]) == {}
 
-
 def test_classifier_known_sentences():
     assert predict_dialect("ازيك يا باشا عامل ايه النهاردة") == "EGY"
     assert predict_dialect("شو بدك تعمل هلق") == "LEV"
@@ -1417,3 +1416,12 @@ def test_arabizi_lexicon_batch_31(src, exp):
     """Six everyday words whose doubled letters, qaf, or long vowels need lexicon entries (issue #356)."""
     assert arabizi_to_arabic(src) == exp
 
+def test_unseen_features_use_class_priors():
+    clf = DialectClassifier().fit({
+        "EGY": ["ازيك يا باشا"],
+        "GLF": ["شلونك يا طويل العمر"],
+    })
+    assert clf.scores("xyz") == pytest.approx(clf.priors)
+    probabilities = clf.predict_proba("xyz")
+    assert probabilities["EGY"] == pytest.approx(0.5)
+    assert probabilities["GLF"] == pytest.approx(0.5)
