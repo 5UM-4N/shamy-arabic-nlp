@@ -236,7 +236,7 @@ def test_normalize_strips_byte_order_mark(src, expected):
     ("shukran", "شكرا"),
     ("sa7 w mesh kteer", "صح و مش كتير"),
     ("ma3lesh", "معلش"),
-    ("el kitab", "ال كتاب"),
+    ("el kitab", "الكتاب"),
     ("elkitab", "الكتاب"),
     ("2ahwa", "قهوة"),
     ("mohamed 2024", "محمد 2024"),
@@ -338,7 +338,7 @@ def test_arabizi_digits_letters_and_digraphs():
     ("a2olak", "اقولك"),
     ("howa 3ayez y2ol 7aga", "هو عايز يقول حاجة"),
     ("e7na 3ayezin n2ol 7aga", "احنا عايزين نقول حاجة"),
-    ("ana raye7 el madrasa", "انا رايح ال مدرسة"),
+    ("ana raye7 el madrasa", "انا رايح المدرسة"),
     ("madrasa", "مدرسة"),
     ("el7aga", "الحاجة"),
     ("hona", "هنا"),
@@ -362,7 +362,7 @@ def test_arabizi_egyptian_words(src, exp):
     ("ana mumkin", "انا ممكن"),
     ("ana lezim", "انا لازم"),
     ("ana lessa", "انا لسه"),
-    ("ezay el film gamed", "ازاي ال فيلم جامد"),
+    ("ezay el film gamed", "ازاي الفيلم جامد"),
     ("ana so7ba", "انا صحبة"),
     ("ana zah2an", "انا زهقان"),
 ])
@@ -512,7 +512,7 @@ def test_arabizi_feeling_words_keep_alef(src, exp):
     ("rayeh", "رايح"),
     ("shoghl", "شغل"),
     ("ana mesh fahem", "انا مش فاهم"),
-    ("ana rayeh el shoghl", "انا رايح ال شغل"),
+    ("ana rayeh el shoghl", "انا رايح الشغل"),
 ])
 def test_arabizi_place_and_common_words(src, exp):
     """Cairo and the common words fahem, rayeh and shoghl convert to their standard forms (issue #376)."""
@@ -1359,6 +1359,20 @@ def test_arabizi_aiwa_and_aywa_both_mean_aywa_yes():
     ("sub7an allah 3ala kol 7aga", "سبحان الله على كل حاجة"),
 ])
 def test_arabizi_subhanallah_spellings(src, expected):
+    assert arabizi_to_arabic(src) == expected
+
+
+@pytest.mark.parametrize("src,expected", [
+    ("el bent", "البنت"),
+    ("el madrasa", "المدرسة"),
+    ("el 7aga", "الحاجة"),
+    ("el walad", "الولد"),
+    ("el beit", "البيت"),
+    ("el 2alb", "القلب"),
+    ("el", "ال"),
+    ("el 3", "ال 3"),
+])
+def test_arabizi_definite_article_joins_the_next_word(src, expected):
     assert arabizi_to_arabic(src) == expected
 
 

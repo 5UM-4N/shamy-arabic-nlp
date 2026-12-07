@@ -247,6 +247,15 @@ _PHRASE_RE = re.compile(
     re.I,
 )
 
+# A standalone el or al followed by a word with a letter in it ("el bent", "el 2alb").
+# The space is removed so the letter rules read the article as the ال prefix of the word.
+# A number, URL, handle or email after the article is left alone.
+_ARTICLE_SPACE_RE = re.compile(
+    r"(?<![A-Za-z0-9'@#_./:-])((?:el|al)[ \t]+)"
+    r"(?=[A-Za-z0-9']*[A-Za-z][A-Za-z0-9']*(?![A-Za-z0-9'_@/]|\.[A-Za-z0-9]|:/))",
+    re.I,
+)
+
 # Words ending in -a that keep a plain alef (adverbs and particles, not nouns).
 _KEEP_FINAL_A = {"hona", "hena", "bara", "gowa", "wara", "fo2", "ta7t"}
 
@@ -360,6 +369,7 @@ def arabizi_to_arabic(text: str) -> str:
     """
     _check_text(text, "arabizi_to_arabic")
     text = _PHRASE_RE.sub(lambda m: LEXICON[m.group(1).lower()], text)
+    text = _ARTICLE_SPACE_RE.sub(lambda m: m.group(1).rstrip(" \t"), text)
     if not _TOKEN_OR_HANDLE.search(text):
         return text
 
