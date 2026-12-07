@@ -566,6 +566,16 @@ def test_arabizi_keeps_punctuation_and_arabic():
     assert arabizi_to_arabic("مرحبا") == "مرحبا"
 
 
+@pytest.mark.parametrize("src,expected", [
+    ("ANA", "انا"),
+    ("Enta", "انت"),
+    ("EZAYAK", "ازيك"),
+    ("ShUkRaN", "شكرا"),
+])
+def test_arabizi_case_insensitive_lookup(src, expected):
+    assert arabizi_to_arabic(src) == expected
+
+
 @pytest.mark.parametrize("src,exp", [
     ("dakhel", "داخل"),
     ("ta3ban", "تعبان"),
@@ -623,7 +633,6 @@ def test_arabizi_lexicon_batch_8(src, exp):
 def test_arabizi_lexicon_everyday_399(src, exp):
     """Six everyday Egyptian words whose vowels or emphatic letters need lexicon entries (issue #399)."""
     assert arabizi_to_arabic(src) == exp
-
 def test_is_arabizi():
     assert is_arabizi("ana 3ayez a2ol 7aga")
     assert is_arabizi("ana 7abibi")
