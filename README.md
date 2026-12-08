@@ -41,7 +41,7 @@ uv add shamy-arabic-nlp    # or: pip install shamy-arabic-nlp
 
 ## What is in here
 
-1. **Normalizer** (`shamy_arabic.normalize`): strips tashkeel and tatweel, unifies alef forms, converts Arabic-Indic and Persian digits to 0-9, maps Arabic punctuation, collapses stretched letters and extra whitespace. Every rule is a keyword argument you can turn off.
+1. **Normalizer** (`shamy_arabic.normalize`): strips tashkeel and tatweel, unifies alef forms, converts Arabic-Indic and Persian digits to 0-9, maps Arabic punctuation, collapses stretched letters, and squeezes runs of spaces and tabs to a single space. Line breaks inside the text are kept: `\n` and `\r\n` pass through, and a lone `\r` becomes a space. Most rules are keyword arguments you can turn off.
 2. **Arabizi to Arabic** (`shamy_arabic.arabizi_to_arabic`): rule based conversion tuned for Egyptian, Levantine and Gulf chat spelling. Handles digraphs (sh kh gh th dh ch), the `el`/`al` definite article, word-final `-a` as ta marbuta (`madrasa` -> `مدرسة`), and a lexicon of common Egyptian, Levantine and Gulf words (`3ayez` -> `عايز`, `a2ol` -> `اقول`, `7aga` -> `حاجة`). `is_arabizi()` tells you whether a string looks like Arabizi at all.
 
    | Digit | Usually represents | Converter example |
