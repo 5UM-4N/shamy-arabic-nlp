@@ -196,7 +196,7 @@ def test_normalize_non_arabic_and_blank_input(src, expected):
 
 
 @pytest.mark.parametrize("src,expected", [
-    ("a \t b\n\n c\u00a0d  ", "a b c d"),
+    ("a \t b\n\n c\u00a0d  ", "a b\n\n c d"),
     (" \t\n\u00a0 ", ""),
     ("\nمرحبا\t", "مرحبا"),
 ])
@@ -1040,6 +1040,15 @@ def test_normalize_keeps_ellipsis():
     assert normalize("انتظر... تمام") == "انتظر... تمام"
     assert normalize("جداااا...") == "جدا..."
     assert squeeze_repeats("wait... ok", 1) == "wait... ok"
+
+
+def test_normalize_keeps_newlines():
+    assert normalize("سطر اول\nسطر تاني") == "سطر اول\nسطر تاني"
+    assert normalize("line one\n\nline two") == "line one\n\nline two"
+    assert normalize("a  b\tc") == "a b c"
+    assert normalize("  \tpadded \n") == "padded"
+    assert normalize("a\r\nb") == "a\r\nb"
+    assert normalize("a\rb") == "a b"
 
 
 def test_arabizi_leaves_mentions_and_hashtags():
