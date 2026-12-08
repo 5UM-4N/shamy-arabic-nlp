@@ -350,6 +350,24 @@ def test_normalize_strips_byte_order_mark(src, expected):
 def test_arabizi_cases(src, exp):
     assert arabizi_to_arabic(src) == exp
 
+# The converter-example table in README.md (digit conventions), pinned so docs and code agree.
+@pytest.mark.parametrize("src,exp", [
+    ("a2ol", "اقول"),
+    ("2ahwa", "قهوة"),
+    ("3ayez", "عايز"),
+    ("5alas", "خلص"),
+    ("6ayeb", "طيب"),
+    ("7aga", "حاجة"),
+    ("8ali", "غالي"),
+    ("9alb", "قلب"),
+])
+def test_arabizi_readme_converter_table(src, exp):
+    # Read the digit table from README.md itself, so editing the README row (or the code) fails here.
+    readme = pathlib.Path(__file__).resolve().parent.parent / "README.md"
+    readme_pairs = dict(re.findall(r"`([^`]+)`\s*→\s*`([^`]+)`", readme.read_text(encoding="utf-8")))
+    assert readme_pairs.get(src) == exp, f"README.md shows {readme_pairs.get(src)!r} for {src!r}, expected {exp!r}"
+    assert arabizi_to_arabic(src) == exp
+
 @pytest.mark.parametrize("src,exp", [
     ("nour", "نور"),
     ("ya nour", "يا نور"),

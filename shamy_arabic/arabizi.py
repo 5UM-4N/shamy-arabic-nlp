@@ -280,6 +280,13 @@ LEXICON = {
     # Lexicon batch 17
      "mish": "مش", "izzay": "ازاي", "eih": "ايه", "ro7t": "رحت", "shoft": "شفت",
      "batates": "بطاطس",
+    # README converter examples (issue #430). Source: Hans Wehr, A Dictionary of Modern Written
+    # Arabic, entries خلص ("to finish") and غالٍ ("expensive"). The letter rules get these wrong
+    # (5 -> خ then "alas" -> لس; 8 -> غ then "ali" -> لي with no long vowel).
+    "5alas": "خلص", "8ali": "غالي",
+    # README converter examples (issue #430). Source: Hans Wehr, A Dictionary of Modern Written
+    # Arabic, entries خلص ("to finish") and غالٍ ("expensive"). The letter rules get these wrong
+    # (5 -> خ then "alas" -> لس; 8 -> غ then "ali" -> لي with no long vowel).
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
