@@ -286,6 +286,12 @@ def test_normalize_strips_byte_order_mark(src, expected):
     ("ba3den", "بعدين"),
     ("lazem", "لازم"),
     ("dilwa2ty", "دلوقتي"),
+    ("beta3", "بتاع"),
+    ("noss", "نص"),
+    ("ma3ya", "معايا"),
+    ("tany", "تاني"),
+    ("kolo", "كله"),
+    ("shay", "شاي"),
 ])
 def test_arabizi_cases(src, exp):
     assert arabizi_to_arabic(src) == exp
