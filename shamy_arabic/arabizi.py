@@ -111,6 +111,9 @@ LEXICON = {
     # Lexicon batch 21
     "ma3ana": "معانا", "3arfa": "عارفة", "kalam": "كلام", "7asel": "حاصل",
     "nayem": "نايم", "rayi7": "رايح",
+    # Lexicon batch 22
+    "7ader": "حاضر", "ze3lan": "زعلان", "gam3a": "جامعة", "shar3": "شارع",
+    "talata": "تلاتة", "3ayzeen": "عايزين",
     # 4 is sh (see _DIGIT_MAP); these need the long vowel or tanwin the letter rules omit
     "m4": "مش", "4ams": "شمس", "4okran": "شكراً", "4ab": "شاب",
     # Everyday Egyptian/MSA Arabizi spellings (issue #374; 2 -> ق, 3 -> ع, vowel elision)
