@@ -256,6 +256,9 @@ LEXICON = {
     # Lexicon batch 19
     "beta3": "بتاع", "noss": "نص", "ma3ya": "معايا",
     "tany": "تاني", "kolo": "كله", "shay": "شاي",
+    # Lexicon batch 20
+    "sa7be": "صاحبي", "mashy": "ماشي", "tele3": "طلع",
+    "nazel": "نازل", "5od": "خد", "ghaly": "غالي",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
