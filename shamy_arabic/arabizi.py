@@ -284,6 +284,12 @@ LEXICON = {
     # Arabic, entries خلص ("to finish") and غالٍ ("expensive"). The letter rules get these wrong
     # (5 -> خ then "alas" -> لس; 8 -> غ then "ali" -> لي with no long vowel).
     "5alas": "خلص", "8ali": "غالي",
+    # Lexicon batch 41 (issue #435). Source: standard MSA spellings as listed in Hans Wehr,
+    # A Dictionary of Modern Written Arabic (دماغ "brain", سنان "spearhead/tooth", رقبة "neck",
+    # بطن "belly", طبيب "doctor", حمى "fever").
+    # The letter rules get these wrong (e.g. 7 -> ح then "omma" -> وممة; 2 -> ء not ق).
+    "demagh": "دماغ", "senan": "سنان", "ra2aba": "رقبة",
+    "batn": "بطن", "tabeeb": "طبيب", "7omma": "حمى",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the

@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - `normalize()` now folds the Urdu heh goal (U+06C1) to `ه`, as it already did for heh doachashmee (U+06BE).
 - README converter examples `5alas` and `8ali` now convert to `خلص` and `غالي` (were `خلس` and `غلي`), and the lexicon has entries for both.
+- Lexicon entries for `demagh`, `senan`, `ra2aba`, `batn`, `tabeeb` and `7omma` (were `دمغ`, `سنن`, `رءبة`, `بتن`, `تبيب`, `حوممة`), issue #435.
 
 ## [0.2.0] - 2026-12-08
 
