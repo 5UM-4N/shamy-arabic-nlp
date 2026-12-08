@@ -119,7 +119,8 @@ def test_squeeze_repeats_edge_cases():
     assert squeeze_repeats("هههههه", 3) == "ههه"
     assert squeeze_repeats("كـــــتاب", 2) == "كــتاب"
     assert squeeze_repeats("هههههه hello coool", 2) == "هه hello cool"
-  def test_squeeze_repeats_short_run_with_large_keep():
+
+def test_squeeze_repeats_short_run_with_large_keep():
     assert squeeze_repeats("aaa", keep=5) == "aaa"
     assert squeeze_repeats("aaa", keep=4) == "aaa"
     assert squeeze_repeats("aaaaaaa", keep=3) == "aaa"
