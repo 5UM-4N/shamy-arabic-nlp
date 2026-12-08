@@ -242,6 +242,8 @@ LEXICON = {
     "2albak": "قلبك", "2adim": "قديم",
     # Common words (#108)
     "ketab": "كتاب", "tayeb": "طيب", "mashi": "ماشي", "kaman": "كمان", "shabab": "شباب", "ta3ban": "تعبان",
+    # Lexicon batch 25
+    "7amam": "حمام", "3am": "عام", "m3ak": "معاك", "el7ob": "الحب", "sa7ba": "صحبة", "elsa3a": "الساعة", "sa3a": "ساعة",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
