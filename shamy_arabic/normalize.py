@@ -12,7 +12,7 @@ _ALEF = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا"})
 _ARABIC_LOOKALIKES = str.maketrans({"ک": "ك", "ی": "ي", "ھ": "ه", "ہ": "ه"})
 _PUNCT = str.maketrans({"؟": "?", "،": ",", "؛": ";", "٪": "%"})
 _REPEAT = re.compile(r"(?![\d.])(.)\1{2,}")
-_SPACES = re.compile(r"\s+")
+_SPACES = re.compile(r"(?:[^\S\r\n]|\r(?!\n))+")
 
 
 def fold_presentation_forms(text: str) -> str:
@@ -93,4 +93,4 @@ def normalize(text: str, *, alef: bool = True, ya: bool = False, ta_marbuta: boo
         text = text.translate(_PUNCT)
     if repeats:
         text = squeeze_repeats(text, repeats)
-    return _SPACES.sub(" ", text).strip()
+    return _SPACES.sub(" ", text).strip()  # runs of spaces/tabs -> one space; newlines kept
