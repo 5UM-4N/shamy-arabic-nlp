@@ -120,6 +120,12 @@ def test_squeeze_repeats_edge_cases():
     assert squeeze_repeats("كـــــتاب", 2) == "كــتاب"
     assert squeeze_repeats("هههههه hello coool", 2) == "هه hello cool"
 
+def test_squeeze_repeats_short_run_with_large_keep():
+    assert squeeze_repeats("aaa", keep=5) == "aaa"
+    assert squeeze_repeats("aaa", keep=4) == "aaa"
+    assert squeeze_repeats("aaaaaaa", keep=3) == "aaa"
+    assert normalize("aaa", repeats=5) == "aaa"
+
 def test_normalize_arabic_number_separators():
     assert normalize("٣٫١٤ و ١٬٢٣٤") == "3.14 و 1,234"
     assert normalize("٣٫١٤", digits=False) == "٣٫١٤"

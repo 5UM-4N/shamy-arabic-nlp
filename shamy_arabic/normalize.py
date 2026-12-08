@@ -58,7 +58,7 @@ def squeeze_repeats(text: str, keep: int = 2) -> str:
         raise TypeError("keep must be an int, got %r" % (keep,))
     if keep < 1:
         raise ValueError("keep must be >= 1, got %r" % (keep,))
-    return _REPEAT.sub(lambda m: m.group(1) * keep, text)
+    return _REPEAT.sub(lambda m: m.group(1) * min(keep, len(m.group(0))), text)
 
 
 def normalize(text: str, *, alef: bool = True, ya: bool = False, ta_marbuta: bool = False,
