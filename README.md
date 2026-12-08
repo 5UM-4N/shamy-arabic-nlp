@@ -48,10 +48,10 @@ uv add shamy-arabic-nlp    # or: pip install shamy-arabic-nlp
    | --- | --- | --- |
    | 2 | hamza ء, or qaf ق in Egyptian | `a2ol` → `اقول`, `2ahwa` → `قهوة` |
    | 3 | ع | `3ayez` → `عايز` |
-   | 5 | خ | `5alas` → `خلس` |
+   | 5 | خ | `5alas` → `خلص` |
    | 6 | ط | `6ayeb` → `طيب` |
    | 7 | ح | `7aga` → `حاجة` |
-   | 8 | غ | `8ali` → `غلي` |
+   | 8 | غ | `8ali` → `غالي` |
    | 9 | ق | `9alb` → `قلب` |
 
    These digits stand in for Arabic consonants such as ع خ ح غ ط ق that have no single English-letter equivalent; short vowels are normally unwritten in Arabic script. The digit `2` is ambiguous: letter rules use ء, while the lexicon supplies common qaf spellings.
