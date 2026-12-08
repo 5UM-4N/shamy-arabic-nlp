@@ -240,6 +240,8 @@ LEXICON = {
     # (قال said, قصر palace, قانون law, قرض loan, قلبك your heart, قديم old).
     "2al": "قال", "2asr": "قصر", "2anon": "قانون", "2erd": "قرض",
     "2albak": "قلبك", "2adim": "قديم",
+    # Common words (#108)
+    "ketab": "كتاب", "tayeb": "طيب", "mashi": "ماشي", "kaman": "كمان", "shabab": "شباب", "ta3ban": "تعبان",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
