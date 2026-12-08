@@ -250,6 +250,9 @@ LEXICON = {
     "ketab": "كتاب", "tayeb": "طيب", "mashi": "ماشي", "kaman": "كمان", "shabab": "شباب", "ta3ban": "تعبان",
     # Lexicon batch 25
     "7amam": "حمام", "3am": "عام", "m3ak": "معاك", "el7ob": "الحب", "sa7ba": "صحبة", "elsa3a": "الساعة", "sa3a": "ساعة",
+    # Lexicon batch 18
+    "odam": "قدام", "fasolia": "فاصوليا", "ba3den": "بعدين",
+    "lazem": "لازم", "dilwa2ty": "دلوقتي",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
