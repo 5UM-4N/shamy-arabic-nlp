@@ -1590,6 +1590,18 @@ def test_arabizi_qaf_words_in_lexicon_issue_413(src, exp):
     """Six words whose word-initial 2 stands for qaf are covered by lexicon entries (issue #413)."""
     assert arabizi_to_arabic(src) == exp
 
+@pytest.mark.parametrize("src, exp", [
+    ("demagh", "دماغ"),
+    ("senan", "سنان"),
+    ("ra2aba", "رقبة"),
+    ("batn", "بطن"),
+    ("tabeeb", "طبيب"),
+    ("7omma", "حمى"),
+])
+def test_arabizi_lexicon_batch_41(src, exp):
+    """Six body and health words that the letter rules spell wrongly need lexicon entries (issue #435)."""
+    assert arabizi_to_arabic(src) == exp
+
 def test_unseen_features_use_class_priors():
     clf = DialectClassifier().fit({
         "EGY": ["ازيك يا باشا"],
