@@ -3,6 +3,12 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- `normalize()` now folds the Urdu heh goal (U+06C1) to `ه`, as it already did for heh doachashmee (U+06BE).
+
 ## [0.2.0] - 2026-12-08
 
 This release carries 316 commits since 0.1.4. The Arabizi lexicon grows from 156 to 429 words, the test suite from 64 to 613 tests, and there are five runnable examples instead of one. The public names are unchanged, but what callers get back changes in places: many Arabizi words that used to come out as letter-by-letter transliteration now come out as real words, and `predict_dialect()` now returns `None` for text with no Arabic letter instead of guessing Egyptian.
