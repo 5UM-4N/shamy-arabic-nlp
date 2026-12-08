@@ -102,6 +102,9 @@ LEXICON = {
     # Arabic/Egyptian spellings given in the issue (فاضي free/empty, احساس feeling,
     # ناقص missing, حلاوة sweetness, ساعد help, نظرة glance).
     "fadi": "فاضي", "e7sas": "احساس", "na2es": "ناقص", "7alawa": "حلاوة", "sa3ed": "ساعد", "nazra": "نظرة",
+    # Lexicon batch 23
+    "7ara": "حارة", "gayy": "جاي", "fahma": "فاهمة", "ma3akom": "معاكم",
+    "sagheer": "صغير", "batal": "بطل",
     # 4 is sh (see _DIGIT_MAP); these need the long vowel or tanwin the letter rules omit
     "m4": "مش", "4ams": "شمس", "4okran": "شكراً", "4ab": "شاب",
     # Everyday Egyptian/MSA Arabizi spellings (issue #374; 2 -> ق, 3 -> ع, vowel elision)

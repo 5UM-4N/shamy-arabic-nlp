@@ -95,6 +95,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `arabizi_to_arabic()` converts `beta3t` (بتاعت), `ma4oftsh` (ماشفتش), `fo2eer` (فقير), `tab2a` (طبقة), `ta2reban` (تقريبا) and `ba2olak` (بقولك) via the lexicon (Lexicon batch 26).
 - `arabizi_to_arabic()` converts `ketab` (كتاب), `tayeb` (طيب), `mashi` (ماشي), `kaman` (كمان), `shabab` (شباب) and `ta3ban` (تعبان) via the lexicon.
 - `arabizi_to_arabic()` converts `7amam` (حمام), `3am` (عام), `m3ak` (معاك), `el7ob` (الحب), `sa7ba` (صحبة) and `elsa3a` (الساعة) via the lexicon (Lexicon batch 25).
+- `arabizi_to_arabic()` converts `7ara` (حارة), `gayy` (جاي), `fahma` (فاهمة), `ma3akom` (معاكم), `sagheer` (صغير), `batal` (بطل) via the lexicon (Lexicon batch 23).
 - `arabizi_to_arabic()` maps `nour` to نور instead of النور, so `ya nour` gives `يا نور`; `elnour` still gives النور.
 - Removed duplicate `aywa`, `keda` and `kda` keys from `LEXICON`; the values were identical, so conversions are unchanged. A regression test now rejects duplicate keys in the `LEXICON` source.
 - `arabizi_to_arabic()` reads the digit `4` as ش instead of dropping it: `m4` gives مش, `4ams` شمس, `4okran` شكراً, `4ab` شاب, `4waya` شوية. Existing `3a4an`/`3ala4an` entries are unchanged.
