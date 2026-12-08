@@ -96,13 +96,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `arabizi_to_arabic()` converts `ketab` (كتاب), `tayeb` (طيب), `mashi` (ماشي), `kaman` (كمان), `shabab` (شباب) and `ta3ban` (تعبان) via the lexicon.
 - `arabizi_to_arabic()` converts `7amam` (حمام), `3am` (عام), `m3ak` (معاك), `el7ob` (الحب), `sa7ba` (صحبة) and `elsa3a` (الساعة) via the lexicon (Lexicon batch 25).
 - `arabizi_to_arabic()` converts `7ara` (حارة), `gayy` (جاي), `fahma` (فاهمة), `ma3akom` (معاكم), `sagheer` (صغير), `batal` (بطل) via the lexicon (Lexicon batch 23).
-- `arabizi_to_arabic()` converts `sa2l` (سأل), `el3esha` (العشا), `sa3edny` (ساعدني), `elqahera` (القاهرة), `so2al` (سؤال), `3aref` (عارف), `3esha` (عشا), `qahera` (قاهرة) via the lexicon (Lexicon batch 24).
+- `arabizi_to_arabic()` converts `sa2l` (سأل), `el3esha` (العشا), `sa3edny` (ساعدني), `elqahera` (القاهرة), `so2al` (سؤال), `3aref` (عارف) and `3esha` (عشا) via the lexicon (Lexicon batch 24); `qahera` already gave القاهرة, so the batch kept that.
 - `arabizi_to_arabic()` converts `odam` (قدام), `fasolia` (فاصوليا), `ba3den` (بعدين), `lazem` (لازم), `dilwa2ty` (دلوقتي) via the lexicon (Lexicon batch 18).
 - `arabizi_to_arabic()` converts `beta3` (بتاع), `noss` (نص), `ma3ya` (معايا), `tany` (تاني), `kolo` (كله), `shay` (شاي) via the lexicon (Lexicon batch 19).
 - `arabizi_to_arabic()` converts `sa7be` (صاحبي), `mashy` (ماشي), `tele3` (طلع), `nazel` (نازل), `5od` (خد), `ghaly` (غالي) via the lexicon (Lexicon batch 20).
 - `arabizi_to_arabic()` converts `ma3ana` (معانا), `3arfa` (عارفة), `kalam` (كلام), `7asel` (حاصل), `nayem` (نايم), `rayi7` (رايح) via the lexicon (Lexicon batch 21).
 - `arabizi_to_arabic()` converts `7ader` (حاضر), `ze3lan` (زعلان), `gam3a` (جامعة), `shar3` (شارع), `talata` (تلاتة), `3ayzeen` (عايزين) via the lexicon (Lexicon batch 22).
-- `arabizi_to_arabic()` converts `mama` (ماما), `baba` (بابا), `3ammo` (عمو), `teta` (تيتة), `ostaz` (أستاذ), `mo3alem` (معلم) via the lexicon (Lexicon batch 13).
+- `arabizi_to_arabic()` converts `mama` (ماما), `baba` (بابا), `3ammo` (عمو), `teta` (تيتة) and `mo3alem` (معلم) via the lexicon (Lexicon batch 13); `ostaz` already gave استاذ from the #366 fix, so the batch kept that.
 - `arabizi_to_arabic()` converts `shari3` (شارع), `midan` (ميدان), `meshwar` (مشوار), `matar` (مطار), `ghorfa` (غرفة), `barra` (برة) via the lexicon (Lexicon batch 14).
 - `arabizi_to_arabic()` converts `cinema` (سينما), `sha3'al` (شغال), `a2al` (أقل), `2adim` (قديم), `nadeef` (نظيف), `so3'ayar` (صغير) via the lexicon (Lexicon batch 15).
 - `arabizi_to_arabic()` converts `tawil` (طويل), `rakhees` (رخيص), `ghali` (غالي), `bared` (بارد), `henak` (هناك), `ta2reeban` (تقريبا) via the lexicon (Lexicon batch 16).

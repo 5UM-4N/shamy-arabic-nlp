@@ -107,13 +107,13 @@ LEXICON = {
     "sagheer": "صغير", "batal": "بطل",
     # Lexicon batch 24
     "sa2l": "سأل", "el3esha": "العشا", "sa3edny": "ساعدني", "elqahera": "القاهرة",
-    "so2al": "سؤال", "3aref": "عارف", "3esha": "عشا", "qahera": "قاهرة",
+    "so2al": "سؤال", "3esha": "عشا",
     # Lexicon batch 21
     "ma3ana": "معانا", "3arfa": "عارفة", "kalam": "كلام", "7asel": "حاصل",
     "nayem": "نايم", "rayi7": "رايح",
     # Lexicon batch 22
     "7ader": "حاضر", "ze3lan": "زعلان", "gam3a": "جامعة", "shar3": "شارع",
-    "talata": "تلاتة", "3ayzeen": "عايزين",
+    "3ayzeen": "عايزين",
     # 4 is sh (see _DIGIT_MAP); these need the long vowel or tanwin the letter rules omit
     "m4": "مش", "4ams": "شمس", "4okran": "شكراً", "4ab": "شاب",
     # Everyday Egyptian/MSA Arabizi spellings (issue #374; 2 -> ق, 3 -> ع, vowel elision)
@@ -253,9 +253,9 @@ LEXICON = {
     "2al": "قال", "2asr": "قصر", "2anon": "قانون", "2erd": "قرض",
     "2albak": "قلبك", "2adim": "قديم",
     # Common words (#108)
-    "ketab": "كتاب", "tayeb": "طيب", "mashi": "ماشي", "kaman": "كمان", "shabab": "شباب", "ta3ban": "تعبان",
+    "ketab": "كتاب", "mashi": "ماشي", "kaman": "كمان", "shabab": "شباب",
     # Lexicon batch 25
-    "7amam": "حمام", "3am": "عام", "m3ak": "معاك", "el7ob": "الحب", "sa7ba": "صحبة", "elsa3a": "الساعة", "sa3a": "ساعة",
+    "7amam": "حمام", "3am": "عام", "m3ak": "معاك", "el7ob": "الحب", "sa7ba": "صحبة", "elsa3a": "الساعة",
     # Lexicon batch 18
     "odam": "قدام", "fasolia": "فاصوليا", "ba3den": "بعدين",
     "lazem": "لازم", "dilwa2ty": "دلوقتي",
@@ -266,13 +266,13 @@ LEXICON = {
     "sa7be": "صاحبي", "mashy": "ماشي", "tele3": "طلع",
     "nazel": "نازل", "5od": "خد", "ghaly": "غالي",
     # Lexicon batch 13
-     "mama": "ماما", "baba": "بابا", "3ammo": "عمو", "teta": "تيتة", "ostaz": "أستاذ",
+     "mama": "ماما", "baba": "بابا", "3ammo": "عمو", "teta": "تيتة",
      "mo3alem": "معلم",
     # Lexicon batch 14
      "shari3": "شارع", "midan": "ميدان", "meshwar": "مشوار", "matar": "مطار", "ghorfa": "غرفة",
      "barra": "برة",
     # Lexicon batch 15
-     "cinema": "سينما", "sha3'al": "شغال", "a2al": "أقل", "2adim": "قديم", "nadeef": "نظيف",
+     "cinema": "سينما", "sha3'al": "شغال", "a2al": "أقل", "nadeef": "نظيف",
      "so3'ayar": "صغير",
     # Lexicon batch 16
      "tawil": "طويل", "rakhees": "رخيص", "ghali": "غالي", "bared": "بارد", "henak": "هناك",
