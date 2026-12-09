@@ -24,7 +24,11 @@ _VOWELS_INITIAL = {"a": "ا", "e": "ا", "i": "ا", "o": "ا", "u": "ا"}
 _VOWELS_FINAL = {"a": "ا", "e": "ه", "i": "ي", "o": "و", "u": "و"}
 
 LEXICON = {
-    "ana": "انا", "enta": "انت", "enty": "انتي", "inta": "انت", "inti": "انتي", "ya": "يا",
+    "ana": "انا",
+    # Issue #439: apostrophe spellings where it stands for ayn, or initial hamza,
+    # which the hamza letter rule below would get wrong. Source: the expected
+    # spellings given in the issue (مع with, عرب Arab, أنا I, مؤمن believer).
+    "ma'a": "مع", "'arab": "عرب", "'ana": "أنا", "mu'min": "مؤمن", "enta": "انت", "enty": "انتي", "inta": "انت", "inti": "انتي", "ya": "يا",
     "ahlan": "اهلا", "ahla": "اهلا", "marhaba": "مرحبا", "salam": "سلام", "shukran": "شكرا",
     "shokran": "شكرا", "habibi": "حبيبي", "habibti": "حبيبتي", "inshallah": "ان شاء الله",
     "insha2allah": "ان شاء الله", "inshaallah": "ان شاء الله", "mashallah": "ما شاء الله",
@@ -386,7 +390,22 @@ def _convert_word(w: str) -> str:
                     out.append("ي")      # medial i is often a long vowel in chat spelling
                 # short a/e inside a word: omitted (not written in Arabic)
             elif c == "'":
-                pass
+                # Issue #439: an apostrophe is a hamza. Its seat follows the
+                # vowel before it (a -> أ, u/o -> ؤ, i/e -> ئ); with no vowel
+                # before it, a bare ء. Ayn spellings live in LEXICON.
+                prev = lw[i - 1] if i else ""
+                if prev in "uo":
+                    if out and out[-1] == "و":
+                        out.pop()
+                    out.append("ؤ")
+                elif prev in "ie":
+                    if out and out[-1] == "ي":
+                        out.pop()
+                    out.append("ئ")
+                elif prev == "a" or (i == 0 and i + 1 < n and lw[i + 1] in "aeiou"):
+                    out.append("أ")
+                else:
+                    out.append("ء")
             i += 1
     return "".join(out)
 
