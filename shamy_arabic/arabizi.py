@@ -391,18 +391,27 @@ def _convert_word(w: str) -> str:
                 # short a/e inside a word: omitted (not written in Arabic)
             elif c == "'":
                 # Issue #439: an apostrophe is a hamza. Its seat follows the
-                # vowel before it (a -> أ, u/o -> ؤ, i/e -> ئ); with no vowel
-                # before it, a bare ء. Ayn spellings live in LEXICON.
-                prev = lw[i - 1] if i else ""
-                if prev in "uo":
+                # vowel before it (a -> أ, u/o -> ؤ, i/e -> ئ), and a word-initial
+                # apostrophe before a vowel takes أ. With no vowel before it the
+                # hamza stands alone (shay' -> شيء). Ayn spellings live in LEXICON.
+                j = i - 1
+                while j >= 0 and lw[j] == "'":
+                    j -= 1
+                prev = lw[j] if j >= 0 else ""
+                nxt = lw[i + 1] if i + 1 < n else ""
+                if not prev:
+                    if nxt in ("a", "e", "i", "o", "u"):
+                        out.append("أ")
+                    # a lone apostrophe, or one before a consonant, is dropped
+                elif prev in ("u", "o"):
                     if out and out[-1] == "و":
                         out.pop()
                     out.append("ؤ")
-                elif prev in "ie":
+                elif prev in ("i", "e"):
                     if out and out[-1] == "ي":
                         out.pop()
                     out.append("ئ")
-                elif prev == "a" or (i == 0 and i + 1 < n and lw[i + 1] in "aeiou"):
+                elif prev == "a":
                     out.append("أ")
                 else:
                     out.append("ء")

@@ -1059,6 +1059,9 @@ def test_normalize_keeps_newlines():
     ("'arab", "عرب"),
     ("'ana", "أنا"),
     ("shay'", "شيء"),
+    ("'amal", "أمل"),
+    ("'", ""),
+    ("''", ""),
 ])
 def test_arabizi_apostrophe_is_hamza(src, exp):
     """An apostrophe is a hamza (ayn spellings are lexicon entries), issue #439."""

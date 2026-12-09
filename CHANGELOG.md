@@ -8,7 +8,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Fixed
 
 - `arabizi_to_arabic()` reads an apostrophe as a hamza instead of dropping it, so `sa'al` is `سأل` and `shay'` is `شيء` (were `سل` and `شي`); ayn spellings `ma'a` and `'arab` are lexicon entries, issue #439.
-
 - `normalize()` keeps newlines (it used to turn them into spaces, so multi-line text came back as one line). Runs of spaces and tabs still collapse to one space, and the result no longer starts or ends with a newline.
 - `normalize()` now folds the Urdu heh goal (U+06C1) to `ه`, as it already did for heh doachashmee (U+06BE).
 - README converter examples `5alas` and `8ali` now convert to `خلص` and `غالي` (were `خلس` and `غلي`), and the lexicon has entries for both.
