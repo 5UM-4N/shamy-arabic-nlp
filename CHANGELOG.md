@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- `is_arabizi()` now recognizes Arabic presentation-form letters as Arabic script, so pasted text containing them is not misclassified as Latin-only Arabizi (#441).
 - `arabizi_to_arabic()` now converts `feteer`, `ta3meya`, `fetar`, `3asha`, `ghada` and `5obz` to فطير, طعمية, فطار, عشا, غدا and خبز (were `فتير`, `تعمية`, `فتر`, `عشة`, `غدة`, `خوبز`), issue #451.
 - `arabizi_to_arabic()` now converts `da2i2a`, `7adsa`, `7ezam`, `talamza`, `masna3` and `do2` to دقيقة, حادثة, حزام, تلامذة, مصنع and ذوق (were `دءيءة`, `حدسة`, `حزم`, `تلمزة`, `مسنع`, `دوء`), issue #450.
 - `normalize()` now also strips the Arabic letter mark (`U+061C`), the word joiner (`U+2060`), the bidi embeddings and overrides (`U+202A`-`U+202E`) and the bidi isolates (`U+2066`-`U+2069`), so text pasted with them compares equal to the same text without them. `U+200D` (ZWJ) is still kept, issue #443.

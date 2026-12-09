@@ -6,6 +6,7 @@ is applied first, then letter rules.
 """
 import re
 
+from .dialect import _has_arabic_letter
 from .normalize import _check_text
 
 # Digits used as letters
@@ -449,7 +450,7 @@ def is_arabizi(text: str) -> bool:
     """
     _check_text(text, "is_arabizi")
     toks = [t.lower() for t in _TOKEN.findall(text)]
-    if not toks or re.search("[\u0600-\u06FF]", text):
+    if not toks or _has_arabic_letter(text):
         return False
     hits = sum(
         1
