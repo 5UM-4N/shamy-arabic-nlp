@@ -265,6 +265,12 @@ LEXICON = {
     # تلامذة pupils, مصنع factory, ذوق taste).
     "da2i2a": "دقيقة", "7adsa": "حادثة", "7ezam": "حزام",
     "talamza": "تلامذة", "masna3": "مصنع", "do2": "ذوق",
+    # Issue #451 (Lexicon batch 38): everyday food and eating words whose emphatic ta,
+    # long alef, final alef, or short vowel are mangled by the letter rules. Source: the
+    # standard Egyptian/Arabic spellings (فطير pie/pastry, طعمية falafel, فطار breakfast,
+    # عشا dinner, غدا lunch, خبز bread).
+    "feteer": "فطير", "ta3meya": "طعمية", "fetar": "فطار",
+    "3asha": "عشا", "ghada": "غدا", "5obz": "خبز",
     # Common words (#108)
     "ketab": "كتاب", "mashi": "ماشي", "kaman": "كمان", "shabab": "شباب",
     # Lexicon batch 25

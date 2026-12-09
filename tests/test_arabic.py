@@ -1735,6 +1735,18 @@ def test_arabizi_lexicon_batch_41(src, exp):
     """Six body and health words that the letter rules spell wrongly need lexicon entries (issue #435)."""
     assert arabizi_to_arabic(src) == exp
 
+
+@pytest.mark.parametrize("arabizi,expected", [
+    ("feteer", "فطير"),
+    ("ta3meya", "طعمية"),
+    ("fetar", "فطار"),
+    ("3asha", "عشا"),
+    ("ghada", "غدا"),
+    ("5obz", "خبز"),
+])
+def test_arabizi_lexicon_batch_38(arabizi, expected):
+    assert arabizi_to_arabic(arabizi) == expected
+
 def test_unseen_features_use_class_priors():
     clf = DialectClassifier().fit({
         "EGY": ["ازيك يا باشا"],
