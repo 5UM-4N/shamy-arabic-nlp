@@ -743,6 +743,15 @@ def test_arabizi_lexicon_batch_8(src, exp):
 def test_arabizi_lexicon_everyday_399(src, exp):
     """Six everyday Egyptian words whose vowels or emphatic letters need lexicon entries (issue #399)."""
     assert arabizi_to_arabic(src) == exp
+
+
+def test_is_arabizi_does_not_convert_text_in_presentation_forms():
+    assert not is_arabizi("ﻣﺤﻤﺪ 3ayez a2ol")
+    assert not is_arabizi("ﻣﺤﻤﺪ")
+    assert not is_arabizi("محمد 3ayez a2ol")
+    assert is_arabizi("ana 3ayez a2ol 7aga")
+
+
 def test_is_arabizi():
     assert is_arabizi("ana 3ayez a2ol 7aga")
     assert is_arabizi("ana 7abibi")
