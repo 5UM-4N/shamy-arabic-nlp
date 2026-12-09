@@ -28,7 +28,10 @@ LEXICON = {
     # Issue #439: apostrophe spellings where it stands for ayn, or initial hamza,
     # which the hamza letter rule below would get wrong. Source: the expected
     # spellings given in the issue (مع with, عرب Arab, أنا I, مؤمن believer).
-    "ma'a": "مع", "'arab": "عرب", "'ana": "أنا", "mu'min": "مؤمن", "enta": "انت", "enty": "انتي", "inta": "انت", "inti": "انتي", "ya": "يا",
+    "ma'a": "مع", "'arab": "عرب", "'ana": "أنا", "mu'min": "مؤمن",
+    # Issue #442: "2asl" is أصل (origin). The letter rules read s as س, and the emphatic ص
+    # cannot be told from س by spelling alone. Source: the expected spelling given in the issue.
+    "2asl": "أصل", "enta": "انت", "enty": "انتي", "inta": "انت", "inti": "انتي", "ya": "يا",
     "ahlan": "اهلا", "ahla": "اهلا", "marhaba": "مرحبا", "salam": "سلام", "shukran": "شكرا",
     "shokran": "شكرا", "habibi": "حبيبي", "habibti": "حبيبتي", "inshallah": "ان شاء الله",
     "insha2allah": "ان شاء الله", "inshaallah": "ان شاء الله", "mashallah": "ما شاء الله",
@@ -373,7 +376,13 @@ def _convert_word(w: str) -> str:
         else:
             c = lw[i]
             if c in _DIGIT_MAP:
-                out.append(_DIGIT_MAP[c])
+                if c == "2" and i == 0:
+                    # Issue #442: a bare hamza cannot begin an Arabic word, so a
+                    # word-initial 2 takes the alef seat (2akl -> أكل). Words where
+                    # it stands for qaf are LEXICON entries (issue #413).
+                    out.append("أ")
+                else:
+                    out.append(_DIGIT_MAP[c])
             elif c in _LETTERS:
                 out.append(_LETTERS[c])
             elif c in "aeiou":
