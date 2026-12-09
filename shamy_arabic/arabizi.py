@@ -259,6 +259,12 @@ LEXICON = {
     # (قال said, قصر palace, قانون law, قرض loan, قلبك your heart, قديم old).
     "2al": "قال", "2asr": "قصر", "2anon": "قانون", "2erd": "قرض",
     "2albak": "قلبك", "2adim": "قديم",
+    # Issue #450 (Lexicon batch 37): everyday words whose qaf (2), long alef, emphatic
+    # sad, or interdental letters are mangled by the letter rules. Source: the standard
+    # Arabic spellings given in the issue (دقيقة minute, حادثة accident, حزام belt,
+    # تلامذة pupils, مصنع factory, ذوق taste).
+    "da2i2a": "دقيقة", "7adsa": "حادثة", "7ezam": "حزام",
+    "talamza": "تلامذة", "masna3": "مصنع", "do2": "ذوق",
     # Common words (#108)
     "ketab": "كتاب", "mashi": "ماشي", "kaman": "كمان", "shabab": "شباب",
     # Lexicon batch 25
