@@ -1700,3 +1700,22 @@ def test_unseen_features_use_class_priors():
     probabilities = clf.predict_proba("xyz")
     assert probabilities["EGY"] == pytest.approx(0.5)
     assert probabilities["GLF"] == pytest.approx(0.5)
+
+
+def test_lexicon_entries_are_well_formed():
+    """Every LEXICON entry must have a lowercase ASCII key and an Arabic-only trimmed value."""
+    from shamy_arabic.arabizi import LEXICON
+
+    for key, value in LEXICON.items():
+        assert key == key.strip() and re.fullmatch(r"[a-z0-9' ]+", key), (
+            f"LEXICON key {key!r} must be lowercase ASCII ([a-z0-9' ]+)"
+        )
+        assert value == value.strip(), (
+            f"LEXICON value for {key!r} has leading or trailing whitespace: {value!r}"
+        )
+        assert re.search(r"[\u0600-\u06FF]", value), (
+            f"LEXICON value for {key!r} must contain Arabic letters: {value!r}"
+        )
+        assert not re.search(r"[A-Za-z]", value), (
+            f"LEXICON value for {key!r} must not contain Latin letters: {value!r}"
+        )
