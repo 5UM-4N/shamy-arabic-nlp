@@ -1051,6 +1051,20 @@ def test_normalize_keeps_newlines():
     assert normalize("a\rb") == "a b"
 
 
+@pytest.mark.parametrize("src,exp", [
+    ("sa'al", "سأل"),
+    ("ra's", "رأس"),
+    ("mu'min", "مؤمن"),
+    ("ma'a", "مع"),
+    ("'arab", "عرب"),
+    ("'ana", "أنا"),
+    ("shay'", "شيء"),
+])
+def test_arabizi_apostrophe_is_hamza(src, exp):
+    """An apostrophe is a hamza (ayn spellings are lexicon entries), issue #439."""
+    assert arabizi_to_arabic(src) == exp
+
+
 def test_arabizi_leaves_mentions_and_hashtags():
     assert arabizi_to_arabic("@ahmed7 shof da") == "@ahmed7 شوف ده"
     assert arabizi_to_arabic("#ana_7abibi") == "#ana_7abibi"
