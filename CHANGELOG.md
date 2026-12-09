@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- `arabizi_to_arabic()` now converts `da2i2a`, `7adsa`, `7ezam`, `talamza`, `masna3` and `do2` to دقيقة, حادثة, حزام, تلامذة, مصنع and ذوق (were `دءيءة`, `حدسة`, `حزم`, `تلمزة`, `مسنع`, `دوء`), issue #450.
 - `normalize()` now also strips the Arabic letter mark (`U+061C`), the word joiner (`U+2060`), the bidi embeddings and overrides (`U+202A`-`U+202E`) and the bidi isolates (`U+2066`-`U+2069`), so text pasted with them compares equal to the same text without them. `U+200D` (ZWJ) is still kept, issue #443.
 - `arabizi_to_arabic()` reads a word-initial `2` as hamza on alef instead of a bare hamza that cannot start a word, so `2akl` is `أكل` and `2ams` is `أمس` (were `ءكل` and `ءمس`). Mid-word and word-final `2` are unchanged, and qaf words such as `2alb` stay lexicon entries. `2asl` is a lexicon entry for `أصل`, because the letter rules cannot tell ص from س, issue #442.
 - `arabizi_to_arabic()` reads an apostrophe as a hamza instead of dropping it, so `sa'al` is `سأل` and `shay'` is `شيء` (were `سل` and `شي`); ayn spellings `ma'a` and `'arab` are lexicon entries, issue #439.
