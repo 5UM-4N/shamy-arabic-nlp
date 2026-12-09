@@ -16,6 +16,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - README converter examples `5alas` and `8ali` now convert to `خلص` and `غالي` (were `خلس` and `غلي`), and the lexicon has entries for both.
 - Lexicon entries for `demagh`, `senan`, `ra2aba`, `batn`, `tabeeb` and `7omma` (were `دمغ`, `سنن`, `رءبة`, `بتن`, `تبيب`, `حوممة`), issue #435.
 
+### Tests
+
+- A test now guards every `LEXICON` entry: the key must be lowercase ASCII and the value trimmed Arabic with no Latin letters, issue #65.
+
 ## [0.2.0] - 2026-12-08
 
 This release carries 316 commits since 0.1.4. The Arabizi lexicon grows from 156 to 429 words, the test suite from 64 to 613 tests, and there are five runnable examples instead of one. The public names are unchanged, but what callers get back changes in places: many Arabizi words that used to come out as letter-by-letter transliteration now come out as real words, and `predict_dialect()` now returns `None` for text with no Arabic letter instead of guessing Egyptian.
