@@ -1617,6 +1617,27 @@ def test_arabizi_qaf_words_in_lexicon_issue_413(src, exp):
     assert arabizi_to_arabic(src) == exp
 
 @pytest.mark.parametrize("src, exp", [
+    ("2akl", "أكل"),
+    ("2ams", "أمس"),
+    ("2awal", "أول"),
+    ("2asl", "أصل"),
+    ("2amal", "أمل"),
+    ("2amir", "أمير"),
+])
+def test_arabizi_word_initial_2_is_hamza_on_alef_issue_442(src, exp):
+    """A word-initial 2 is hamza on alef, not a bare hamza that cannot start a word (issue #442)."""
+    assert arabizi_to_arabic(src) == exp
+
+@pytest.mark.parametrize("src, exp", [
+    ("2alb", "قلب"),       # qaf words stay in the lexicon (issue #413)
+    ("wa2t", "وقت"),
+    ("2akl 2ams", "أكل أمس"),
+    ("el2akl", "الأكل"),   # the article is split off first, so the stem still starts a word
+])
+def test_arabizi_word_initial_2_change_leaves_other_cases_alone_issue_442(src, exp):
+    assert arabizi_to_arabic(src) == exp
+
+@pytest.mark.parametrize("src, exp", [
     ("demagh", "دماغ"),
     ("senan", "سنان"),
     ("ra2aba", "رقبة"),
