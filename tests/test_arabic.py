@@ -1315,6 +1315,50 @@ def test_classifier_load_rejects_priors_mismatch(tmp_path, priors):
         DialectClassifier.load(path)
 
 
+@pytest.mark.parametrize("bad_count", ["5", 1.5, True, -1])
+def test_classifier_load_rejects_non_count_values(tmp_path, bad_count):
+    counts = {"EGY": {"w:ازيك": 1, "w:عامل": bad_count}}
+    priors = {"EGY": -0.69}
+    path = tmp_path / "bad-count-value-model.json"
+    path.write_text(json.dumps({"alpha": 0.3, "counts": counts, "priors": priors}), encoding="utf-8")
+
+    with pytest.raises(ValueError, match=re.escape(str(path))) as exc_info:
+        DialectClassifier.load(path)
+
+    message = str(exc_info.value)
+    assert "not a valid saved DialectClassifier model" in message
+    assert "counts" in message
+
+
+@pytest.mark.parametrize("bad_prior", ["oops", None, True, float("inf"), float("nan")])
+def test_classifier_load_rejects_non_numeric_priors(tmp_path, bad_prior):
+    counts = {"EGY": {"w:ازيك": 1}}
+    priors = {"EGY": bad_prior}
+    path = tmp_path / "bad-prior-value-model.json"
+    path.write_text(json.dumps({"alpha": 0.3, "counts": counts, "priors": priors}), encoding="utf-8")
+
+    with pytest.raises(ValueError, match=re.escape(str(path))) as exc_info:
+        DialectClassifier.load(path)
+
+    message = str(exc_info.value)
+    assert "not a valid saved DialectClassifier model" in message
+    assert "priors" in message
+
+
+def test_classifier_load_round_trip_after_validation(tmp_path):
+    clf = DialectClassifier().fit(TRAIN)
+    path = tmp_path / "valid-model.json"
+    clf.save(path)
+
+    loaded = DialectClassifier.load(path)
+
+    assert loaded.labels == clf.labels
+    assert loaded.counts == clf.counts
+    assert loaded.priors == clf.priors
+    text = "ازيك يا صاحبي"
+    assert loaded.predict(text) == clf.predict(text)
+
+
 @pytest.mark.parametrize("bad_keep", [1.5, True, "2"])
 def test_squeeze_repeats_rejects_non_int_keep(bad_keep):
     with pytest.raises(TypeError, match="keep must be an int"):

@@ -16,6 +16,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - README converter examples `5alas` and `8ali` now convert to `خلص` and `غالي` (were `خلس` and `غلي`), and the lexicon has entries for both.
 - Lexicon entries for `demagh`, `senan`, `ra2aba`, `batn`, `tabeeb` and `7omma` (were `دمغ`, `سنن`, `رءبة`, `بتن`, `تبيب`, `حوممة`), issue #435.
 
+- `DialectClassifier.load()` now rejects saved models whose counts are not non-negative integers or whose priors are not finite numbers, raising `ValueError` naming the file and the field instead of a `TypeError` later, issue #449.
+
 ### Tests
 
 - A test now guards every `LEXICON` entry: the key must be lowercase ASCII and the value trimmed Arabic with no Latin letters, issue #65.
