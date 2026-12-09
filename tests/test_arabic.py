@@ -1369,6 +1369,36 @@ def test_normalize_strips_invisible_marks(raw, expected):
     assert normalize(raw) == expected
 
 
+@pytest.mark.parametrize(
+    "mark",
+    [
+        "؜",
+        "⁠",
+        "‪", "‫", "‬", "‭", "‮",
+        "⁦", "⁧", "⁨", "⁩",
+    ],
+    ids=lambda mark: "U+%04X" % ord(mark),
+)
+def test_normalize_strips_bidi_controls_and_word_joiner_issue_443(mark):
+    assert normalize(mark + "مرحبا") == "مرحبا"
+    assert normalize("كلمة" + mark + "كلمة") == "كلمةكلمة"
+    assert normalize(mark + "abc" + mark) == "abc"
+
+
+@pytest.mark.parametrize(
+    "raw,expected",
+    [
+        ("؜مرحبا", "مرحبا"),
+        ("⁦abc⁩", "abc"),
+        ("‫مرحبا‬", "مرحبا"),
+        ("⁠بنت", "بنت"),
+        ("‫كلمة‍كلمة‬", "كلمة‍كلمة"),
+    ],
+)
+def test_normalize_issue_443_examples_and_zwj_next_to_controls(raw, expected):
+    assert normalize(raw) == expected
+
+
 def test_normalize_keeps_zero_width_joiner():
     assert normalize("كلمة\u200dكلمة") == "كلمة\u200dكلمة"
 
