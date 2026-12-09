@@ -1796,3 +1796,15 @@ def test_lexicon_entries_are_well_formed():
 ])
 def test_arabizi_lexicon_batch_40(arabizi, expected):
     assert arabizi_to_arabic(arabizi) == expected
+
+@pytest.mark.parametrize("src, exp", [
+    ("doktor", "دكتور"),
+    ("telefon", "تليفون"),
+    ("mobile", "موبايل"),
+    ("modeer", "مدير"),
+    ("7esab", "حساب"),
+    ("embare7", "امبارح"),
+])
+def test_arabizi_lexicon_batch_43(src, exp):
+    """Six everyday words the letter rules spell wrongly need lexicon entries (issue #454)."""
+    assert arabizi_to_arabic(src) == exp
