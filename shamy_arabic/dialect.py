@@ -174,8 +174,23 @@ class DialectClassifier:
         counts = d["counts"]
         if not isinstance(counts, dict) or not all(isinstance(v, dict) for v in counts.values()):
             raise ValueError(f"{path} is not a valid saved DialectClassifier model")
-        if not isinstance(d["priors"], dict) or set(d["priors"]) != set(counts):
+        for label, features in counts.items():
+            for feature, count in features.items():
+                if isinstance(count, bool) or not isinstance(count, int) or count < 0:
+                    raise ValueError(
+                        f"{path} is not a valid saved DialectClassifier model: "
+                        f"counts[{label!r}][{feature!r}] must be a non-negative integer, "
+                        f"got {count!r}"
+                    )
+        priors = d["priors"]
+        if not isinstance(priors, dict) or set(priors) != set(counts):
             raise ValueError(f"{path} is not a valid saved DialectClassifier model")
+        for label, prior in priors.items():
+            if isinstance(prior, bool) or not isinstance(prior, (int, float)) or not math.isfinite(prior):
+                raise ValueError(
+                    f"{path} is not a valid saved DialectClassifier model: "
+                    f"priors[{label!r}] must be a finite number, got {prior!r}"
+                )
         c = cls(d["alpha"])
         c.counts, c.priors = d["counts"], d["priors"]
         c.labels = sorted(c.counts)
