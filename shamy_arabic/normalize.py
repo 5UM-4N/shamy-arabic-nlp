@@ -3,7 +3,9 @@ import re
 import unicodedata
 
 _PRESENTATION_FORMS = re.compile("[\uFB50-\uFDFF\uFE70-\uFEFF\U0001EE00-\U0001EEFF]")
-_INVISIBLE = str.maketrans("", "", "\u200b\u200c\u200e\u200f\ufeff")
+_INVISIBLE = str.maketrans(
+    "", "", "\u200b\u200c\u200e\u200f\ufeff\u061c\u2060\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
+)
 _DIACRITICS = re.compile("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08E1\u08E3-\u08FF]")
 _TATWEEL = "\u0640"
 _AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹０１２３４５６７８９", "01234567890123456789" + "0123456789")
@@ -69,7 +71,9 @@ def normalize(text: str, *, alef: bool = True, ya: bool = False, ta_marbuta: boo
     alef: أ إ آ -> ا          ya: ى -> ي           ta_marbuta: ة -> ه
     digits: ٠-٩ -> 0-9; ٫ ٬ -> . ,    punct: ؟ ، ؛ -> ? , ;
     repeats: collapse 3+ repeated chars to this many (0 disables)
-    Invisible marks (U+200B, U+200C, U+200E, U+200F, U+FEFF) are stripped; U+200D (ZWJ) is kept.
+    Invisible marks are stripped: U+200B, U+200C, U+200E, U+200F, U+FEFF, U+061C (Arabic letter mark),
+    U+2060 (word joiner), U+202A-U+202E (bidi embeddings and overrides) and U+2066-U+2069 (bidi isolates).
+    U+200D (ZWJ) is kept.
     Defaults are conservative: ya and ta_marbuta are left alone because
     they change meaning in dialects (e.g. Egyptian ة/ه and ى/ي differ in spelling habits).
     """
