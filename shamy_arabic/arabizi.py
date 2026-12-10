@@ -316,6 +316,12 @@ LEXICON = {
     # (e.g. jama3a -> جمعة, shughl -> شوغل, rayes -> ريس).
     "jama3a": "جامعة", "talib": "طالب", "emte7an": "امتحان",
     "shughl": "شغل", "muwazzaf": "موظف", "rayes": "رئيس",
+    # Lexicon batch 43 (issue #454). Source: the expected spellings given in the issue
+    # (دكتور doctor, تليفون telephone, موبايل mobile, مدير manager, حساب account,
+    # امبارح yesterday). The letter rules drop the long vowels (doktor -> دوكتور,
+    # 7esab -> حسب) and read the 7 of embare7 as ح without the alef.
+    "doktor": "دكتور", "telefon": "تليفون", "mobile": "موبايل",
+    "modeer": "مدير", "7esab": "حساب", "embare7": "امبارح",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
