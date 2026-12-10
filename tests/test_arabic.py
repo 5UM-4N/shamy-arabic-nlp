@@ -1784,3 +1784,15 @@ def test_lexicon_entries_are_well_formed():
         assert not re.search(r"[A-Za-z]", value), (
             f"LEXICON value for {key!r} must not contain Latin letters: {value!r}"
         )
+
+
+@pytest.mark.parametrize("arabizi, expected", [
+    ("jama3a", "جامعة"),
+    ("talib", "طالب"),
+    ("emte7an", "امتحان"),
+    ("shughl", "شغل"),
+    ("muwazzaf", "موظف"),
+    ("rayes", "رئيس"),
+])
+def test_arabizi_lexicon_batch_40(arabizi, expected):
+    assert arabizi_to_arabic(arabizi) == expected

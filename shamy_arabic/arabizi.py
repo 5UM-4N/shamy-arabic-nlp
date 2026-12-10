@@ -310,6 +310,12 @@ LEXICON = {
     # The letter rules get these wrong (e.g. 7 -> ح then "omma" -> وممة; 2 -> ء not ق).
     "demagh": "دماغ", "senan": "سنان", "ra2aba": "رقبة",
     "batn": "بطن", "tabeeb": "طبيب", "7omma": "حمى",
+    # Lexicon batch 40 (issue #453). Source: standard MSA spellings as listed in Hans Wehr,
+    # A Dictionary of Modern Written Arabic (جامعة "university", طالب "student", امتحان "exam",
+    # شغل "work", موظف "employee", رئيس "boss/head"). The letter rules get these wrong
+    # (e.g. jama3a -> جمعة, shughl -> شوغل, rayes -> ريس).
+    "jama3a": "جامعة", "talib": "طالب", "emte7an": "امتحان",
+    "shughl": "شغل", "muwazzaf": "موظف", "rayes": "رئيس",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the

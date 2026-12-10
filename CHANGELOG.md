@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- `arabizi_to_arabic()` now converts `jama3a`, `talib`, `emte7an`, `shughl`, `muwazzaf` and `rayes` to جامعة, طالب, امتحان, شغل, موظف and رئيس (were `جمعة`, `تليب`, `امتحن`, `شوغل`, `مووززف`, `ريس`), issue #453.
 - `is_arabizi()` now recognizes Arabic presentation-form letters as Arabic script, so pasted text containing them is not misclassified as Latin-only Arabizi (#441).
 - `arabizi_to_arabic()` now converts `feteer`, `ta3meya`, `fetar`, `3asha`, `ghada` and `5obz` to فطير, طعمية, فطار, عشا, غدا and خبز (were `فتير`, `تعمية`, `فتر`, `عشة`, `غدة`, `خوبز`), issue #451.
 - `arabizi_to_arabic()` now converts `da2i2a`, `7adsa`, `7ezam`, `talamza`, `masna3` and `do2` to دقيقة, حادثة, حزام, تلامذة, مصنع and ذوق (were `دءيءة`, `حدسة`, `حزم`, `تلمزة`, `مسنع`, `دوء`), issue #450.
